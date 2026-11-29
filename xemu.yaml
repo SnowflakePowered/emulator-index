@@ -44,17 +44,17 @@ stable:
         size: 16402936
 preview: []
 nightly:
-  - version: 0.8.139-22-g76f156ce1f
+  - version: 0.8.139-25-gf4ec5cb773
     assets:
       win-x64:
-        url: https://github.com/xemu-project/xemu/releases/download/pre-release/xemu-0.8.139-22-g76f156ce1f-windows-x86_64.zip
-        sha256: 6ab1d5423ce26514488f89c69aaaa69b76199ff77604ac99fc2f2724b59c4426
-        size: 11526821
+        url: https://github.com/xemu-project/xemu/releases/download/pre-release/xemu-0.8.139-25-gf4ec5cb773-windows-x86_64.zip
+        sha256: 93484e85e3889538d7814aed97d7fbfdf22fef9c359f7b8431192b056029d89a
+        size: 11526902
       macos-arm64:
-        url: https://github.com/xemu-project/xemu/releases/download/pre-release/xemu-0.8.139-22-g76f156ce1f-macos-universal-unsigned.zip
-        sha256: 683d4c12195f72104e1baa4f673f43075ded7e534c8571ce64643c7494925bf8
-        size: 21382486
+        url: https://github.com/xemu-project/xemu/releases/download/pre-release/xemu-0.8.139-25-gf4ec5cb773-macos-universal-unsigned.zip
+        sha256: ea6265481b86af9e591079827cbfbe17a17360ed28987b8c9cf9bdcbcc4249ef
+        size: 21384466
       linux-x64:
-        url: https://github.com/xemu-project/xemu/releases/download/pre-release/xemu-0.8.139-22-g76f156ce1f-x86_64.AppImage
-        sha256: d6bfb686c85afa5ebd245c0ed6ff578c0583ff70b1d8bd44236dfb2f91fd4997
+        url: https://github.com/xemu-project/xemu/releases/download/pre-release/xemu-0.8.139-25-gf4ec5cb773-x86_64.AppImage
+        sha256: c9de1297d6c64b7bde8435c31d8cf930145def1c0c7d53ab1feb3415cea8d0fe
         size: 17988088
