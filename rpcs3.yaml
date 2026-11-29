@@ -2,17 +2,17 @@ name: rpcs3
 stable: []
 preview: []
 nightly:
-  - version: 0.0.43-20664
+  - version: 0.0.43-20669
     assets:
       win-x64:
-        url: https://github.com/RPCS3/rpcs3-binaries-win/releases/download/build-6ecaa5607ad51159291a82ba78d54fae2fcb8f35/rpcs3-v0.0.43-20664-6ecaa560_win64_msvc.7z
-        sha256: 70318c92f18bc2ee4cd171f63dd801cbf744ba8186ae8071bb9e93d751991334
-        size: 37317331
+        url: https://github.com/RPCS3/rpcs3-binaries-win/releases/download/build-3707d20f22124ab1b43098b1561754fb84436561/rpcs3-v0.0.43-20669-3707d20f_win64_msvc.7z
+        sha256: 02c377c603ac36eaa7ff8ef9324120186986ceb92295b38af09c0dce5e051ea1
+        size: 37323847
       macos-arm64:
-        url: https://github.com/RPCS3/rpcs3-binaries-mac-arm64/releases/download/build-6ecaa5607ad51159291a82ba78d54fae2fcb8f35/rpcs3-v0.0.43-20664-6ecaa560_macos_aarch64.7z
-        sha256: 4fdb5bf922200ff72e5d560a27e3e1e8efd1ea9b3024b1881cceefa23eea7004
-        size: 35564252
+        url: https://github.com/RPCS3/rpcs3-binaries-mac-arm64/releases/download/build-3707d20f22124ab1b43098b1561754fb84436561/rpcs3-v0.0.43-20669-3707d20f_macos_aarch64.7z
+        sha256: e754b521ec8b96cf83f771deb45c4502e661c8a7a2780342bd664ea2a317cb3e
+        size: 35559947
       linux-x64:
-        url: https://github.com/RPCS3/rpcs3-binaries-linux/releases/download/build-6ecaa5607ad51159291a82ba78d54fae2fcb8f35/rpcs3-v0.0.43-20664-6ecaa560_linux64.AppImage
-        sha256: 0db97e2f6f9ce98fc24e3bd49415f0b66b5400936ec87f38da59ea829fbae6b3
-        size: 83194108
+        url: https://github.com/RPCS3/rpcs3-binaries-linux/releases/download/build-3707d20f22124ab1b43098b1561754fb84436561/rpcs3-v0.0.43-20669-3707d20f_linux64.AppImage
+        sha256: 5cc85ad0937a99f558893772ba52ab416c858f89aa53e620ad2a4fd78383165f
+        size: 83444012
