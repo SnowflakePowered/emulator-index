@@ -12,13 +12,13 @@ stable:
         size: 97169408
 preview: []
 nightly:
-  - version: "7044905"
+  - version: 9add62f
     assets:
       win-x64:
-        url: https://nightly.link/TASEmulators/BizHawk/actions/artifacts/15240396876.zip
-        sha256: 7f9df2956625e9609991e6b2da0d7c52d56954e1451edfefdf81db3a79c56830
-        size: 107633259
+        url: https://nightly.link/TASEmulators/BizHawk/actions/artifacts/15562387731.zip
+        sha256: 15ea1c00fa40cf24015135816e777c132db4f6665cb90034de65d314bbd4d732
+        size: 107633075
       linux-x64:
-        url: https://nightly.link/TASEmulators/BizHawk/actions/artifacts/15240506317.zip
-        sha256: e4ec94544a77e253f3e5c12f33dbd7e631f1df373af659c8167cdbc2983bd8c2
-        size: 106845090
+        url: https://nightly.link/TASEmulators/BizHawk/actions/artifacts/15563390335.zip
+        sha256: a40a56bf59da6293a98156ff5a717e564f8eb7eb22e3551af5209c6c129da303
+        size: 106844906
