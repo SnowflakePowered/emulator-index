@@ -15,19 +15,19 @@ stable:
         sha256: 5b9f8a636a6acb8446bc78fe96650d8cb8233ac9f8ce69665dab3f39a1cbaae1
         size: 20396536
 preview:
-  - version: 12a7f18
+  - version: ecd369f
     assets:
       win-x64:
-        url: https://flycast-builds.s3.fr-par.scw.cloud/win/heads/master-12a7f18b81c0c7dc2e52c29b6615c7fe0d496ee5/flycast.zip
-        sha256: d9adf190c825fd6736363e343e9a1412253177e594c25874f13d9aeae40813e5
-        size: 9894840
+        url: https://flycast-builds.s3.fr-par.scw.cloud/win/heads/master-ecd369ff8dc5f41c450b88ef11bc0aed091bb064/flycast.zip
+        sha256: 39db07e35751943d774bcea7bc050020a09e30564d233e1c4748c8172ebab665
+        size: 9894938
       macos-arm64:
-        url: https://flycast-builds.s3.fr-par.scw.cloud/osx/heads/master-12a7f18b81c0c7dc2e52c29b6615c7fe0d496ee5/flycast.app.zip
-        sha256: a2e7b643c5f7ccc12252d4d0678f080f0a4f11073ecbd79d682d8fecffb57e66
-        size: 19176402
+        url: https://flycast-builds.s3.fr-par.scw.cloud/osx/heads/master-ecd369ff8dc5f41c450b88ef11bc0aed091bb064/flycast.app.zip
+        sha256: ec6648bdabee7f6ef64070ac101fb1cdd96f5021d34176b8f5791e12cf2932a1
+        size: 19176410
       linux-x64:
-        url: https://flycast-builds.s3.fr-par.scw.cloud/linux/heads/master-12a7f18b81c0c7dc2e52c29b6615c7fe0d496ee5/flycast-x86_64.AppImage
-        sha256: 7485fe0358a2acd8f98f42eba1154a8819055493dc03e2da16f32b6784bb1732
+        url: https://flycast-builds.s3.fr-par.scw.cloud/linux/heads/master-ecd369ff8dc5f41c450b88ef11bc0aed091bb064/flycast-x86_64.AppImage
+        sha256: 736f3cc86543e5eb0ea15416fdffbffa0e31296ebfa114a8faa1ed57e980062a
         size: 20404728
 nightly:
   - version: "59683e0"
