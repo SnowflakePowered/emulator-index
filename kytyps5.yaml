@@ -2,17 +2,17 @@ name: kytyps5
 stable: []
 preview: []
 nightly:
-  - version: 2026-11-30-86a5da1
+  - version: 2026-12-04-d3e3251
     assets:
       win-x64:
-        url: https://github.com/KytyPS5/KytyPS5/releases/download/KytyPS5-2026-11-30-86a5da1/KytyPS5-2026-11-30-86a5da1-Windows-x64.zip
-        sha256: 5966e12660199c9d58f7a64de88eb84592f9bc0f869816496655ee1b2f82354b
-        size: 27653282
+        url: https://github.com/KytyPS5/KytyPS5/releases/download/KytyPS5-2026-12-04-d3e3251/KytyPS5-2026-12-04-d3e3251-Windows-x64.zip
+        sha256: fe9d6a1541fb995b01a96b0323af47420ce7a3c6460fd2356c1133b601113ca0
+        size: 27665418
       macos-x64:
-        url: https://github.com/KytyPS5/KytyPS5/releases/download/KytyPS5-2026-11-30-86a5da1/KytyPS5-2026-11-30-86a5da1-macOS-x86_64.zip
-        sha256: b3bd703091ee446b8203cc8e0caf75dfb5c7031eefd6e6d68b892685eda51e46
-        size: 57260042
+        url: https://github.com/KytyPS5/KytyPS5/releases/download/KytyPS5-2026-12-04-d3e3251/KytyPS5-2026-12-04-d3e3251-macOS-x86_64.zip
+        sha256: 12026577e69b395572829515a2b2537204356c4548753b2b47f7433870225db8
+        size: 57279830
       linux-x64:
-        url: https://github.com/KytyPS5/KytyPS5/releases/download/KytyPS5-2026-11-30-86a5da1/KytyPS5-2026-11-30-86a5da1-Linux-x86_64.tar.gz
-        sha256: 7f777e3ff3087807aa95d2c1145b95a5f0da669a87dc5368c3d8300be1217b0c
-        size: 43006951
+        url: https://github.com/KytyPS5/KytyPS5/releases/download/KytyPS5-2026-12-04-d3e3251/KytyPS5-2026-12-04-d3e3251-Linux-x86_64.tar.gz
+        sha256: 7587680a2eb97ab91e5a6fb66173252ff26b38dc78bc993a9787356ab92dfd25
+        size: 43008610
