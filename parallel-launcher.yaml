@@ -1,5 +1,15 @@
 name: parallel-launcher
 stable:
+  - version: 9.1.0
+    assets:
+      win-x64:
+        url: https://parallel-launcher.ca/windows-releases/parallel-launcher-v9.1.0-windows64.zip
+        sha256: 14249f8fc18cb3e6806baba0b33f77caad9d8b1f2733942d6da1637bc756677e
+        size: 54335187
+      macos-x64:
+        url: https://parallel-launcher.ca/latest/parallel-launcher-x86_64.dmg
+        sha256: b6030a5425a96e14ca02052d2be9c04d208a616401897103048595d19dd62d0e
+        size: 63299766
   - version: 9.0.6
     assets:
       win-x64:
