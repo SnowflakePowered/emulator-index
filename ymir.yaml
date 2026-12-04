@@ -56,21 +56,21 @@ stable:
         size: 8824540
 preview: []
 nightly:
-  - version: 0.4.2-dev_1526ade4
+  - version: 0.4.2-dev_166a7fd1
     assets:
       win-x64:
-        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-windows-x86_64-AVX2-v0.4.2-dev_1526ade4.zip
-        sha256: ea708c2315f8ff4258f0d6bc92e0963a91e19f2f530cdc04ef9ab47f488ba8e1
-        size: 21018072
+        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-windows-x86_64-AVX2-v0.4.2-dev_166a7fd1.zip
+        sha256: 7b192226a26db2afa6beb18fb06b89a1f91aed2b315cd39603ffe6b25d9e8652
+        size: 21019162
       macos-arm64:
-        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-macos-arm64-v0.4.2-dev_1526ade4.zip
-        sha256: 046e79aea9b9eca52a764b1647fd045a7f002a49f44ade1ffb172b471b5360cf
-        size: 8790736
+        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-macos-arm64-v0.4.2-dev_166a7fd1.zip
+        sha256: cafabb19742d863d8002e5a4278e0082250673396aa67e361ddaa9570aa5b6da
+        size: 8795451
       macos-x64:
-        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-macos-x64-v0.4.2-dev_1526ade4.zip
-        sha256: 2a6fe102c958135a3242ddaf616b85527572b93d98bed2bbd60844cce5b5a16a
-        size: 9335382
+        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-macos-x64-v0.4.2-dev_166a7fd1.zip
+        sha256: 133ef494bd6cc76be7dcded994efcdd999f943c6f10e87f13b69c8ea618e8bf4
+        size: 9337681
       linux-x64:
-        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-linux-x86_64-AVX2-v0.4.2-dev_1526ade4.tar.xz
-        sha256: e40a9a9b4c472d9fe59e5f6e87012c578f098621e4e6fab3fe1eea5ebca3c3b1
-        size: 23598464
+        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-linux-x86_64-AVX2-v0.4.2-dev_166a7fd1.tar.xz
+        sha256: ab796ff3e2df449f3d008892ed9db412ca0534aee6f7cdd4334c14efc2473946
+        size: 23596776
