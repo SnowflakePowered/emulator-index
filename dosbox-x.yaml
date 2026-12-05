@@ -30,21 +30,21 @@ stable:
         size: 102364921
 preview: []
 nightly:
-  - version: 3b4d84a
+  - version: 101ae5a
     assets:
       win-x64:
-        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/15631569519.zip
-        sha256: d49ea837e01f2c8dcfcd4a251225ff46f49c94495543ebc8efbea6f3f1a4603c
-        size: 45279386
+        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/15913747940.zip
+        sha256: f2a31de5fe656e7217011e1c5570d51ebe01cac95665045bf8447acfbb39c531
+        size: 45279664
       macos-arm64:
-        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/15632149181.zip
-        sha256: 792cb5d2e350be03e9a86fd39b1aebebcf80ede1cd97049f590adcaaba200db0
-        size: 93879550
+        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/15914146865.zip
+        sha256: 3c386b8f5dedc8c3c930c422cb4d95ac5083d649d41078a43018df38445036a4
+        size: 93879680
       macos-x64:
-        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/15636661645.zip
-        sha256: fe4dd9ac456f970820907cb2ace1c0e4f8fa95bfb746b3c659102c7cc961c7d5
-        size: 101852099
+        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/15914078044.zip
+        sha256: 8cfd0516e91d153806bcaf878e6fb044cc43d82bd9003183787d494b5376c629
+        size: 101852409
       linux-x64:
-        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/15633233856.zip
-        sha256: 93379a686fcce105d2049860de05952aa112904582c40f0c46fd8774b4d1941f
-        size: 84530564
+        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/15913207003.zip
+        sha256: 97dd826c6651bfdc354e8e10fbe1631edd3f003c16de52b56de23df15e6fca17
+        size: 84530526
