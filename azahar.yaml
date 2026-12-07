@@ -146,18 +146,18 @@ preview:
         sha256: 8d1311c7641c2fcfa2bc384963fc51773e7b92158e4abdb73e08e23385d91905
         size: 135330296
 nightly:
-  - version: 104e0d1
-    run: 47490345407
+  - version: 1de79fa
+    run: 47697094709
     assets:
       win-x64:
-        url: https://nightly.link/azahar-emu/azahar/actions/artifacts/15922203808.zip
-        sha256: cc3f93af083b68641e7a1c50582f82dd86dbfcd6b7ec5e41f22835b5173f39d0
-        size: 53735379
+        url: https://nightly.link/azahar-emu/azahar/actions/artifacts/16008612400.zip
+        sha256: e3b5673fb87809ad39ca8a60ad71bd62b28b4901e3cd383433141c7554d0499c
+        size: 53745497
       macos-arm64:
-        url: https://nightly.link/azahar-emu/azahar/actions/artifacts/15922985581.zip
-        sha256: 5f6dec99baebf38f2555d8fd82eb4ef3b12a437944a360bd441e9de035f9befd
-        size: 345882557
+        url: https://nightly.link/azahar-emu/azahar/actions/artifacts/16009054174.zip
+        sha256: 8c226c43ad104528a19481d3ad22eaf6a7c9c30203e274b99ac8cea9e4db2c24
+        size: 345884039
       linux-x64:
-        url: https://nightly.link/azahar-emu/azahar/actions/artifacts/15921506914.zip
-        sha256: c4f37ea0b72ea56bc2de2357a975812f0806ad1e8ea75413062f4cb38d908fa6
-        size: 135041502
+        url: https://nightly.link/azahar-emu/azahar/actions/artifacts/16008695207.zip
+        sha256: f38bb15631b3308e2793c84749e28960eea22ea5504836f3779d0f75bafc0bdd
+        size: 135034794
