@@ -16,13 +16,13 @@ stable:
         size: 34289284
 preview: []
 nightly:
-  - version: 8818c4f
+  - version: 7a2b317
     assets:
       win-x64:
-        url: https://nightly.link/melonDS-emu/melonDS/actions/artifacts/15683730545.zip
-        sha256: 8de9ef35fba47d3242987cd302323fa3cd022b7b803c0a0aa9e874c538847cb0
-        size: 13206400
+        url: https://nightly.link/melonDS-emu/melonDS/actions/artifacts/16107584792.zip
+        sha256: 8be5d6594ab3a83907a8faddb6ee6c9696c284a4bcdf88029e519cfbdcd92885
+        size: 13206399
       macos-arm64:
-        url: https://nightly.link/melonDS-emu/melonDS/actions/artifacts/15683347021.zip
-        sha256: c65ceebe93948422230ba1c48e7c0bbbd22f0d145c00358e29abe5a0e590ea96
-        size: 25014599
+        url: https://nightly.link/melonDS-emu/melonDS/actions/artifacts/16109347712.zip
+        sha256: bb0f5a49eee25d4bc48e74b57dd9658b981b772cc4db879f1ebfda370b09a3f6
+        size: 25013313
