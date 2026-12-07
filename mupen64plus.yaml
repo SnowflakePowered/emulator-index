@@ -16,13 +16,13 @@ stable:
         size: 1888406
 preview: []
 nightly:
-  - version: a9ca8ec
+  - version: eb40331
     assets:
       win-x64:
-        url: https://github.com/mupen64plus/mupen64plus-core/releases/download/nightly-build/mupen64plus-core-msvc-x64-ga9ca8ec.zip
-        sha256: 74893c7e04abacbb4f9c909f6c65ff75bcef9df689c8ca5826b79eb44c06fe32
-        size: 2322116
+        url: https://github.com/mupen64plus/mupen64plus-core/releases/download/nightly-build/mupen64plus-core-msvc-x64-geb40331.zip
+        sha256: 554eb0f495a6dac1f6c7d545ca53824b5d4c354358d356144e9fa51609f5708d
+        size: 2322785
       linux-x64:
-        url: https://github.com/mupen64plus/mupen64plus-core/releases/download/nightly-build/mupen64plus-core-linux-x64-ga9ca8ec.tar.gz
-        sha256: 33565a517fdc649e42c7cf05939366537dfc38c31afe5378b04bb80bacc59572
-        size: 1068386
+        url: https://github.com/mupen64plus/mupen64plus-core/releases/download/nightly-build/mupen64plus-core-linux-x64-geb40331.tar.gz
+        sha256: 02670e6fa12cf320263c30af5d274409ce158bdc836b7785b3cc2ba9c0ccd371
+        size: 1092129
