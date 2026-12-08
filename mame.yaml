@@ -8,13 +8,17 @@ stable:
         size: 87626249
 preview: []
 nightly:
-  - version: 6e3e51c
+  - version: 66f1972
     assets:
       win-x64:
-        url: https://nightly.link/mamedev/mame/actions/artifacts/16008687901.zip
-        sha256: 31d9cf02a723c408d0199e4be0fd0f6cac3dc5e4b0556678427a110c7496a595
-        size: 144279503
+        url: https://nightly.link/mamedev/mame/actions/artifacts/16117387584.zip
+        sha256: f3e4f6f028e8feb4aed4d5bc975432e323e90f9636a66d6b9effa8b464d85300
+        size: 144295583
       macos-arm64:
-        url: https://nightly.link/mamedev/mame/actions/artifacts/16006937893.zip
-        sha256: ae54438d85920de1cad6564e32568ce52090a09217282ea9c1f02605fe4f90ac
-        size: 114429822
+        url: https://nightly.link/mamedev/mame/actions/artifacts/16113523443.zip
+        sha256: 1cd9a8377331a51c14c07e1bee749634a2608941d329ee7df7bef38549b9f845
+        size: 114455201
+      linux-x64:
+        url: https://nightly.link/mamedev/mame/actions/artifacts/16116973309.zip
+        sha256: e72cb6a190fa6c9bc2855fe1a7bf1fb1bbd70599f777f8de90f75bd432b2f383
+        size: 131571284
