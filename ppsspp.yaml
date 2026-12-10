@@ -1,5 +1,19 @@
 name: ppsspp
 stable:
+  - version: "2.0"
+    assets:
+      win-x64:
+        url: https://github.com/hrydgard/ppsspp/releases/download/v2.0/PPSSPP-v2.0-Windows-x64.zip
+        sha256: 85f948911ba7533d1fa4dc5aa03cdea137a74bb3311e0794979117181fc2dcf8
+        size: 20628181
+      macos-arm64:
+        url: https://github.com/hrydgard/ppsspp/releases/download/v2.0/PPSSPPSDL-macOS-v2.0.zip
+        sha256: 448b5057f3317f102819c4cdad2a586dad4b5360346e08999f8102b560447b11
+        size: 27878711
+      linux-x64:
+        url: https://github.com/hrydgard/ppsspp/releases/download/v2.0/PPSSPP-v2.0-anylinux-x86_64.AppImage
+        sha256: 3246e24f7eac5f53f19022bda9e75f59acce7e8c2f71ef1bf3718a20e3668ef7
+        size: 60940026
   - version: 1.20.4
     assets:
       win-x64:
@@ -16,17 +30,17 @@ stable:
         size: 50689748
 preview: []
 nightly:
-  - version: v1.20.4-5697-g0f5db88004ff
+  - version: v2.0
     assets:
       win-x64:
-        url: https://builds.ppsspp.org/builds/v1.20.4-5697-g0f5db88004ff/ppsspp_win_v1.20.4-5697-g0f5db88004ff.zip
-        sha256: f5eeddb4b3e2584dce50caf3e1d1ffab207ce7350c3e0b5fb624583bc9cd0db9
-        size: 28309974
+        url: https://builds.ppsspp.org/builds/v2.0/ppsspp_win_v2.0.zip
+        sha256: e35cfb160a3f6e53a1464113acd9b4e76473b4f46f3926452b6503e59e51ddac
+        size: 28315382
       macos-arm64:
-        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/16199557532.zip
-        sha256: 7ed88782528a52812feaa1956021118b2f812bee9aba0cdf3d9a1e1aec76a348
-        size: 45714911
+        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/16294595053.zip
+        sha256: d75fd1be7f1b117080a979c380d04e8cdcbdcdfbd5beef234b97e275e67acfcc
+        size: 45718725
       linux-x64:
-        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/16199547273.zip
-        sha256: 15ade77071014385bb5f2fff601d4e0513728a69a7b01721b6fa8f92ccbd0bc2
-        size: 60759790
+        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/16292966763.zip
+        sha256: d3554b0d36f485987758250511955ea5a17d2d21b1414ef339661f76157ef145
+        size: 60740027
