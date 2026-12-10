@@ -1,5 +1,11 @@
 name: winuae
 stable:
+  - version: 6.1.0
+    assets:
+      win-x64:
+        url: https://download.abime.net/winuae/releases/WinUAE6100_x64.zip
+        sha256: 35d08ccdea0289c9186b550607ec50156c2bffc271a968aa6acb97801fb20eec
+        size: 13918811
   - version: 6.0.3
     assets:
       win-x64:
@@ -8,9 +14,9 @@ stable:
         size: 11374798
 preview: []
 nightly:
-  - version: 6637c1a
+  - version: 91fade1
     assets:
       win-x64:
-        url: https://nightly.link/tonioni/WinUAE/actions/artifacts/16155247265.zip
-        sha256: be078624c93d43e025348aa4cfad0c17ab7d2eae946a52915d139fecfc691b92
-        size: 13523829
+        url: https://nightly.link/tonioni/WinUAE/actions/artifacts/16313640313.zip
+        sha256: 54f936200c18c46121b71c23a04637dc2a8ee87103ca8ce333079f2fcd92fd6f
+        size: 13526170
