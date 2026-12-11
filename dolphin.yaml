@@ -30,17 +30,17 @@ stable:
         size: 17798088
 preview: []
 nightly:
-  - version: 2609-364
+  - version: 2609-370
     assets:
       win-x64:
-        url: https://dl.dolphin-emu.org/builds/d8/6d/dolphin-master-2609-364-x64.7z
-        sha256: 074feb3ee493d9cbeffb0b8e3962cc7a69c5d1617d63e6045ed4f80691290231
-        size: 20171349
+        url: https://dl.dolphin-emu.org/builds/23/50/dolphin-master-2609-370-x64.7z
+        sha256: 999a054c2b57f49bcae349020bcc745e057d8cc4bae75140cdc05ecd40c9b76c
+        size: 20170376
       macos-arm64:
-        url: https://dl.dolphin-emu.org/builds/a2/ad/dolphin-master-2609-364-universal.dmg
-        sha256: 0b4a4e69aec6d38930cbd52f63eb8e67eb9a8fcddf8243104eca9d599f909850
-        size: 50749471
+        url: https://dl.dolphin-emu.org/builds/77/0c/dolphin-master-2609-370-universal.dmg
+        sha256: e31d9fab1da7d2ae180a685c596062ef6c6e019e98a1849c9afc57e56222e641
+        size: 50645224
       linux-x64:
-        url: https://dl.dolphin-emu.org/builds/58/9e/dolphin-master-2609-364-x86_64.flatpak
-        sha256: 212423d1f06121829b3a348b174425f885d899e0734bd956400768b5458f0e69
-        size: 17832472
+        url: https://dl.dolphin-emu.org/builds/0d/e2/dolphin-master-2609-370-x86_64.flatpak
+        sha256: 81e61a5f6d5ef257ba5f7dbd25681ee68bc486f306d22749a8b518ac0b4a72a8
+        size: 17823928
