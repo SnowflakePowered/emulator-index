@@ -2,17 +2,17 @@ name: vita3k
 stable: []
 preview: []
 nightly:
-  - version: f58ed33
+  - version: 03f2ee9
     assets:
       win-x64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-latest.zip
-        sha256: 50e53505fbe5d216799538d21db3252deaf6ec7d1c62de68a04c78cb0760d055
-        size: 38471530
+        sha256: 5f1b0e14cf0ed4dff2d28a395cb5bac9ec0af6fc3c5e66c5e97453e2262a1fd1
+        size: 38471847
       macos-arm64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/macos-arm64-latest.dmg
-        sha256: fec4c54ceb932272e2f649e95a394268362a048ff04eb02f8cb7e61ef55d98b9
-        size: 60925751
+        sha256: d006789f006917205239ab1e4020d83af06adbeeb3faac29d3e718d3b31368fb
+        size: 60925337
       linux-x64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage
-        sha256: c008a18191f6c3735e33bae73e77248237c5e3c53683de4a8857de57b586a0d8
-        size: 90941359
+        sha256: 557c84951c6a633ee9d0283cf9a759c1cdaa1234e35bf6c6eeaf79bc0687f0e6
+        size: 90942990
