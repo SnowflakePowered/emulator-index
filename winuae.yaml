@@ -14,9 +14,9 @@ stable:
         size: 11374798
 preview: []
 nightly:
-  - version: 91fade1
+  - version: a3496e2
     assets:
       win-x64:
-        url: https://nightly.link/tonioni/WinUAE/actions/artifacts/16313640313.zip
-        sha256: 54f936200c18c46121b71c23a04637dc2a8ee87103ca8ce333079f2fcd92fd6f
-        size: 13526170
+        url: https://nightly.link/tonioni/WinUAE/actions/artifacts/16429377442.zip
+        sha256: 51cf7a0b89390d0a6ff8c7f093ce085bf25643951e822a4e907dc5659834e3d1
+        size: 13530116
