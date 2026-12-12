@@ -1,5 +1,23 @@
 name: denise
 stable:
+  - version: "3.0"
+    assets:
+      win-x64:
+        url: https://github.com/piciji/denise/releases/download/v3.0/denise_win64_v3.0.zip
+        sha256: 5f5dc78b80d8ff21af5aaae8b9cd1b43cc41fa879db27bd57049778a83e62795
+        size: 22662057
+      macos-arm64:
+        url: https://github.com/piciji/denise/releases/download/v3.0/denise_macos_arm64_v3.0.dmg.bz2
+        sha256: 5052751c942c85878e528004d9ca8e94265464189718b6b5d628b07745c4999c
+        size: 20631276
+      macos-x64:
+        url: https://github.com/piciji/denise/releases/download/v3.0/denise_macos_x64_v3.0.dmg.bz2
+        sha256: feb13b26e5dc9e24ed745e4d352b9154ede5bbde3b013357b7ceb99cbdebb845
+        size: 21105784
+      linux-x64:
+        url: https://github.com/piciji/denise/releases/download/v3.0/denise_linux_v3.0.flatpak
+        sha256: db0fd946d5a0cbe788e121784e418021aba52de59d0270074ee6acbbb61a58f9
+        size: 16153992
   - version: "2.9"
     assets:
       win-x64:
