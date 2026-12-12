@@ -16,17 +16,17 @@ stable:
         size: 25208000
 preview: []
 nightly:
-  - version: 9214-c0cc8c2
+  - version: 9221-6a2c66e
     assets:
       win-x64:
-        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-07-win64-9214-c0cc8c24d12c43e1a5b36ff1aee52de10ba0dcc0.7z
-        sha256: e3b8be8258871f1b625a2229e581f5f6cce32789a4d8f5b881b599f13e943076
-        size: 15621571
+        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-11-win64-9221-6a2c66e6afc999c069edd1a4dd2f22f29ff39d7b.7z
+        sha256: 175ac6872b826d7cab5d2722cc34761d3eb004132757e1d5da9bb2f9e8364f23
+        size: 15621184
       macos-arm64:
-        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-07-macos-9214-c0cc8c24d12c43e1a5b36ff1aee52de10ba0dcc0.dmg
-        sha256: 5c079ed0e7fb0ada5501ed0f5545d7002bda7ab75adb8dbd1f1a32c88ea56435
-        size: 32160199
+        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-11-macos-9221-6a2c66e6afc999c069edd1a4dd2f22f29ff39d7b.dmg
+        sha256: 0f79144c3f6b5dc2c8dfa176567e5cc4f475d95dbd55654b58d08550050a6085
+        size: 32160394
       linux-x64:
-        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-07-appimage-x64-9214-c0cc8c24d12c43e1a5b36ff1aee52de10ba0dcc0.appimage
-        sha256: 57f3ce91a131c72c3f628559d0626ff50ac117eaa31dea66b09c066de8be4e96
-        size: 27462136
+        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-11-appimage-x64-9221-6a2c66e6afc999c069edd1a4dd2f22f29ff39d7b.appimage
+        sha256: 575a9f52024a4a9fc317ef2ac59dafabd8c6bc66ea4f12ab63f410e057301c43
+        size: 27458040
