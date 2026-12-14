@@ -1,5 +1,23 @@
 name: azahar
 stable:
+  - version: 2127.1.1
+    assets:
+      win-x64:
+        url: https://github.com/azahar-emu/azahar/releases/download/2127.1.1/azahar-windows-msvc-2127.1.1.zip
+        sha256: 8112649fa70d582d3df3659991b369b50278c37782cd2881d52cc462fbad22d1
+        size: 53744422
+      macos-arm64:
+        url: https://github.com/azahar-emu/azahar/releases/download/2127.1.1/azahar-macos-arm64-2127.1.1.zip
+        sha256: d5f8642611be4c6cdff71b77f865ed2bbfca0fff4334df710db90e613edeb67c
+        size: 114422109
+      macos-x64:
+        url: https://github.com/azahar-emu/azahar/releases/download/2127.1.1/azahar-macos-x86_64-2127.1.1.zip
+        sha256: 046ebb3c601f41c480b054c3810768e515f11c6dd3af9d2d968fc3a18a289017
+        size: 102018504
+      linux-x64:
+        url: https://github.com/azahar-emu/azahar/releases/download/2127.1.1/azahar.AppImage
+        sha256: 0338235f2391744ec4ce11b624e5d4b1ff59b344175f91d5e7d7c2c65fd59641
+        size: 135600632
   - version: "2127.1"
     assets:
       win-x64:
