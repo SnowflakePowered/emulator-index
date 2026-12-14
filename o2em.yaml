@@ -1,0 +1,10 @@
+name: o2em
+stable:
+  - version: "1.18"
+    assets:
+      win-x86:
+        url: https://downloads.sourceforge.net/project/o2em/o2em/1.18/o2em118win.zip
+        sha256: 554722a07ceb8707e8ad8cd5f60a710cb5c8ed6ff124302a539aaa94bde4613a
+        size: 266022
+preview: []
+nightly: []

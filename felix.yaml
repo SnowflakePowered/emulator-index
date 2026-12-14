@@ -1,0 +1,10 @@
+name: felix
+stable:
+  - version: 0.6.4
+    assets:
+      win-x64:
+        url: https://github.com/laoo/Felix/releases/download/v0.6.4/Felix.exe
+        sha256: f507ab2b2a4d203018e82275f38bef9626cb080ae71b01d96e33e6953158d801
+        size: 1513472
+preview: []
+nightly: []

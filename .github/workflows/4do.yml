@@ -1,0 +1,57 @@
+name: update-4do
+
+on:
+  schedule:
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  SITE: https://sourceforge.net/projects/fourdo
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # 4DO has no public repository for releases and only publishes
+      # tagged versions on SourceForge, so only stable is filled in (the
+      # highest version listed; history is kept, newest first). It is a
+      # 32-bit Windows-only program with no preview or nightly channel.
+      - name: Update stable
+        run: |
+          version=$(curl -fsSL "$SITE/rss?path=/" \
+            | grep -oE '4DO_[0-9]+([.][0-9]+)+[.]zip' | grep -oE '[0-9]+([.][0-9]+)+' \
+            | sort -V | tail -1)
+          [ -n "$version" ] || { echo "download link not found"; exit 1; }
+
+          url="https://downloads.sourceforge.net/project/fourdo/4DO_$version.zip"
+          entry=$(jq -nc --arg v "$version" --arg url "$url" '{version: $v, assets: {"win-x86": $url}}')
+          ENTRY=$entry VER=$version yq -i -P '
+            .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
+          ' 4do.yaml
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh 4do.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- 4do.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 4do.yaml
+          git commit -m "4do: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1

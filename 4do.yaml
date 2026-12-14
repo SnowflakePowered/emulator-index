@@ -1,0 +1,10 @@
+name: 4do
+stable:
+  - version: 1.3.2.4
+    assets:
+      win-x86:
+        url: https://downloads.sourceforge.net/project/fourdo/4DO_1.3.2.4.zip
+        sha256: 1b24dfaa5715f8585fbddf4ded4fff508f22cb93e86b8804ae2d57849bdba212
+        size: 1537833
+preview: []
+nightly: []

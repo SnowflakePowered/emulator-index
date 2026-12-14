@@ -1,0 +1,58 @@
+name: update-o2em
+
+on:
+  schedule:
+    - cron: "45 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  SITE: https://sourceforge.net/projects/o2em
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # O2EM has no public repository for releases and only publishes
+      # tagged versions on SourceForge, so only stable is filled in (the
+      # highest version listed; history is kept, newest first). It is a
+      # 32-bit Windows program (the Linux build stopped at 1.16) with no
+      # preview or nightly channel.
+      - name: Update stable
+        run: |
+          version=$(curl -fsSL "$SITE/rss?path=/o2em" \
+            | grep -oE 'o2em/[0-9]+[.][0-9]+/o2em[0-9]+win[.]zip' | cut -d/ -f2 \
+            | sort -V | tail -1)
+          [ -n "$version" ] || { echo "download link not found"; exit 1; }
+
+          url="https://downloads.sourceforge.net/project/o2em/o2em/$version/o2em${version//./}win.zip"
+          entry=$(jq -nc --arg v "$version" --arg url "$url" '{version: $v, assets: {"win-x86": $url}}')
+          ENTRY=$entry VER=$version yq -i -P '
+            .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
+          ' o2em.yaml
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh o2em.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- o2em.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add o2em.yaml
+          git commit -m "o2em: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1

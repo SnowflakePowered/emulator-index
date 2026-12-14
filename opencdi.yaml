@@ -1,0 +1,10 @@
+name: opencdi
+stable:
+  - version: 0.4.5
+    assets:
+      win-x64:
+        url: https://github.com/sigsantilio/opencdi/releases/download/v0.4.5/opencdi-v0.4.5-windows-x64.zip
+        sha256: 74487c33fa8f022082d087d8ad308d97e1962b6b732ba5a493f50550b16add65
+        size: 2712972
+preview: []
+nightly: []

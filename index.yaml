@@ -113,3 +113,24 @@ emulators:
   altirra:
     repository: https://www.virtualdub.org/altirra.html
     license: GPL-2.0
+  atari800:
+    repository: https://github.com/atari800/atari800
+    license: GPL-2.0
+  prosystem:
+    repository: https://github.com/gstanton/ProSystem1_3
+    license: GPL-2.0
+  felix:
+    repository: https://github.com/laoo/Felix
+    license: MIT
+  opencdi:
+    repository: https://github.com/sigsantilio/opencdi
+    license: MIT
+  o2em:
+    repository: https://sourceforge.net/projects/o2em/
+    license: Artistic-1.0
+  4do:
+    repository: https://sourceforge.net/projects/fourdo/
+    license: GPL-2.0
+  5do:
+    repository: https://github.com/purelogiccode/5DO
+    license: LGPL-2.1 (FreeDO modified, non-commercial)
