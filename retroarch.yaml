@@ -16,17 +16,17 @@ stable:
         size: 179361448
 preview: []
 nightly:
-  - version: "2026-12-13"
+  - version: "2026-12-14"
     assets:
       win-x64:
-        url: https://buildbot.libretro.com/nightly/windows/x86_64/2026-12-13_RetroArch.7z
-        sha256: 3aa7e5943068d728f0313eba25ddfc16450a81b0f51f68817d0b964f856e2689
-        size: 239310624
+        url: https://buildbot.libretro.com/nightly/windows/x86_64/2026-12-14_RetroArch.7z
+        sha256: bd38b9cb4a9806b23e3ac7f0be73d121c464b2be2da40ffb4976c9ce92fe3d34
+        size: 239333224
       macos-arm64:
-        url: https://buildbot.libretro.com/nightly/apple/osx/universal/2026-12-13_RetroArch_Metal.dmg
-        sha256: 03915d0a4c77429e4a7e863e6ed2e09459dbc5220af677dd71f60f6f0223b3be
-        size: 250992057
+        url: https://buildbot.libretro.com/nightly/apple/osx/universal/2026-12-14_RetroArch_Metal.dmg
+        sha256: e8fa3404f538dca4f1c0db3f914cd3b4e7d72f9a747d1e4a7ebff6d35f49d84f
+        size: 250933440
       linux-x64:
-        url: https://buildbot.libretro.com/nightly/linux/x86_64/2026-12-13_RetroArch.7z
-        sha256: 2fb4ce08840c8fd66b0646513fb3868fff5217db1d4878bdcdc9c4724a9eb1e7
-        size: 195016613
+        url: https://buildbot.libretro.com/nightly/linux/x86_64/2026-12-14_RetroArch.7z
+        sha256: 6dceb0704105b6755a276b1151e563b5d5cf18a4e7d5727e1fe7b5cf992d3b10
+        size: 195041137
