@@ -91,6 +91,24 @@ stable:
         sha256: af037f8b775198f636b14bcfe63fb401b02246ebfefe1025bb905ce042556960
         size: 103684600
 preview:
+  - version: 2128.0-alpha1
+    assets:
+      win-x64:
+        url: https://github.com/azahar-emu/azahar/releases/download/2128.0-alpha1/azahar-windows-msvc-2128.0-alpha1.zip
+        sha256: dc88b1b24120eaf159a07157fa428ec06228a304041980411c0f7f8d4b4c7bb3
+        size: 54049830
+      macos-arm64:
+        url: https://github.com/azahar-emu/azahar/releases/download/2128.0-alpha1/azahar-macos-arm64-2128.0-alpha1.zip
+        sha256: cfc74781552dac5fcd394aa5efbe28ace10c83aa37a3df9766ff1db6f1c6b992
+        size: 114576472
+      macos-x64:
+        url: https://github.com/azahar-emu/azahar/releases/download/2128.0-alpha1/azahar-macos-x86_64-2128.0-alpha1.zip
+        sha256: 3385a1d73644fc7f37a14c94e77a909c1094792c2d17571a4d944a34e228d7e1
+        size: 102417400
+      linux-x64:
+        url: https://github.com/azahar-emu/azahar/releases/download/2128.0-alpha1/azahar.AppImage
+        sha256: 2ae6725b10350234adf0a3132d3eff3f092c3ac827e31498b2c87b66766c623e
+        size: 135862776
   - version: 2127.0-alpha4
     assets:
       win-x64:
@@ -164,12 +182,18 @@ preview:
         sha256: 8d1311c7641c2fcfa2bc384963fc51773e7b92158e4abdb73e08e23385d91905
         size: 135330296
 nightly:
-  - version: 1517dc2
-    run: 49376441523
+  - version: 6d60f10
+    run: 49409609268
     assets:
       win-x64:
-        url: https://nightly.link/azahar-emu/azahar/actions/artifacts/16805443888.zip
+        url: https://nightly.link/azahar-emu/azahar/actions/artifacts/16819907312.zip
+        sha256: 4e1182248154a8b609ad6013bf7fe8ad373a40364aa6e725ace390e2b2628085
+        size: 53776142
       macos-arm64:
-        url: https://nightly.link/azahar-emu/azahar/actions/artifacts/16811626628.zip
+        url: https://nightly.link/azahar-emu/azahar/actions/artifacts/16827226648.zip
+        sha256: 31d085bdc1a55803ecc23382911b3d610c21104a6d8b90ae2c66824d878d93e1
+        size: 346038862
       linux-x64:
-        url: https://nightly.link/azahar-emu/azahar/actions/artifacts/16803942531.zip
+        url: https://nightly.link/azahar-emu/azahar/actions/artifacts/16818751953.zip
+        sha256: ef4dfb7097ecd79b09cd4e98b5a8f88548bda15c4827082947dbad023520bd58
+        size: 135080919
