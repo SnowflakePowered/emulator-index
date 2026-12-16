@@ -44,17 +44,17 @@ stable:
         size: 32964443
 preview: []
 nightly:
-  - version: 2026-12-14-e2481d4
+  - version: 2026-12-15-1527741
     assets:
       win-x64:
-        url: https://github.com/shadps4-emu/shadPS4/releases/download/Pre-release-shadPS4-2026-12-14-e2481d4d6d130297877919270f458fbc2b470e99/shadps4-win64-sdl-2026-12-14-e2481d4.zip
-        sha256: 5b344bcd575a0bf4960a2ccf3a59262adcd031f63624aecc3b34a0a18370651d
-        size: 33699963
+        url: https://github.com/shadps4-emu/shadPS4/releases/download/Pre-release-shadPS4-2026-12-15-1527741410d382beb5391af2034d43f975bad1ac/shadps4-win64-sdl-2026-12-15-1527741.zip
+        sha256: 940e501a51d9eb9ebe96e45f02697dc401ad96b9b710ab5e5b83073aa57b9edd
+        size: 33700876
       macos-arm64:
-        url: https://github.com/shadps4-emu/shadPS4/releases/download/Pre-release-shadPS4-2026-12-14-e2481d4d6d130297877919270f458fbc2b470e99/shadps4-macos-sdl-2026-12-14-e2481d4.zip
-        sha256: a5b7252b5d44f0ec4a5f5643872e343374a643bcc4cc4d689be0bd26bbbe187a
-        size: 39382124
+        url: https://github.com/shadps4-emu/shadPS4/releases/download/Pre-release-shadPS4-2026-12-15-1527741410d382beb5391af2034d43f975bad1ac/shadps4-macos-sdl-2026-12-15-1527741.zip
+        sha256: 9be3405e1493436954e827549dd96c474cedffa86f54e2f713f1f108b7f54afc
+        size: 39384276
       linux-x64:
-        url: https://github.com/shadps4-emu/shadPS4/releases/download/Pre-release-shadPS4-2026-12-14-e2481d4d6d130297877919270f458fbc2b470e99/shadps4-linux-sdl-2026-12-14-e2481d4.zip
-        sha256: 11c5a15a5d854ac5c74b121dbc3ae57b98f8fda5eb54011d13a02dc56c2c3b81
-        size: 35656659
+        url: https://github.com/shadps4-emu/shadPS4/releases/download/Pre-release-shadPS4-2026-12-15-1527741410d382beb5391af2034d43f975bad1ac/shadps4-linux-sdl-2026-12-15-1527741.zip
+        sha256: 9659b661a30835e60ff4c18c1d6017c1649b3b5ce55d456ef799f0fd1bfa1ab9
+        size: 35678174
