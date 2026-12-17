@@ -1,5 +1,19 @@
 name: ppsspp
 stable:
+  - version: 2.0.1
+    assets:
+      win-x64:
+        url: https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-v2.0.1-Windows-x64.zip
+        sha256: 99cf39eb734f3815cbaa777478f4f72b1c3c689a28dd37af11f77b6b4b010157
+        size: 20702743
+      macos-arm64:
+        url: https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPPSDL-macOS-v2.0.1.zip
+        sha256: 810b3b7e5bb09b7b53e4c7485c5b0ca2103a54b35b91bcdafad9889dd3f078c3
+        size: 30046980
+      linux-x64:
+        url: https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-v2.0.1-anylinux-x86_64.AppImage
+        sha256: 410bb04b598ff084a469d9cd77885c1c03f190510e9b6875e6a4d9fecc534a78
+        size: 61146883
   - version: "2.0"
     assets:
       win-x64:
@@ -30,13 +44,17 @@ stable:
         size: 50689748
 preview: []
 nightly:
-  - version: v2.0-371-g08272e677e08
+  - version: v2.0.1-6-g679e3400feaf
     assets:
       win-x64:
-        url: https://builds.ppsspp.org/builds/v2.0-371-g08272e677e08/ppsspp_win_v2.0-371-g08272e677e08.zip
-        sha256: 8dd3adcb0567d93d47d9228e31edecfdd2626653a0215b8567bff1cc73a02982
-        size: 28427457
+        url: https://builds.ppsspp.org/builds/v2.0.1-6-g679e3400feaf/ppsspp_win_v2.0.1-6-g679e3400feaf.zip
+        sha256: df57c735614b25c111451dea2efd794d0140873bf3a981683623b3bdbaf93ec7
+        size: 28429027
+      macos-arm64:
+        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/17119326587.zip
+        sha256: 04e47cffeccd9d4f17572c68d57e8b4cee48297fc11a81634cfdc5d7cbcad6cd
+        size: 48001059
       linux-x64:
-        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/17012523378.zip
-        sha256: 88dee4f1e067d15ad7aca60ced096447eee44fdc2cdc8188230e600168e7229d
-        size: 60948331
+        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/17117796510.zip
+        sha256: 041b4e979007451a15e7522c17ad222ebb55255d0d91e4796c4ef9c3be55af50
+        size: 60944794
