@@ -20,21 +20,13 @@ stable:
         size: 39623318
 preview: []
 nightly:
-  - version: "7756516"
+  - version: 8c7f540
     assets:
       win-x64:
-        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/15372195877.zip
-        sha256: 31a0f66587fa8c159a3ae600bcb75b10ed5709788ab34bb76af43a1f445d336a
-        size: 32974711
+        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17084939907.zip
       macos-arm64:
-        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/15372307359.zip
-        sha256: 41b561dd24172a5e43af6bcfd42de121c048f5acf9ce06fff7d4fb72c9c8de97
-        size: 55527218
+        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17087045794.zip
       macos-x64:
-        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/15372717474.zip
-        sha256: 48f9007be71b7eb7cfc487dd7979b63ba4b479419e42e7d231015ef2d79619ce
-        size: 59818751
+        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17087472661.zip
       linux-x64:
-        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/15370544793.zip
-        sha256: b5231c4b43c2a0afa41f7353ec12e9e654a33bbf0b5edc121a50698f789615f1
-        size: 33563239
+        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17086727241.zip
