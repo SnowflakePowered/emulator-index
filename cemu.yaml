@@ -16,21 +16,21 @@ stable:
         size: 61423960
 preview: []
 nightly:
-  - version: fa7a265
+  - version: 2a7f632
     assets:
       win-x64:
-        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/15933520092.zip
-        sha256: 6c3e5626e0047e4b08675b5a3678b4ef29be25589214a872dbf292b3682944d3
-        size: 17542159
+        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17110379854.zip
+        sha256: d83b8ab248c2bd63baa4444ae06fe97b6b7c5c7c6cbda30ea896ad209a7d1a2f
+        size: 17542473
       macos-arm64:
-        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/15932128792.zip
-        sha256: 3ce56d1b88cabdabf1486d4ca6e346f99c4ed3767c71f7754123670719294732
-        size: 34777626
+        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17112052107.zip
+        sha256: 95be146cac2d5b3cc8935a57eee293cfcd823af4acfed17bcf92c43f899c852e
+        size: 34777479
       macos-x64:
-        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/15932178573.zip
-        sha256: 90acd9335df383e8f75e117ff156ede902dd66d899850302c2492df1a371ce0c
-        size: 35831431
+        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17110388759.zip
+        sha256: ebecea028dde5f5cb9a1dd2ace2bf83c07aa3dd9bb99cab6b77d70f7a6dc077c
+        size: 35832767
       linux-x64:
-        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/15932069842.zip
-        sha256: 1e5dcc641687762602c17d0533662391875bd91349082f7c78c8c837ba4f7f58
-        size: 62061708
+        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17116085796.zip
+        sha256: 1f0cd6352408f3a8cc1813e255d212e8138603470b07461a4d293212f5beb2bc
+        size: 62060702
