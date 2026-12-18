@@ -44,3 +44,7 @@ nightly:
         url: https://flycast-builds.s3.fr-par.scw.cloud/linux/heads/dev-59683e0f276c3ab84b25c582212c469be2f61ecd/flycast-x86_64.AppImage
         sha256: ed15d370d248414719fcbf0e2b79df97d289f4cfb669efaccb58eac7362d88ba
         size: 19823096
+      linux-arm64:
+        url: https://flycast-builds.s3.fr-par.scw.cloud/linux/heads/dev-59683e0f276c3ab84b25c582212c469be2f61ecd/flycast-aarch64.AppImage
+        sha256: abda4ac9228029745ecf2e6242338becc9f7a04995bc1c31276e72bdad01d4b2
+        size: 19253768
