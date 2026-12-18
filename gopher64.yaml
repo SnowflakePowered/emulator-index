@@ -14,6 +14,10 @@ stable:
         url: https://github.com/gopher64/gopher64/releases/download/v1.2.4/gopher64-linux-x86_64
         sha256: d8d342936d5178ec9eccf7e9d793ae11b8fae57c9b98481d65cc3542901d9ab3
         size: 60960792
+      linux-arm64:
+        url: https://github.com/gopher64/gopher64/releases/download/v1.2.4/gopher64-linux-aarch64
+        sha256: 738390197d834093246d1055b578399c7935a873b855edf5a4a442c57012144b
+        size: 55385392
   - version: 1.2.2
     assets:
       win-x64:
