@@ -18,6 +18,10 @@ stable:
         url: https://github.com/nesdev-org/MesenCE/releases/download/2.2.1/Mesen_2.2.1_Linux_x64.zip
         sha256: c88ff4d251b407515c43d3332d641927655cd69fb538996b6a21da4509dbb58f
         size: 39623318
+      linux-arm64:
+        url: https://github.com/nesdev-org/MesenCE/releases/download/2.2.1/Mesen_2.2.1_Linux_ARM64.zip
+        sha256: 5030702ba13d043bf926ee3cc6c6a5d3567e08345e9c50b2df4d4d08b90ead30
+        size: 37903116
 preview: []
 nightly:
   - version: 8c7f540
@@ -38,3 +42,7 @@ nightly:
         url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17086727241.zip
         sha256: 4ef289a4d4d8dc5dfe312183b4f53c9d4364f5e27c5c6934b65e4b34f4256003
         size: 33749710
+      linux-arm64:
+        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17085124695.zip
+        sha256: a364b0559ad26f7a70fef35020ea5d545ba4812fb15eb57060772f5223c0e704
+        size: 31664758
