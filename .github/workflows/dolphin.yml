@@ -27,7 +27,8 @@ jobs:
               assets: ({
                 "win-x64":      asset("Windows x64"),
                 "macos-arm64":  asset("macOS (ARM/Intel Universal)"),
-                "linux-x64":  asset("Linux x86_64 (Flatpak)")
+                "linux-x64":    asset("Linux x86_64 (Flatpak)"),
+                "linux-arm64":  asset("Linux aarch64 (Flatpak)")
               } | with_entries(select(.value != null)))
             }'
 

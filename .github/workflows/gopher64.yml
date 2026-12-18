@@ -31,7 +31,8 @@ jobs:
               assets: ({
                 "win-x64":     asset("^gopher64-windows-x86_64[.]exe$"),
                 "macos-arm64": asset("^gopher64-macos-aarch64[.]zip$"),
-                "linux-x64":   asset("^gopher64-linux-x86_64$")
+                "linux-x64":   asset("^gopher64-linux-x86_64$"),
+                "linux-arm64": asset("^gopher64-linux-aarch64$")
               } | with_entries(select(.value != null)))
             }')
           ENTRY=$entry VER=$(jq -r .version <<<"$entry") yq -i -P '
@@ -52,7 +53,8 @@ jobs:
                 assets: ({
                   "win-x64":     url("gopher64-windows-x86_64"),
                   "macos-arm64": url("gopher64-macos-aarch64"),
-                  "linux-x64":   url("gopher64-linux-x86_64")
+                  "linux-x64":   url("gopher64-linux-x86_64"),
+                  "linux-arm64": url("gopher64-linux-aarch64")
                 } | with_entries(select(.value != null)))
               }')
           if [ "$(jq '.assets | length' <<<"$entry")" -gt 0 ]; then

@@ -32,7 +32,8 @@ jobs:
               assets: ({
                 "win-x64":     asset("-windows-x86_64[.]zip$"),
                 "macos-arm64": asset("-macOS-universal[.]zip$"),
-                "linux-x64":   asset("-appimage-x86_64[.]zip$")
+                "linux-x64":   asset("-appimage-x86_64[.]zip$"),
+                "linux-arm64": asset("-appimage-aarch64[.]zip$")
               } | with_entries(select(.value != null)))
             }')
           ENTRY=$entry VER=$(jq -r .version <<<"$entry") yq -i -P '

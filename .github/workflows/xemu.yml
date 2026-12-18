@@ -36,7 +36,8 @@ jobs:
                 assets: ({
                   "win-x64":     asset("-windows-x86_64[.]zip$"),
                   "macos-arm64": asset("-macos-universal(-unsigned)?[.]zip$"),
-                  "linux-x64":   asset("-x86_64[.]AppImage$")
+                  "linux-x64":   asset("-x86_64[.]AppImage$"),
+                  "linux-arm64": asset("-aarch64[.]AppImage$")
                 } | with_entries(select(.value != null)))
               }'
 

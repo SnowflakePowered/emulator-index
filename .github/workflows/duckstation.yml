@@ -32,7 +32,8 @@ jobs:
               assets: ({
                 "win-x64":     asset("^duckstation-windows-x64-release[.]zip$"),
                 "macos-arm64": asset("^duckstation-mac-release[.]zip$"),
-                "linux-x64":   asset("^DuckStation-x64[.]AppImage$")
+                "linux-x64":   asset("^DuckStation-x64[.]AppImage$"),
+                "linux-arm64": asset("^DuckStation-arm64[.]AppImage$")
               } | with_entries(select(.value != null)))
             }'
 

@@ -23,8 +23,9 @@ jobs:
       # preview = newest prerelease (e.g. a beta), but only while it is newer
       #           than the latest stable release; otherwise empty. Only the
       #           newest is kept.
-      # nightly = the last successful Jenkins build of master (the "Old
-      #           Recompiler (recommended)" builds). Only the newest is kept.
+      # nightly = the last successful Jenkins build of master. Older builds
+      #           came in several flavours; the "Old Recompiler (recommended)"
+      #           one is used when present. Only the newest is kept.
       - name: Update stable and preview
         run: |
           release_entry='
@@ -34,7 +35,8 @@ jobs:
               assets: ({
                 "win-x64":     asset("^86Box-Windows-64-"),
                 "macos-arm64": asset("^86Box-macOS-"),
-                "linux-x64":   asset("^86Box-Linux-x86_64-")
+                "linux-x64":   asset("^86Box-Linux-x86_64-"),
+                "linux-arm64": asset("^86Box-(NDR-)?Linux-arm64-")
               } | with_entries(select(.value != null)))
             }'
 
@@ -58,13 +60,14 @@ jobs:
           build=$(curl -fsSLg "$JENKINS/lastSuccessfulBuild/api/json?tree=number,artifacts[relativePath]")
           entry=$(jq -c --arg base "$JENKINS" '
             .number as $n
-            | def url($re): [.artifacts[].relativePath | select(test($re)) | "\($base)/\($n)/artifact/\(split("/") | map(@uri) | join("/"))"] | first;
+            | def url($re): [.artifacts[].relativePath | select(test("^(Old Recompiler [(]recommended[)]/)?" + $re)) | "\($base)/\($n)/artifact/\(split("/") | map(@uri) | join("/"))"] | first;
               {
                 version: ($n | tostring),
                 assets: ({
-                  "win-x64":     url("^Old Recompiler [(]recommended[)]/Windows - x64 .*[.]zip$"),
-                  "macos-arm64": url("^Old Recompiler [(]recommended[)]/macOS - Universal .*[.]zip$"),
-                  "linux-x64":   url("^Old Recompiler [(]recommended[)]/Linux - x64 .*[.]AppImage$")
+                  "win-x64":     url("Windows - x64 .*[.]zip$"),
+                  "macos-arm64": url("macOS - Universal .*[.]zip$"),
+                  "linux-x64":   url("Linux - x64 .*[.]AppImage$"),
+                  "linux-arm64": url("Linux - ARM .*[.]AppImage$")
                 } | with_entries(select(.value != null)))
               }' <<<"$build")
           if [ "$(jq '.assets | length' <<<"$entry")" -gt 0 ]; then

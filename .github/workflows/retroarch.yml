@@ -31,7 +31,8 @@ jobs:
             for spec in \
               "win-x64 windows/x86_64/RetroArch.7z" \
               "macos-arm64 apple/osx/universal/RetroArch_Metal.dmg" \
-              "linux-x64 linux/x86_64/RetroArch.7z"; do
+              "linux-x64 linux/x86_64/RetroArch.7z" \
+              "linux-arm64 linux/aarch64/RetroArch.7z"; do
               set -- "$1" $spec
               if curl -fsIL -o /dev/null "$1/$3"; then echo "$2 $1/$3"; fi
             done
@@ -58,11 +59,13 @@ jobs:
           win=$(latest_dated windows/x86_64 'RetroArch[.]7z')
           mac=$(latest_dated apple/osx/universal 'RetroArch_Metal[.]dmg')
           linux=$(latest_dated linux/x86_64 'RetroArch[.]7z')
+          linux_arm=$(latest_dated linux/aarch64 'RetroArch[.]7z')
 
           nightly_assets=$(
             { [ -z "$win" ]   || echo "win-x64 $BUILDBOT/nightly/windows/x86_64/$win"
               [ -z "$mac" ]   || echo "macos-arm64 $BUILDBOT/nightly/apple/osx/universal/$mac"
-              [ -z "$linux" ] || echo "linux-x64 $BUILDBOT/nightly/linux/x86_64/$linux"; } | to_json)
+              [ -z "$linux" ] || echo "linux-x64 $BUILDBOT/nightly/linux/x86_64/$linux"
+              [ -z "$linux_arm" ] || echo "linux-arm64 $BUILDBOT/nightly/linux/aarch64/$linux_arm"; } | to_json)
           if [ -n "$win" ] && [ "$nightly_assets" != "{}" ]; then
             entry=$(jq -nc --arg v "${win%%_*}" --argjson a "$nightly_assets" '{version: $v, assets: $a}')
             ENTRY=$entry yq -i -P '.nightly = [env(ENTRY)]' retroarch.yaml

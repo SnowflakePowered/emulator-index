@@ -29,7 +29,8 @@ jobs:
               assets: ({
                 "win-x64":     asset("^flycast-win64-.*[.]zip$"),
                 "macos-arm64": asset("^flycast-macOS-.*[.]zip$"),
-                "linux-x64":   asset("[.]AppImage$")
+                "linux-x64":   asset("x86_64.*[.]AppImage$"),
+                "linux-arm64": asset("aarch64.*[.]AppImage$")
               } | with_entries(select(.value != null)))
             }')
           ENTRY=$entry VER=$(jq -r .version <<<"$entry") yq -i -P '
@@ -39,7 +40,9 @@ jobs:
       # preview: newest master build on the CI bucket (the one behind
       # flyinghead.github.io/flycast-builds).
       # nightly: newest dev build on the same bucket.
-      # Only the newest build with every platform present is kept for each.
+      # Only the newest build with Windows, macOS and Linux x86_64 present is
+      # kept for each; the Linux aarch64 build is added when that commit has
+      # one (master does not build it).
       - name: Update preview and nightly
         run: |
           list() { # branch, platform prefix, file name
@@ -56,17 +59,19 @@ jobs:
           branch_entry() { # branch
             win=$(list "$1" win flycast.zip)
             linux=$(list "$1" linux flycast-x86_64.AppImage)
+            linux_arm=$(list "$1" linux flycast-aarch64.AppImage)
             osx=$(list "$1" osx flycast.app.zip)
-            jq -nc --argjson w "$win" --argjson l "$linux" --argjson o "$osx" '
+            jq -nc --argjson w "$win" --argjson l "$linux" --argjson la "$linux_arm" --argjson o "$osx" '
               [$w[] | select(.commit as $c | any($l[]; .commit == $c) and any($o[]; .commit == $c))]
               | max_by(.modified) | .commit as $c
               | {
                   version: $c[0:7],
-                  assets: {
+                  assets: ({
                     "win-x64":     .url,
                     "macos-arm64": ($o[] | select(.commit == $c) | .url),
-                    "linux-x64":   ($l[] | select(.commit == $c) | .url)
-                  }
+                    "linux-x64":   ($l[] | select(.commit == $c) | .url),
+                    "linux-arm64": ([$la[] | select(.commit == $c) | .url] | first)
+                  } | with_entries(select(.value != null)))
                 }'
           }
 

@@ -23,7 +23,7 @@ jobs:
       #           attached files; the download links (nightly.eden-emu.dev) are
       #           listed in the release notes, so they are read from there.
       #           Only the newest is kept.
-      # Both use the x86_64 PGO builds the downloads page recommends.
+      # Both use the PGO builds the downloads page recommends.
       # Eden has no preview channel.
       - name: Update stable
         run: |
@@ -34,7 +34,8 @@ jobs:
               assets: ({
                 "win-x64":     asset("^Eden-Windows-.*-amd64-clang-pgo[.]zip$"),
                 "macos-arm64": asset("^Eden-macOS-.*[.]dmg$"),
-                "linux-x64":   asset("^Eden-Linux-.*-amd64-clang-pgo[.]AppImage$")
+                "linux-x64":   asset("^Eden-Linux-.*-amd64-clang-pgo[.]AppImage$"),
+                "linux-arm64": asset("^Eden-Linux-.*-aarch64-clang-pgo[.]AppImage$")
               } | with_entries(select(.value != null)))
             }')
           ENTRY=$entry VER=$(jq -r .version <<<"$entry") yq -i -P '
@@ -55,7 +56,8 @@ jobs:
                 assets: ({
                   "win-x64":     url("/Eden-Windows-[0-9a-f]+-amd64-clang-pgo[.]zip$"),
                   "macos-arm64": url("/Eden-macOS-[0-9a-f]+[.]dmg$"),
-                  "linux-x64":   url("/Eden-Linux-[0-9a-f]+-amd64-clang-pgo[.]AppImage$")
+                  "linux-x64":   url("/Eden-Linux-[0-9a-f]+-amd64-clang-pgo[.]AppImage$"),
+                  "linux-arm64": url("/Eden-Linux-[0-9a-f]+-aarch64-clang-pgo[.]AppImage$")
                 } | with_entries(select(.value != null)))
               }' <<<"$urls")
           if [ "$(jq '.assets | length' <<<"$entry")" -gt 0 ]; then

@@ -34,7 +34,8 @@ jobs:
               assets: ({
                 "win-x64":     asset("-Windows-x64[.]zip$"),
                 "macos-arm64": asset("^PPSSPPSDL-macOS-.*[.]zip$"),
-                "linux-x64":   asset("-anylinux-x86_64[.]AppImage$")
+                "linux-x64":   asset("-anylinux-x86_64[.]AppImage$"),
+                "linux-arm64": asset("-anylinux-aarch64[.]AppImage$")
               } | with_entries(select(.value != null)))
             }')
           ENTRY=$entry VER=$(jq -r .version <<<"$entry") yq -i -P '
@@ -56,10 +57,11 @@ jobs:
           nightly_link() { [ -z "$1" ] || echo "https://nightly.link/$REPO/actions/artifacts/$1.zip"; }
 
           linux=$(nightly_link "$(ci_artifact appimage.yml '-x86_64 AppImage$')")
+          linux_arm=$(nightly_link "$(ci_artifact appimage.yml '-aarch64 AppImage$')")
           macos=$(nightly_link "$(ci_artifact build.yml '^macos-latest build$')")
 
           # Windows comes from builds.ppsspp.org (the data behind ppsspp.org/devbuilds)
-          entry=$(jq -c --arg linux "$linux" --arg macos "$macos" '
+          entry=$(jq -c --arg linux "$linux" --arg linux_arm "$linux_arm" --arg macos "$macos" '
             .latest
             | .description as $d
             | {
@@ -68,7 +70,8 @@ jobs:
                   "win-x64": ([.builds.Windows[]? | select(test("^ppsspp_win_.*[.]zip$"))] | first
                               | if . then "https://builds.ppsspp.org/builds/\($d)/\(.)" else null end),
                   "macos-arm64": (if $macos != "" then $macos else null end),
-                  "linux-x64":   (if $linux != "" then $linux else null end)
+                  "linux-x64":   (if $linux != "" then $linux else null end),
+                  "linux-arm64": (if $linux_arm != "" then $linux_arm else null end)
                 } | with_entries(select(.value != null)))
               }' <<<"$status")
           # skip if the newest build has not been published yet

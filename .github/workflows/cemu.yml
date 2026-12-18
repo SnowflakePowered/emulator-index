@@ -55,7 +55,8 @@ jobs:
                   "win-x64":     url("cemu-bin-windows-x64"),
                   "macos-arm64": url("cemu-bin-macos-arm64"),
                   "macos-x64":   url("cemu-bin-macos-x86_64"),
-                  "linux-x64":   url("cemu-appimage-x64")
+                  "linux-x64":   url("cemu-appimage-x64"),
+                  "linux-arm64": url("cemu-appimage-arm")
                 } | with_entries(select(.value != null)))
               }')
           if [ "$(jq '.assets | length' <<<"$entry")" -gt 0 ]; then
