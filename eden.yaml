@@ -14,6 +14,10 @@ stable:
         url: https://stable.eden-emu.dev/v0.2.1/Eden-Linux-v0.2.1-amd64-clang-pgo.AppImage
         sha256: 7a28bf988b0648831989722bdbaa90ab31371b403808199813e0ea7c8b25ba6d
         size: 69276651
+      linux-arm64:
+        url: https://stable.eden-emu.dev/v0.2.1/Eden-Linux-v0.2.1-aarch64-clang-pgo.AppImage
+        sha256: b64f926cbf74fd870a39b144971084323d895d51919b91e906328e7f81bea087
+        size: 63437527
 preview: []
 nightly:
   - version: 3726c5790d
@@ -30,3 +34,7 @@ nightly:
         url: https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Linux-3726c5790d-amd64-clang-pgo.AppImage
         sha256: a2d726665a637e2362162a498215750a1d3896b8e4079d82ef318e20f2623e15
         size: 68120547
+      linux-arm64:
+        url: https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Linux-3726c5790d-aarch64-clang-pgo.AppImage
+        sha256: cdf6ab055cf68995b8fcec30cb4e1c325eae0478eaa343237aa7af9660aaa5a7
+        size: 67432296
