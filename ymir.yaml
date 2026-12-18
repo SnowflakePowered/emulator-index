@@ -18,6 +18,10 @@ stable:
         url: https://github.com/ymir-emu/Ymir/releases/download/v0.4.3/ymir-linux-x86_64-AVX2-v0.4.3.tar.xz
         sha256: 088573455b07a39b0526e1860e04d3488077798978ca8005d0f04eb7c78e9ef5
         size: 7358532
+      linux-arm64:
+        url: https://github.com/ymir-emu/Ymir/releases/download/v0.4.3/ymir-linux-AArch64-NEON-v0.4.3.tar.xz
+        sha256: 3750b00f67e7477a120be56a3c1458d17363b53a26fef291873e2c9474c60033
+        size: 7058036
   - version: 0.4.2
     assets:
       win-x64:
@@ -110,3 +114,7 @@ nightly:
         url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-linux-x86_64-AVX2-v0.4.4-dev_a20e6867.tar.xz
         sha256: 1906dfff0f07715323bb04b301ae04d7f753396a15fc9a642679f739821aaf46
         size: 23730036
+      linux-arm64:
+        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-linux-AArch64-NEON-v0.4.4-dev_a20e6867.tar.xz
+        sha256: f8e077284c944ae76178360ffe949149518d51de474869fa4ae5feb74b319a21
+        size: 22928200
