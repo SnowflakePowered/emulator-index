@@ -14,6 +14,10 @@ stable:
         url: https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-v2.0.1-anylinux-x86_64.AppImage
         sha256: 410bb04b598ff084a469d9cd77885c1c03f190510e9b6875e6a4d9fecc534a78
         size: 61146883
+      linux-arm64:
+        url: https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-v2.0.1-anylinux-aarch64.AppImage
+        sha256: 8f054d3c4980435a08f313392c89ef344a936ae8685f11f187156a744391e688
+        size: 60957586
   - version: "2.0"
     assets:
       win-x64:
@@ -44,17 +48,21 @@ stable:
         size: 50689748
 preview: []
 nightly:
-  - version: v2.0.1-41-g2b68857785d6
+  - version: v2.0.1-67-gaf53a7106791
     assets:
       win-x64:
-        url: https://builds.ppsspp.org/builds/v2.0.1-41-g2b68857785d6/ppsspp_win_v2.0.1-41-g2b68857785d6.zip
-        sha256: dc706db054aafdf9a0bf0517850dc5528d782ead9ef650918cfd5b0832e6df59
-        size: 28432236
+        url: https://builds.ppsspp.org/builds/v2.0.1-67-gaf53a7106791/ppsspp_win_v2.0.1-67-gaf53a7106791.zip
+        sha256: 588d42bc5809ef39ab26a7fcc7de4b085f28f94918434b576fa740c9d689ef0c
+        size: 28464571
       macos-arm64:
-        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/17223107403.zip
-        sha256: f47bdb7f1670d3e66fb743b8b9134f4234d021db1552e4dccadb4a1776416e73
-        size: 48003031
+        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/17258563942.zip
+        sha256: 0167f9a6f3f31d5ae155641420d9c2d66d38969fcd76bc506b691ca72f9c4341
+        size: 48057103
       linux-x64:
-        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/17224025358.zip
-        sha256: 37af2a6debe4ecc92b18686b5182e1e69fb3be4951a387edcf2e8f8cccc1735b
-        size: 60966785
+        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/17256907678.zip
+        sha256: 5d8ac72588d79155c4660a19d311dfeb31c2ec42190a958616808ea3eacbf946
+        size: 60997038
+      linux-arm64:
+        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/17257179437.zip
+        sha256: 4347ff4c77fbe37ede17c6f6fb23c420087be65270e85d76f917c09f64ccb06d
+        size: 60831486
