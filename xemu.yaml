@@ -14,6 +14,10 @@ stable:
         url: https://github.com/xemu-project/xemu/releases/download/v0.8.141/xemu-0.8.141-x86_64.AppImage
         sha256: 0e274471558e4a894e7d95e212a92fe33b22ae4bb283798a78b12139b10ba6e3
         size: 18000376
+      linux-arm64:
+        url: https://github.com/xemu-project/xemu/releases/download/v0.8.141/xemu-0.8.141-aarch64.AppImage
+        sha256: fce28ca310bc465948a5dae904e85679b50290045c0a4fe0cd33709df2f0c614
+        size: 16726536
   - version: 0.8.140
     assets:
       win-x64:
@@ -86,3 +90,7 @@ nightly:
         url: https://github.com/xemu-project/xemu/releases/download/pre-release/xemu-0.8.141-2-gfdffc507c7-x86_64.AppImage
         sha256: 0166b1223f12e54e075b0cb4710118e35a07564832c756bbd76304807c78ab15
         size: 18004472
+      linux-arm64:
+        url: https://github.com/xemu-project/xemu/releases/download/pre-release/xemu-0.8.141-2-gfdffc507c7-aarch64.AppImage
+        sha256: 9d18ae476a76955bc2acaf60c1d68a9cd93fb1b95bb2d455ae4613d9e966f9c3
+        size: 16726536
