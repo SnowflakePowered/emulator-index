@@ -30,3 +30,7 @@ nightly:
         url: https://buildbot.libretro.com/nightly/linux/x86_64/2026-12-18_RetroArch.7z
         sha256: 64f60d8994a399f0d3d1998c8ae45a39b296d15c859d183b5bcab625d02996f8
         size: 196195176
+      linux-arm64:
+        url: https://buildbot.libretro.com/nightly/linux/aarch64/2026-12-18_RetroArch.7z
+        sha256: 7b42a7300613eda779cf390987c6a0d483e7f91c204c943c42311cb5a596564e
+        size: 7243162
