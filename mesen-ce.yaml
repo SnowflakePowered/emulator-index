@@ -24,9 +24,17 @@ nightly:
     assets:
       win-x64:
         url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17084939907.zip
+        sha256: 41d279b6cb50ceb6a279c02c69b1d7fb8cf7442ab6ab9c42b001523dedffdd53
+        size: 32976875
       macos-arm64:
         url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17087045794.zip
+        sha256: 9ec4f6312ffdb56833de1409a4d8f0ec4f26dfc20fe778070e1351c6631a00c4
+        size: 55524073
       macos-x64:
         url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17087472661.zip
+        sha256: 79563c6356fb824d804051c152c838a7ac373d06d7c2c7b02fe003cc06b3f3ae
+        size: 59778235
       linux-x64:
         url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17086727241.zip
+        sha256: 4ef289a4d4d8dc5dfe312183b4f53c9d4364f5e27c5c6934b65e4b34f4256003
+        size: 33749710
