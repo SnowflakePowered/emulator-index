@@ -14,6 +14,10 @@ stable:
         url: https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-appimage-x64.appimage
         sha256: fdf0a5c1588e1606c38315735cf48a9f9dca3573f32a3947ebc956f8297e85cd
         size: 25208000
+      linux-arm64:
+        url: https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-appimage-arm64.appimage
+        sha256: de3cbf437be1d5324c3853baba0dafea3311322a23829355d583308947e058e8
+        size: 24576384
 preview: []
 nightly:
   - version: 9234-d1ffd58
@@ -30,3 +34,7 @@ nightly:
         url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-18-appimage-x64-9234-d1ffd5840ab672d51bdbb772d28f761222cfead9.appimage
         sha256: 8b426aa532addf97bd9c9d1960af8d2da7e5a2855f148b09295fcb5e152ba2e2
         size: 27449848
+      linux-arm64:
+        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-18-appimage-arm64-9234-d1ffd5840ab672d51bdbb772d28f761222cfead9.appimage
+        sha256: 4219046c1eb6654d0aeb0b5ed47f86ace6add62db8dbb8e69ccc81038d160ab2
+        size: 27425288
