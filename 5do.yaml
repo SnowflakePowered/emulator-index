@@ -1,5 +1,23 @@
 name: 5do
 stable:
+  - version: 1.26.0
+    assets:
+      win-x64:
+        url: https://github.com/purelogiccode/5DO/releases/download/v1.26.0/5do-1.26.0-win-x64.zip
+        sha256: 8bbc57c1720c9f168522e37115a18b0c2a888d0e72ed2c61d37db2f70153bfa7
+        size: 130907810
+      macos-arm64:
+        url: https://github.com/purelogiccode/5DO/releases/download/v1.26.0/5do-1.26.0-osx-arm64.dmg
+        sha256: 2d3e21bc638c48ba48e1f3ec44575e442ed7c4fb024dfbeba8a4484879ecba7e
+        size: 134264012
+      linux-x64:
+        url: https://github.com/purelogiccode/5DO/releases/download/v1.26.0/5do-1.26.0-linux-x86_64.AppImage
+        sha256: 5c6987bf58b08111df2fed0e4a806c76173b1e94713f36c62253bc3320207f16
+        size: 111733240
+      linux-arm64:
+        url: https://github.com/purelogiccode/5DO/releases/download/v1.26.0/5do-1.26.0-linux-aarch64.AppImage
+        sha256: 4b18bcab6689986fa01e74520e9d43b307fb92399cdefcd440cf9eaa476c64d1
+        size: 104643080
   - version: 1.25.1
     assets:
       win-x64:
