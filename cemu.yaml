@@ -34,3 +34,7 @@ nightly:
         url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17116085796.zip
         sha256: 1f0cd6352408f3a8cc1813e255d212e8138603470b07461a4d293212f5beb2bc
         size: 62060702
+      linux-arm64:
+        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17115425805.zip
+        sha256: 1fd57d97905096840e7eb5d6f49e3aec7f95f6a81b1da0da3b06b47f19965014
+        size: 61524426
