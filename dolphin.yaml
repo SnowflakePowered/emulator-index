@@ -38,25 +38,25 @@ stable:
         size: 17798088
 preview: []
 nightly:
-  - version: 2609-391
+  - version: 2609-393
     assets:
       win-x64:
-        url: https://dl.dolphin-emu.org/builds/8f/97/dolphin-master-2609-391-x64.7z
-        sha256: 0c4b1dd9ab42da0ad81824ab40eec8017f4f82c2db1e6b576fc801865949a11a
-        size: 20174919
+        url: https://dl.dolphin-emu.org/builds/3b/6d/dolphin-master-2609-393-x64.7z
+        sha256: 25fe9ff0c20c9e2b9a3e61283879ced03d93f359de50d5cbe1b1d99fa6d57838
+        size: 20174281
       win-arm64:
-        url: https://dl.dolphin-emu.org/builds/4b/ce/dolphin-master-2609-391-arm64.7z
-        sha256: dfe0f9db11704f26cf3626843af3499d41aa48df3df34616afbf9148a5dbfd46
-        size: 16665384
+        url: https://dl.dolphin-emu.org/builds/a5/24/dolphin-master-2609-393-arm64.7z
+        sha256: 6f635f5ebb1363989b4f596c65cde8a8296d6dad27193af048e4f975e978d6b4
+        size: 16668130
       macos-arm64:
-        url: https://dl.dolphin-emu.org/builds/1c/50/dolphin-master-2609-391-universal.dmg
-        sha256: 79de01bd632e48cfd40a461268072aa03252f3cec75b2004872dc7e22ad41a18
-        size: 50742832
+        url: https://dl.dolphin-emu.org/builds/cc/2c/dolphin-master-2609-393-universal.dmg
+        sha256: e3e3b9a08c5dce897c3ac15ecf754e647dfb17dce92839c8d98bec65885ae26b
+        size: 50737736
       linux-x64:
-        url: https://dl.dolphin-emu.org/builds/2c/09/dolphin-master-2609-391-x86_64.flatpak
-        sha256: 12ce81aa34e366aa92d08ef367f09f289c78bb4d0ed60ffcbb9b6071296131a8
-        size: 17855136
+        url: https://dl.dolphin-emu.org/builds/b7/4b/dolphin-master-2609-393-x86_64.flatpak
+        sha256: f5c1c7d4bff799b2c038fd01e812b8db5cc469a150831188c47574af9c154e79
+        size: 17844672
       linux-arm64:
-        url: https://dl.dolphin-emu.org/builds/3f/11/dolphin-master-2609-391-aarch64.flatpak
-        sha256: 04dff0b5beec498592795d3b284a153e2ab9447606e0e78a56b5ae155388b7aa
-        size: 15817400
+        url: https://dl.dolphin-emu.org/builds/a4/00/dolphin-master-2609-393-aarch64.flatpak
+        sha256: d7c662108d87b51e27da2083856e0626f7363b2bbf8a2279b4a40969677ca7b4
+        size: 15826408
