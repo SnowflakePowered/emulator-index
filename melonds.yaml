@@ -6,6 +6,10 @@ stable:
         url: https://github.com/melonDS-emu/melonDS/releases/download/1.1/melonDS-1.1-windows-x86_64.zip
         sha256: 9f3f8a244103be20b5b657af5b0ed1b2a66bb20a7181476a6d294c9a53d4f8c8
         size: 19484283
+      win-arm64:
+        url: https://github.com/melonDS-emu/melonDS/releases/download/1.1/melonDS-1.1-windows-aarch64.zip
+        sha256: 9bd4c3efb529540f7577e905439ca6acd372d16b5fbbff31cca8ae3fd60026ce
+        size: 12552465
       macos-arm64:
         url: https://github.com/melonDS-emu/melonDS/releases/download/1.1/melonDS-1.1-macOS-universal.zip
         sha256: 79843a5e5cab93188bd11942bff5440b9505ee91c6f526f7e90c22e3cff6718d
@@ -26,6 +30,10 @@ nightly:
         url: https://nightly.link/melonDS-emu/melonDS/actions/artifacts/16438396658.zip
         sha256: 7600041d09a89a93e2f630daf20aff2c6eafec677e004f08baeeedb9c87120ef
         size: 13081881
+      win-arm64:
+        url: https://nightly.link/melonDS-emu/melonDS/actions/artifacts/16423935029.zip
+        sha256: 5c3f8360c826898871f641d6a84974538d6630d1143b1340c5776183bbb7ea58
+        size: 12193931
       macos-arm64:
         url: https://nightly.link/melonDS-emu/melonDS/actions/artifacts/16422082791.zip
         sha256: c8552f08e271740af2af5dd024e7f3f6f957ff1eaf44d0edaeac17bf3f3d9059
