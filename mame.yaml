@@ -6,6 +6,10 @@ stable:
         url: https://github.com/mamedev/mame/releases/download/mame0289/mame0289b_x64.exe
         sha256: a1aa7912168c9d1b05e611906bc21b8b9be3935822aead36d12a1da363150b7d
         size: 87626249
+      win-arm64:
+        url: https://github.com/mamedev/mame/releases/download/mame0289/mame0289b_arm64.exe
+        sha256: f4cb463256c34b6772aee5bc553e770aca8204c31f1f947e849d8f8495bc6346
+        size: 85192947
 preview: []
 nightly:
   - version: acc0aff
@@ -14,6 +18,10 @@ nightly:
         url: https://nightly.link/mamedev/mame/actions/artifacts/17219499912.zip
         sha256: 50ed3a9d72774fae5e7f8cc38aa09ce5f0b0ff6b959967d16e1552e633ca9d6b
         size: 144551906
+      win-arm64:
+        url: https://nightly.link/mamedev/mame/actions/artifacts/17216724411.zip
+        sha256: d4f0e21f8e000ae0c65cc4f54ac5acb132a3336f1830036a3a96dd6bb8ee04dc
+        size: 112766195
       macos-arm64:
         url: https://nightly.link/mamedev/mame/actions/artifacts/17216819470.zip
         sha256: 2344d904482757db9152a5201de0916d2de0978ccabb4d05f538ed1012f9dbee
