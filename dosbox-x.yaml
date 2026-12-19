@@ -6,6 +6,10 @@ stable:
         url: https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-vsbuild-win64-2026.12.01-portable.zip
         sha256: 631ec7d088e60695bedf567b02d586fc0d8217b6b144588a3992064200141ab6
         size: 44397453
+      win-arm64:
+        url: https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-vsbuild-arm64-2026.12.01-portable.zip
+        sha256: 8ed5f7eb6be8eeb6a1d38e1d77263e5374cc07f0ba674d2ccd45e9ff8ab0658d
+        size: 40863087
       macos-arm64:
         url: https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-macosx-arm64-2026.12.01.zip
         sha256: e385123cfcba32b843a24c54012a961d6a1b98e9d42144c204f51bc956b9977b
@@ -36,6 +40,10 @@ nightly:
         url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/16201394793.zip
         sha256: ee624c450f1d81f95cef80bdba80cd6a06aade1b9f35c3815b3acecc16328325
         size: 45279398
+      win-arm64:
+        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/16201053201.zip
+        sha256: ce02f82b9a7195ac7ed8708b2c5acef84b26e8c912e1ae064bfe01979723d1b4
+        size: 41546899
       macos-arm64:
         url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/16201891323.zip
         sha256: ff81e808c8613c0112ee046e3c85313477e2b3d6869cfb5279543e9ddf82314a
