@@ -6,6 +6,10 @@ stable:
         url: https://github.com/purelogiccode/5DO/releases/download/v1.26.0/5do-1.26.0-win-x64.zip
         sha256: 8bbc57c1720c9f168522e37115a18b0c2a888d0e72ed2c61d37db2f70153bfa7
         size: 130907810
+      win-arm64:
+        url: https://github.com/purelogiccode/5DO/releases/download/v1.26.0/5do-1.26.0-win-arm64.zip
+        sha256: b2c0d9ee39bf84c2b1dd9d647d5ed3c6a57af95e2b4de0a7377be34f68557a1c
+        size: 124266607
       macos-arm64:
         url: https://github.com/purelogiccode/5DO/releases/download/v1.26.0/5do-1.26.0-osx-arm64.dmg
         sha256: 2d3e21bc638c48ba48e1f3ec44575e442ed7c4fb024dfbeba8a4484879ecba7e
