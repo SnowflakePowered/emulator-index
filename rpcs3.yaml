@@ -8,6 +8,10 @@ nightly:
         url: https://github.com/RPCS3/rpcs3-binaries-win/releases/download/build-253dc1f6cf3abf9269ea14320e115e5a4e3a852f/rpcs3-v0.0.44-20775-253dc1f6_win64_msvc.7z
         sha256: d8983717499b8821615fef94291afc4a82f4d8b3d6d279582a16b274e901408d
         size: 36637516
+      win-arm64:
+        url: https://github.com/RPCS3/rpcs3-binaries-win-arm64/releases/download/build-253dc1f6cf3abf9269ea14320e115e5a4e3a852f/rpcs3-v0.0.44-20775-253dc1f6_win64_aarch64_clang.7z
+        sha256: 4ea1f7e5446030e3b5debc0440193d954f961413030a12a2bc8e72aa3aeba3e9
+        size: 68968759
       macos-arm64:
         url: https://github.com/RPCS3/rpcs3-binaries-mac-arm64/releases/download/build-253dc1f6cf3abf9269ea14320e115e5a4e3a852f/rpcs3-v0.0.44-20775-253dc1f6_macos_aarch64.7z
         sha256: 001a898161d3a1aae4691babf790f75c63cfb6a3851a7063a92bf1b84992cb9d
