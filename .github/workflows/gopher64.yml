@@ -30,6 +30,7 @@ jobs:
               version: (.tag_name | ltrimstr("v")),
               assets: ({
                 "win-x64":     asset("^gopher64-windows-x86_64[.]exe$"),
+                "win-arm64":   asset("^gopher64-windows-aarch64[.]exe$"),
                 "macos-arm64": asset("^gopher64-macos-aarch64[.]zip$"),
                 "linux-x64":   asset("^gopher64-linux-x86_64$"),
                 "linux-arm64": asset("^gopher64-linux-aarch64$")
@@ -52,6 +53,7 @@ jobs:
                 version: $sha,
                 assets: ({
                   "win-x64":     url("gopher64-windows-x86_64"),
+                  "win-arm64":   url("gopher64-windows-aarch64"),
                   "macos-arm64": url("gopher64-macos-aarch64"),
                   "linux-x64":   url("gopher64-linux-x86_64"),
                   "linux-arm64": url("gopher64-linux-aarch64")

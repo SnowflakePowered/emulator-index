@@ -19,8 +19,8 @@ jobs:
       - uses: actions/checkout@v7
 
       # 5DO only publishes tagged releases, so only stable is filled in;
-      # history is kept, newest first. The arm64 Windows build and the deb, rpm
-      # and flatpak packages are not listed. There is no preview or nightly
+      # history is kept, newest first. The installers and the deb, rpm and
+      # flatpak packages are not listed. There is no preview or nightly
       # channel.
       - name: Update stable
         run: |
@@ -30,6 +30,7 @@ jobs:
               version: (.tag_name | ltrimstr("v")),
               assets: ({
                 "win-x64":     asset("^5do-[0-9.]+-win-x64[.]zip$"),
+                "win-arm64":   asset("^5do-[0-9.]+-win-arm64[.]zip$"),
                 "macos-arm64": asset("^5do-[0-9.]+-osx-arm64[.]dmg$"),
                 "linux-x64":   asset("^5do-[0-9.]+-linux-x86_64[.]AppImage$"),
                 "linux-arm64": asset("^5do-[0-9.]+-linux-aarch64[.]AppImage$")

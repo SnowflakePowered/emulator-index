@@ -19,9 +19,9 @@ jobs:
 
       # RPCS3 only ships continuous builds, so only nightly is filled in:
       # the newest build reported by RPCS3's own update API. Only the newest
-      # is kept. The API reports x64 builds only, so the macOS and Linux arm64
-      # builds are looked up in RPCS3/rpcs3-binaries-mac-arm64 and
-      # RPCS3/rpcs3-binaries-linux-arm64 under the same build tag.
+      # is kept. The API reports x64 builds only, so the arm64 builds are
+      # looked up in RPCS3/rpcs3-binaries-{win,mac,linux}-arm64 under the same
+      # build tag.
       - name: Update nightly
         run: |
           latest=$(curl -fsSL "https://update.rpcs3.net/?api=v2&c=0000000000000000000000000000000000000000" | jq -c .latest_build)
@@ -32,13 +32,15 @@ jobs:
 
           mac=$(gh api "repos/RPCS3/rpcs3-binaries-mac-arm64/releases/tags/$tag" \
             --jq '[.assets[] | select(.name | test("[.]7z$")) | .browser_download_url] | first // empty' || true)
+          win_arm=$(gh api "repos/RPCS3/rpcs3-binaries-win-arm64/releases/tags/$tag" \
+            --jq '[.assets[] | select(.name | test("[.]7z$")) | .browser_download_url] | first // empty' || true)
           linux_arm=$(gh api "repos/RPCS3/rpcs3-binaries-linux-arm64/releases/tags/$tag" \
             --jq '[.assets[] | select(.name | test("[.]AppImage$")) | .browser_download_url] | first // empty' || true)
 
-          entry=$(jq -nc --arg version "$version" --arg win "$win" --arg mac "$mac" --arg linux "$linux" --arg linux_arm "$linux_arm" '
+          entry=$(jq -nc --arg version "$version" --arg win "$win" --arg win_arm "$win_arm" --arg mac "$mac" --arg linux "$linux" --arg linux_arm "$linux_arm" '
             {
               version: $version,
-              assets: ({"win-x64": $win, "macos-arm64": $mac, "linux-x64": $linux, "linux-arm64": $linux_arm}
+              assets: ({"win-x64": $win, "win-arm64": $win_arm, "macos-arm64": $mac, "linux-x64": $linux, "linux-arm64": $linux_arm}
                        | with_entries(select(.value != "")))
             }')
           ENTRY=$entry yq -i -P '.nightly = [env(ENTRY)]' rpcs3.yaml

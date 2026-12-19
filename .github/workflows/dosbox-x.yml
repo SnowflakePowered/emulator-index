@@ -34,6 +34,7 @@ jobs:
               version: (.tag_name | ltrimstr("dosbox-x-v")),
               assets: ({
                 "win-x64":     asset("^dosbox-x-vsbuild-win64-.*-portable[.]zip$"),
+                "win-arm64":   asset("^dosbox-x-vsbuild-arm64-.*-portable[.]zip$"),
                 "macos-arm64": asset("^dosbox-x-macosx-arm64-.*[.]zip$"),
                 "macos-x64":   asset("^dosbox-x-macosx-x86_64-.*[.]zip$")
               } | with_entries(select(.value != null)))
@@ -63,12 +64,13 @@ jobs:
 
           entry=$(jq -nc --arg sha "${sha:0:7}" \
             --arg win "$(artifact_url "$win_run" '^dosbox-x-vsbuild-win64-[0-9]+-nightly$')" \
+            --arg win_arm "$(artifact_url "$win_run" '^dosbox-x-vsbuild-arm64-[0-9]+-nightly$')" \
             --arg arm "$(artifact_url "$mac_run" '^dosbox-x-macosx-arm64-[0-9]+-nightly[.]zip$')" \
             --arg intel "$(artifact_url "$mac_run" '^dosbox-x-macosx-x86_64-[0-9]+-nightly[.]zip$')" \
             --arg linux "$(artifact_url "$linux_run" '^dosbox-x-[0-9]+_nightly_AppImage$')" '
             {
               version: $sha,
-              assets: ({"win-x64": $win, "macos-arm64": $arm, "macos-x64": $intel, "linux-x64": $linux}
+              assets: ({"win-x64": $win, "win-arm64": $win_arm, "macos-arm64": $arm, "macos-x64": $intel, "linux-x64": $linux}
                        | with_entries(select(.value != "")))
             }')
           if [ "$(jq '.assets | length' <<<"$entry")" -gt 0 ]; then

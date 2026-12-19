@@ -31,6 +31,7 @@ jobs:
               version: .tag_name,
               assets: ({
                 "win-x64":     asset("-windows-x86_64[.]zip$"),
+                "win-arm64":   asset("-windows-aarch64[.]zip$"),
                 "macos-arm64": asset("-macOS-universal[.]zip$"),
                 "linux-x64":   asset("-appimage-x86_64[.]zip$"),
                 "linux-arm64": asset("-appimage-aarch64[.]zip$")
@@ -59,13 +60,14 @@ jobs:
           mac_run=$(run_for build-macos.yml "$sha" | cut -d' ' -f1)
 
           win=$(link "$(artifact_id "$win_run" '^melonDS-windows-x86_64$')")
+          win_arm=$(link "$(artifact_id "$win_run" '^melonDS-windows-arm64$')")
           mac=""
           [ -z "$mac_run" ] || mac=$(link "$(artifact_id "$mac_run" '^macOS-universal[.]zip$')")
 
-          entry=$(jq -nc --arg sha "${sha:0:7}" --arg win "$win" --arg mac "$mac" '
+          entry=$(jq -nc --arg sha "${sha:0:7}" --arg win "$win" --arg win_arm "$win_arm" --arg mac "$mac" '
             {
               version: $sha,
-              assets: ({"win-x64": $win, "macos-arm64": $mac} | with_entries(select(.value != "")))
+              assets: ({"win-x64": $win, "win-arm64": $win_arm, "macos-arm64": $mac} | with_entries(select(.value != "")))
             }')
           if [ "$(jq '.assets | length' <<<"$entry")" -gt 0 ]; then
             ENTRY=$entry yq -i -P '.nightly = [env(ENTRY)]' melonds.yaml

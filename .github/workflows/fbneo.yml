@@ -24,7 +24,8 @@ jobs:
       #           have Windows and macOS builds.
       # nightly = the rolling "latest" release. The tag never changes, so the
       #           version is the short sha of the commit it points at. Only
-      #           the newest is kept. It has no macOS build.
+      #           the newest is kept. It has no macOS build, but has a
+      #           Windows arm64 one.
       # FBNeo has no preview channel.
       - name: Update stable and nightly
         run: |
@@ -47,6 +48,7 @@ jobs:
               version: $sha,
               assets: ({
                 "win-x64":   asset("^windows-x86_64[.]zip$"),
+                "win-arm64": asset("^windows-arm64[.]zip$"),
                 "linux-x64": asset("^linux-sdl2-x86_64[.]zip$")
               } | with_entries(select(.value != null)))
             }')

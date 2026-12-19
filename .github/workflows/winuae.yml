@@ -22,8 +22,9 @@ jobs:
       # stable  = the release linked from winuae.net/download (the GitHub repo
       #           has no releases); history is kept, newest first. The zip is
       #           named after the version, e.g. WinUAE6030_x64.zip = 6.0.3.
-      # nightly = the "WinUAE x64" artifact of the newest successful push to
-      #           master, linked through nightly.link. Only the newest is kept.
+      # nightly = the "WinUAE x64" and "WinUAE ARM64" artifacts of the newest
+      #           successful push to master, linked through nightly.link. Only
+      #           the newest is kept.
       # WinUAE is Windows-only and has no preview channel.
       - name: Update stable
         run: |
@@ -33,7 +34,10 @@ jobs:
           # 6030 -> 6.0.3, 6031 -> 6.0.3.1 (the last digit is a build suffix)
           version=$(sed -E 's/^([0-9]+)([0-9])([0-9])([0-9])$/\1.\2.\3.\4/; s/[.]0$//' <<<"$digits")
 
-          entry=$(jq -nc --arg v "$version" --arg url "$url" '{version: $v, assets: {"win-x64": $url}}')
+          # the arm64 zip is listed next to the x64 one, under the same version
+          arm=$(curl -fsSL "$PAGE" | grep -oE "https://download[.]abime[.]net/winuae/releases/WinUAE${digits}_arm64[.]zip" | head -1)
+          entry=$(jq -nc --arg v "$version" --arg url "$url" --arg arm "$arm" '
+            {version: $v, assets: ({"win-x64": $url, "win-arm64": $arm} | with_entries(select(.value != "")))}')
           ENTRY=$entry VER=$version yq -i -P '
             .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
           ' winuae.yaml
@@ -49,7 +53,7 @@ jobs:
             | def url($n): [$a[] | select(.name == $n) | "https://nightly.link/\($repo)/actions/artifacts/\(.id).zip"] | first;
               {
                 version: $sha,
-                assets: ({"win-x64": url("WinUAE x64")} | with_entries(select(.value != null)))
+                assets: ({"win-x64": url("WinUAE x64"), "win-arm64": url("WinUAE ARM64")} | with_entries(select(.value != null)))
               }')
           if [ "$(jq '.assets | length' <<<"$entry")" -gt 0 ]; then
             ENTRY=$entry yq -i -P '.nightly = [env(ENTRY)]' winuae.yaml

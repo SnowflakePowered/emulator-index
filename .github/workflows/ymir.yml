@@ -31,6 +31,7 @@ jobs:
               version: ([.assets[].name | capture("^ymir-windows-x86_64-AVX2-v(?<v>.+)[.]zip$").v] | first),
               assets: ({
                 "win-x64":     asset("^ymir-windows-x86_64-AVX2-"),
+                "win-arm64":   asset("^ymir-windows-ARM64-"),
                 "macos-arm64": asset("^ymir-macos-arm64-"),
                 "macos-x64":   asset("^ymir-macos-x64-"),
                 "linux-x64":   asset("^ymir-linux-x86_64-AVX2-"),

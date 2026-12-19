@@ -33,6 +33,7 @@ jobs:
               version: (.tag_name | ltrimstr("v")),
               assets: ({
                 "win-x64":     asset("^Eden-Windows-.*-amd64-clang-pgo[.]zip$"),
+                "win-arm64":   asset("^Eden-Windows-.*-arm64-clang-pgo[.]zip$"),
                 "macos-arm64": asset("^Eden-macOS-.*[.]dmg$"),
                 "linux-x64":   asset("^Eden-Linux-.*-amd64-clang-pgo[.]AppImage$"),
                 "linux-arm64": asset("^Eden-Linux-.*-aarch64-clang-pgo[.]AppImage$")
@@ -55,6 +56,7 @@ jobs:
                 version: ($tag | split(".")[-1]),
                 assets: ({
                   "win-x64":     url("/Eden-Windows-[0-9a-f]+-amd64-clang-pgo[.]zip$"),
+                  "win-arm64":   url("/Eden-Windows-[0-9a-f]+-arm64-clang-pgo[.]zip$"),
                   "macos-arm64": url("/Eden-macOS-[0-9a-f]+[.]dmg$"),
                   "linux-x64":   url("/Eden-Linux-[0-9a-f]+-amd64-clang-pgo[.]AppImage$"),
                   "linux-arm64": url("/Eden-Linux-[0-9a-f]+-aarch64-clang-pgo[.]AppImage$")

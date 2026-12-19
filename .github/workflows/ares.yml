@@ -31,6 +31,7 @@ jobs:
               version: $version,
               assets: ({
                 "win-x64":     asset("^ares-windows-x64[.]zip$"),
+                "win-arm64":   asset("^ares-windows-clang-cl-arm64[.]zip$"),
                 "macos-arm64": asset("^ares-macos-universal[.]zip$")
               } | with_entries(select(.value != null)))
             }'

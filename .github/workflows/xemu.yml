@@ -35,6 +35,7 @@ jobs:
                 version: $version,
                 assets: ({
                   "win-x64":     asset("-windows-x86_64[.]zip$"),
+                  "win-arm64":   asset("-windows-arm64[.]zip$"),
                   "macos-arm64": asset("-macos-universal(-unsigned)?[.]zip$"),
                   "linux-x64":   asset("-x86_64[.]AppImage$"),
                   "linux-arm64": asset("-aarch64[.]AppImage$")

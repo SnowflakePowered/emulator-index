@@ -30,6 +30,7 @@ jobs:
               version: $version,
               assets: ({
                 "win-x64":     asset("^windows-latest[.]zip$"),
+                "win-arm64":   asset("^windows-arm64-latest[.]zip$"),
                 "macos-arm64": asset("^macos-arm64-latest[.]dmg$"),
                 "linux-x64":   asset("^Vita3K-x86_64[.]AppImage$"),
                 "linux-arm64": asset("^Vita3K-aarch64[.]AppImage$")
