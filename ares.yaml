@@ -6,6 +6,10 @@ stable:
         url: https://github.com/ares-emulator/ares/releases/download/v148/ares-windows-x64.zip
         sha256: fa97958e1d359e3fe254353f87b6508f2762a959d7eb264c69965ad002037298
         size: 64799819
+      win-arm64:
+        url: https://github.com/ares-emulator/ares/releases/download/v148/ares-windows-clang-cl-arm64.zip
+        sha256: 16fa3f5174cd9ee37bbe2416636bf00853b7f98b7a01699b27f7786e3129fc1f
+        size: 63044340
       macos-arm64:
         url: https://github.com/ares-emulator/ares/releases/download/v148/ares-macos-universal.zip
         sha256: 1ae232ab6de341210f171f51d84b311527eb1399060706589334a8a7de136bb0
@@ -18,6 +22,10 @@ nightly:
         url: https://github.com/ares-emulator/ares/releases/download/nightly/ares-windows-x64.zip
         sha256: 51fb7639f044e58cd1fb0bd1c2a3cda09ee96a480afa5884dbd64478b77bfbe5
         size: 65248770
+      win-arm64:
+        url: https://github.com/ares-emulator/ares/releases/download/nightly/ares-windows-clang-cl-arm64.zip
+        sha256: a05ade437697d1ed8d788d13d429c7e8bd206c2ae75e00ffde71b3d75665d539
+        size: 63542420
       macos-arm64:
         url: https://github.com/ares-emulator/ares/releases/download/nightly/ares-macos-universal.zip
         sha256: 72f3148c367e3d05dcd490aef60cd96848292e42b95e65cac3da27ebae01b9ab
