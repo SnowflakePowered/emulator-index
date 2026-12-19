@@ -14,6 +14,10 @@ stable:
         url: https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-x86_64.flatpak
         sha256: 0a95343bd8341b20095710060ed247e1f73849e03500467d20a83fb5b1483708
         size: 17679912
+      linux-arm64:
+        url: https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-aarch64.flatpak
+        sha256: e4e4c116602f76d4be5d38226f33e2b75589de4b15aff79a369de9760fd06f67
+        size: 15639120
   - version: 2609a
     assets:
       win-x64:
@@ -30,17 +34,21 @@ stable:
         size: 17798088
 preview: []
 nightly:
-  - version: 2609-386
+  - version: 2609-391
     assets:
       win-x64:
-        url: https://dl.dolphin-emu.org/builds/ef/e1/dolphin-master-2609-386-x64.7z
-        sha256: 77522cf973a083c017f4d1567b4c3aeb2dfe7a1cfc65e6672f8305c447c6b08b
-        size: 20174367
+        url: https://dl.dolphin-emu.org/builds/8f/97/dolphin-master-2609-391-x64.7z
+        sha256: 0c4b1dd9ab42da0ad81824ab40eec8017f4f82c2db1e6b576fc801865949a11a
+        size: 20174919
       macos-arm64:
-        url: https://dl.dolphin-emu.org/builds/33/a3/dolphin-master-2609-386-universal.dmg
-        sha256: 5fbfd7cf9b3d23e56f787089e582b115d46691252d6ab3efcdf53cd2eedd2f3a
-        size: 50648333
+        url: https://dl.dolphin-emu.org/builds/1c/50/dolphin-master-2609-391-universal.dmg
+        sha256: 79de01bd632e48cfd40a461268072aa03252f3cec75b2004872dc7e22ad41a18
+        size: 50742832
       linux-x64:
-        url: https://dl.dolphin-emu.org/builds/0e/6c/dolphin-master-2609-386-x86_64.flatpak
-        sha256: 8cec482046d3a0bde8a3a99576727a6d3adb2bbbac8822793922d8e4e428d02d
-        size: 17871120
+        url: https://dl.dolphin-emu.org/builds/2c/09/dolphin-master-2609-391-x86_64.flatpak
+        sha256: 12ce81aa34e366aa92d08ef367f09f289c78bb4d0ed60ffcbb9b6071296131a8
+        size: 17855136
+      linux-arm64:
+        url: https://dl.dolphin-emu.org/builds/3f/11/dolphin-master-2609-391-aarch64.flatpak
+        sha256: 04dff0b5beec498592795d3b284a153e2ab9447606e0e78a56b5ae155388b7aa
+        size: 15817400
