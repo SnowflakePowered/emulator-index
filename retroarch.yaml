@@ -23,14 +23,14 @@ nightly:
         sha256: a44a3e887f55edf27817b8e5716afb5d4d442de6ceff5abdfeb222e730131813
         size: 240391430
       macos-arm64:
-        url: https://buildbot.libretro.com/nightly/apple/osx/universal/2026-12-18_RetroArch_Metal.dmg
-        sha256: ce83d473bd86f324a437662e40783979fc8b12088ce1927f681abd46a2e07de5
-        size: 252229858
+        url: https://buildbot.libretro.com/nightly/apple/osx/universal/2026-12-19_RetroArch_Metal.dmg
+        sha256: 6259787982fcab582450243833f1a0cc562d67ac799b2d08bb1a58f4e5e44b5c
+        size: 253009133
       linux-x64:
-        url: https://buildbot.libretro.com/nightly/linux/x86_64/2026-12-18_RetroArch.7z
-        sha256: 64f60d8994a399f0d3d1998c8ae45a39b296d15c859d183b5bcab625d02996f8
-        size: 196195176
+        url: https://buildbot.libretro.com/nightly/linux/x86_64/2026-12-19_RetroArch.7z
+        sha256: e7338d6bcaf34089734c80bc8eaf71befbf2b26157e289bc86b0840d3a1f3e49
+        size: 196701804
       linux-arm64:
-        url: https://buildbot.libretro.com/nightly/linux/aarch64/2026-12-18_RetroArch.7z
-        sha256: 7b42a7300613eda779cf390987c6a0d483e7f91c204c943c42311cb5a596564e
-        size: 7243162
+        url: https://buildbot.libretro.com/nightly/linux/aarch64/2026-12-19_RetroArch.7z
+        sha256: e424acc7da46224d3f146fe5eb92eca8ad9fc4cfb72d87591e0d90af605c8f38
+        size: 7376964
