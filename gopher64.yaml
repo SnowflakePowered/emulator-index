@@ -1,5 +1,27 @@
 name: gopher64
 stable:
+  - version: 1.2.6
+    assets:
+      win-x64:
+        url: https://github.com/gopher64/gopher64/releases/download/v1.2.6/gopher64-windows-x86_64.exe
+        sha256: ce3cd47c52aab8da86188b31928e185780665482300092b3bf09f61e19700709
+        size: 63418176
+      win-arm64:
+        url: https://github.com/gopher64/gopher64/releases/download/v1.2.6/gopher64-windows-aarch64.exe
+        sha256: ce44c07f0dcd045eec9b00a0e1c836cd30a293ca30663a7bae5918c9013b8669
+        size: 56719168
+      macos-arm64:
+        url: https://github.com/gopher64/gopher64/releases/download/v1.2.6/gopher64-macos-aarch64.zip
+        sha256: 5ccef5765580c52785df3d388d41a1f07aa805c18f1332ac7619c81077669074
+        size: 34989045
+      linux-x64:
+        url: https://github.com/gopher64/gopher64/releases/download/v1.2.6/gopher64-linux-x86_64
+        sha256: e2664b91efaac4ea344a658426b7c84a4af35353b029b2d769679b6cd3318c85
+        size: 67619992
+      linux-arm64:
+        url: https://github.com/gopher64/gopher64/releases/download/v1.2.6/gopher64-linux-aarch64
+        sha256: 05f5ae8c60e1f5ca228defa1f9df64d5374287ec945e8f12a4a451c1b0e963c2
+        size: 61026672
   - version: 1.2.4
     assets:
       win-x64:
