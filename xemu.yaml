@@ -6,6 +6,10 @@ stable:
         url: https://github.com/xemu-project/xemu/releases/download/v0.8.141/xemu-0.8.141-windows-x86_64.zip
         sha256: 41e17e305b5b3e80d3a6d4336000077b362a2e38689684fd682a87090682a1c5
         size: 11553261
+      win-arm64:
+        url: https://github.com/xemu-project/xemu/releases/download/v0.8.141/xemu-0.8.141-windows-arm64.zip
+        sha256: 68aa9332e0fa5e293eccfab45cdf2de3a488751b85b44ca3611b5ed3870317fd
+        size: 10086214
       macos-arm64:
         url: https://github.com/xemu-project/xemu/releases/download/v0.8.141/xemu-0.8.141-macos-universal.zip
         sha256: 7c0b69484da52f3a11d35064fdcf91b0e4c3c8ed3e97d64542a8ae8b61027807
@@ -82,6 +86,10 @@ nightly:
         url: https://github.com/xemu-project/xemu/releases/download/pre-release/xemu-0.8.141-2-gfdffc507c7-windows-x86_64.zip
         sha256: efa7128e1cd0d717459978a1b4a7fb093423f59f4eaa88e549eeb3343ee75207
         size: 11553752
+      win-arm64:
+        url: https://github.com/xemu-project/xemu/releases/download/pre-release/xemu-0.8.141-2-gfdffc507c7-windows-arm64.zip
+        sha256: f489bcb9c994e5395504a772a1b7d8bf14d0042c4b546fdbc8801b1c08042138
+        size: 10085812
       macos-arm64:
         url: https://github.com/xemu-project/xemu/releases/download/pre-release/xemu-0.8.141-2-gfdffc507c7-macos-universal-unsigned.zip
         sha256: 989993094e6414bf04dcd338d36d62edfbadd1d3053ed98640917ebc3335a99e
