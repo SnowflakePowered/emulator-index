@@ -12,17 +12,17 @@ stable:
         size: 21103682
 preview: []
 nightly:
-  - version: 4544f57
+  - version: 8bf33d0
     assets:
       win-x64:
         url: https://github.com/finalburnneo/FBNeo/releases/download/latest/windows-x86_64.zip
-        sha256: fbc3b99fc02431e73b99747f595e057b27a8652a8b66c0512976d8a225e6a543
-        size: 19928757
+        sha256: 2448e1f9e6a7517039067a88615cc0aa5a3f9041ba9f786142df92669ad6e286
+        size: 19936657
       win-arm64:
         url: https://github.com/finalburnneo/FBNeo/releases/download/latest/windows-arm64.zip
-        sha256: 5697dbe9b2bd30e0ffdb6dad5410f4b13b1f29dcabc840c77d944c9877f68b09
-        size: 14231477
+        sha256: 35d207623cdcfabff75119e271a4fafec5ed6daa9312dda59c37913cc46f9d89
+        size: 14240029
       linux-x64:
         url: https://github.com/finalburnneo/FBNeo/releases/download/latest/linux-sdl2-x86_64.zip
-        sha256: cb7b9ab8d06d622818223f7fd2ce448f624ba30c1464e1a7e2009a98db8facbc
-        size: 18406622
+        sha256: e193d1c54e3f993b59fb7c8e726c5b6077a35dfc7a61998b739d199e3053cc98
+        size: 18407704
