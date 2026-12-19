@@ -6,6 +6,10 @@ stable:
         url: https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-x64.7z
         sha256: 926eb7594d885b4fba8fd9807058d90618efab4b3d75d1ef297022ba14925133
         size: 20028240
+      win-arm64:
+        url: https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-arm64.7z
+        sha256: a4f3020719542abd0fb1d763072ecaeb65351dd3306834d7f3ad3b547a74314e
+        size: 16838368
       macos-arm64:
         url: https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-universal.dmg
         sha256: d7a3464ae2b71106e9bce9f53dfdbf5a6a3df2637ee8f3f78234f77653eb0a64
@@ -40,6 +44,10 @@ nightly:
         url: https://dl.dolphin-emu.org/builds/8f/97/dolphin-master-2609-391-x64.7z
         sha256: 0c4b1dd9ab42da0ad81824ab40eec8017f4f82c2db1e6b576fc801865949a11a
         size: 20174919
+      win-arm64:
+        url: https://dl.dolphin-emu.org/builds/4b/ce/dolphin-master-2609-391-arm64.7z
+        sha256: dfe0f9db11704f26cf3626843af3499d41aa48df3df34616afbf9148a5dbfd46
+        size: 16665384
       macos-arm64:
         url: https://dl.dolphin-emu.org/builds/1c/50/dolphin-master-2609-391-universal.dmg
         sha256: 79de01bd632e48cfd40a461268072aa03252f3cec75b2004872dc7e22ad41a18
