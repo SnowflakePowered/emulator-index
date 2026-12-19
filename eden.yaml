@@ -6,6 +6,10 @@ stable:
         url: https://stable.eden-emu.dev/v0.2.1/Eden-Windows-v0.2.1-amd64-clang-pgo.zip
         sha256: 6c1b53ce325170a026cc0f87098380027dc6170d94ba95f913aab7596fd097cb
         size: 36943177
+      win-arm64:
+        url: https://stable.eden-emu.dev/v0.2.1/Eden-Windows-v0.2.1-arm64-clang-pgo.zip
+        sha256: ed03e04606d06d8efa63f239775e19a3b5539227c042f133c3170234c9fd277a
+        size: 29788019
       macos-arm64:
         url: https://stable.eden-emu.dev/v0.2.1/Eden-macOS-v0.2.1.dmg
         sha256: 40575fc79a61550fbb9e332cbae94ccd20f5de20ff61b4b60fe1d42f2525c0b5
@@ -26,6 +30,10 @@ nightly:
         url: https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Windows-3726c5790d-amd64-clang-pgo.zip
         sha256: 01b27d603d640fe6191e9a15b038e188e6296cc173d06c11621fb740736d220a
         size: 39694987
+      win-arm64:
+        url: https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Windows-3726c5790d-arm64-clang-pgo.zip
+        sha256: 2e5d1a1ee0799eb6ed2b4dea18f25f9a38ad3ac4dd657801289bddf2067f9f5e
+        size: 32515477
       macos-arm64:
         url: https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-macOS-3726c5790d.dmg
         sha256: 8a676a67d92c95712ae0f65a19727475b2090b198aa70e0b72f5809c288f67d7
