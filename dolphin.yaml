@@ -22,6 +22,10 @@ stable:
         url: https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-arm64.AppImage
         sha256: 2cab10ca69276370fc3744cf1409fa9f038ee6014f1d482009f22dd67a97c3be
         size: 92850696
+      android-arm64:
+        url: https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b.apk
+        sha256: 9171e6d39a8d691e5a1fe1e518c56f909768fa837ee21437a06241f87f4b5130
+        size: 21998829
   - version: 2609a
     assets:
       win-x64:
@@ -60,3 +64,7 @@ nightly:
         url: https://dl.dolphin-emu.org/builds/63/9f/dolphin-master-2609-398-arm64.AppImage
         sha256: e08133fc57f2f7b49026b1f6e2d7c9f67263d789482540c0f4d87a8d30dcfb7b
         size: 92400136
+      android-arm64:
+        url: https://dl.dolphin-emu.org/builds/20/bf/dolphin-master-2609-398.apk
+        sha256: 40985bd19a1548bcda6776376ec71425511c11e86539c8d9ab596e7a4d213a12
+        size: 22319151
