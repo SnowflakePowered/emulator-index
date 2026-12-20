@@ -10,6 +10,14 @@ stable:
         url: https://github.com/LIJI32/SameBoy/releases/download/v1.0.5/sameboy_cocoa_v1.0.5.zip
         sha256: a80890e3b9ef59c31cb4da458f30b13430ec2b887d9f884cea4cb55376e2a3ef
         size: 4834189
+      linux-x64:
+        url: https://github.com/pkgforge-dev/SameBoy-AppImage/releases/download/1.0.5-1%402026-12-02_1796197423/SameBoy-1.0.5-1-anylinux-x86_64.AppImage
+        sha256: 7d5715a60dbc4d9a8c42f71fd5986f40f30601a2a861a3c44d37c63d884e966f
+        size: 18013314
+      linux-arm64:
+        url: https://github.com/pkgforge-dev/SameBoy-AppImage/releases/download/1.0.5-1%402026-12-02_1796197423/SameBoy-1.0.5-1-anylinux-aarch64.AppImage
+        sha256: 3332ea80d362fb803c5a09c26d622b1502cf0a8597d682ba58118084ba9dd8bf
+        size: 17299571
   - version: 1.0.4
     assets:
       win-x64:
