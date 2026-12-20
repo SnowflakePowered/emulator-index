@@ -52,25 +52,29 @@ stable:
         size: 50689748
 preview: []
 nightly:
-  - version: v2.0.1-115-gb56e0a6897bf
+  - version: v2.0.1-125-g30158909d89b
     assets:
       win-x64:
-        url: https://builds.ppsspp.org/builds/v2.0.1-115-gb56e0a6897bf/ppsspp_win_v2.0.1-115-gb56e0a6897bf.zip
-        sha256: b45d13aaadc83cc76b49831eaa243d2e9c532c45383cb9539cee1f005f0ff81f
-        size: 28481395
+        url: https://builds.ppsspp.org/builds/v2.0.1-125-g30158909d89b/ppsspp_win_v2.0.1-125-g30158909d89b.zip
+        sha256: b13ffa310d5d98b9c619efce29600174692682b96ca4c471510f58e5118b0fad
+        size: 28482504
       win-arm64:
-        url: https://builds.ppsspp.org/builds/v2.0.1-115-gb56e0a6897bf/PPSSPPWindowsARM64_v2.0.1-115-gb56e0a6897bf.zip
-        sha256: 6620fc086bf3b864fbf11d08bde243ec8edae3408438374cfa80e4374c781ec9
-        size: 19646074
+        url: https://builds.ppsspp.org/builds/v2.0.1-125-g30158909d89b/PPSSPPWindowsARM64_v2.0.1-125-g30158909d89b.zip
+        sha256: 35f75cfc7403468f116abd826c468c90fe7d6c7b0728d40af726277530c80f6a
+        size: 19646034
+      android-arm64:
+        url: https://builds.ppsspp.org/builds/v2.0.1-125-g30158909d89b/ppsspp_v2.0.1-125-g30158909d89b.apk
+        sha256: 71bdee985235323f5e5ddd3edc0d0ff2dc86421be9abdf658773d241edb277b2
+        size: 47366191
       macos-arm64:
-        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/17374699154.zip
-        sha256: 4cd515deb7b443fa7428cdb698f98a31495db9bc2578095a734919774553412e
-        size: 48092566
+        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/17380958293.zip
+        sha256: f6961e8685828c8ef6771421c743598883777438e2ec52dab77a7186871f4930
+        size: 48101734
       linux-x64:
-        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/17374173877.zip
-        sha256: 312ac64fabd81674c58d2181fc4e17e746feb7a923fc86777acd3f3a96a03de9
-        size: 60988579
+        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/17381621279.zip
+        sha256: 511ba26b9ed0dc1ec35bc4a90692e18b9a60af12b8bb9ebc6e2c2f4e70e6d0cd
+        size: 60996853
       linux-arm64:
-        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/17374581072.zip
-        sha256: 62ebd1d1d49deba629444c5baadc707b537dc9a2435143e18f945b33fcaff60f
-        size: 60864445
+        url: https://nightly.link/hrydgard/ppsspp/actions/artifacts/17381645169.zip
+        sha256: 3eeb0a0a8b77cd68a81a23f06daba75010ca93ef9d618aba3767c8732319e5fc
+        size: 60877528
