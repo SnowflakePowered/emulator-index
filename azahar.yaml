@@ -18,6 +18,10 @@ stable:
         url: https://github.com/azahar-emu/azahar/releases/download/2127.1.1/azahar.AppImage
         sha256: 0338235f2391744ec4ce11b624e5d4b1ff59b344175f91d5e7d7c2c65fd59641
         size: 135600632
+      android-arm64:
+        url: https://github.com/azahar-emu/azahar/releases/download/2127.1.1/azahar-android-vanilla-2127.1.1.apk
+        sha256: c344402fd9e512fd2100676cfc758198d9391b418f49020d7ba2c74e64d74c83
+        size: 51235435
   - version: "2127.1"
     assets:
       win-x64:
@@ -109,6 +113,10 @@ preview:
         url: https://github.com/azahar-emu/azahar/releases/download/2128.0-alpha1/azahar.AppImage
         sha256: 2ae6725b10350234adf0a3132d3eff3f092c3ac827e31498b2c87b66766c623e
         size: 135862776
+      android-arm64:
+        url: https://github.com/azahar-emu/azahar/releases/download/2128.0-alpha1/azahar-android-vanilla-2128.0-alpha1.apk
+        sha256: 630cf43abe9461fa6fd805508a5af75a090ea10f64ab4d423962dc8814ce0b88
+        size: 51685327
   - version: 2127.0-alpha4
     assets:
       win-x64:
@@ -197,3 +205,7 @@ nightly:
         url: https://nightly.link/azahar-emu/azahar/actions/artifacts/17154234160.zip
         sha256: 01710d3a82edfd406348c7c9fc0842f65b5773baf768fc9375c7bc21401ae1e8
         size: 135080192
+      android-arm64:
+        url: https://nightly.link/azahar-emu/azahar/actions/artifacts/17157622112.zip
+        sha256: ae95616367a681181c9085a292b0dda4c04236743a00d2442658fa8c7aa0f9f8
+        size: 128948738
