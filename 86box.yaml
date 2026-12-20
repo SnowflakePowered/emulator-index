@@ -24,25 +24,25 @@ stable:
         size: 89393672
 preview: []
 nightly:
-  - version: "11896"
+  - version: "11948"
     assets:
       win-x64:
-        url: https://ci.86box.net/job/86Box/11896/artifact/Windows%20-%20x64%20%2864-bit%29/86Box-Windows-64-b11896.zip
-        sha256: 1c990e0b66d57f15a3e7096151e7b2d30cf16871577c7cd1e7484b0de0cea7be
-        size: 63322398
+        url: https://ci.86box.net/job/86Box/11948/artifact/Windows%20-%20x64%20%2864-bit%29/86Box-Windows-64-b11948.zip
+        sha256: 0e1936f73a74fe6c0602356b4c8dde484b1192e6bd5ef299afa505caa3867058
+        size: 63429326
       win-arm64:
-        url: https://ci.86box.net/job/86Box/11896/artifact/Windows%20-%20ARM%20%2864-bit%29/86Box-Windows-ARM64-b11896.zip
-        sha256: df3cc75e828664e9c410a33f09cc3249c528c4193d69bee273ddb93db1273b51
-        size: 42899177
+        url: https://ci.86box.net/job/86Box/11948/artifact/Windows%20-%20ARM%20%2864-bit%29/86Box-Windows-ARM64-b11948.zip
+        sha256: c5e19b6bc320ae8d0fa9d5b2cc5d1869a22f681d504a8b6fa9bb5e4a005b2276
+        size: 42973453
       macos-arm64:
-        url: https://ci.86box.net/job/86Box/11896/artifact/macOS%20-%20Universal%20%28Intel%20and%20Apple%20Silicon%29/86Box-macOS-x86_64%2Barm64-b11896.zip
-        sha256: e70a6e038d43217e46f97d0a6d8609ebf26890d531b6fee47aa401e7b70a7767
-        size: 136743998
+        url: https://ci.86box.net/job/86Box/11948/artifact/macOS%20-%20Universal%20%28Intel%20and%20Apple%20Silicon%29/86Box-macOS-x86_64%2Barm64-b11948.zip
+        sha256: 8e9d70e6b5328ecaadd2acf1b14fe913dfdf57b29f577009e59f235eefc231bd
+        size: 136903745
       linux-x64:
-        url: https://ci.86box.net/job/86Box/11896/artifact/Linux%20-%20x64%20%2864-bit%29/86Box-Linux-x86_64-b11896.AppImage
-        sha256: e11ddca32fb0f10dce5ee7506fb5f23d10e44af2afbc147fc60c48f14cba4fa0
-        size: 100346360
+        url: https://ci.86box.net/job/86Box/11948/artifact/Linux%20-%20x64%20%2864-bit%29/86Box-Linux-x86_64-b11948.AppImage
+        sha256: c8adf2380b3de55bdcbbd1af4ce7733cb25d19689888d9cc54c405258f99e9a8
+        size: 100456952
       linux-arm64:
-        url: https://ci.86box.net/job/86Box/11896/artifact/Linux%20-%20ARM%20%2864-bit%29/86Box-Linux-arm64-b11896.AppImage
-        sha256: ee7c038bc2e93ec44f45a4ddf572a8ce22c16d89528fa8ee51ef26b379c315a5
-        size: 97483272
+        url: https://ci.86box.net/job/86Box/11948/artifact/Linux%20-%20ARM%20%2864-bit%29/86Box-Linux-arm64-b11948.AppImage
+        sha256: ec6d35ebe29cfc01a008e050dc0b1bf4ae793a091086050802af4a36de76921b
+        size: 97585672
