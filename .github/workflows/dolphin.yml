@@ -30,7 +30,8 @@ jobs:
                 "win-arm64":    asset("Windows arm64"),
                 "macos-arm64":  asset("macOS (ARM/Intel Universal)"),
                 "linux-x64":    (asset("Linux x64 (AppImage)") // asset("Linux x86_64 (Flatpak)")),
-                "linux-arm64":  (asset("Linux arm64 (AppImage)") // asset("Linux aarch64 (Flatpak)"))
+                "linux-arm64":  (asset("Linux arm64 (AppImage)") // asset("Linux aarch64 (Flatpak)")),
+                "android-arm64": asset("Android")
               } | with_entries(select(.value != null)))
             }'
 

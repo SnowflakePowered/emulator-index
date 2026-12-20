@@ -33,7 +33,8 @@ jobs:
                 "win-arm64":   asset("^windows-arm64-latest[.]zip$"),
                 "macos-arm64": asset("^macos-arm64-latest[.]dmg$"),
                 "linux-x64":   asset("^Vita3K-x86_64[.]AppImage$"),
-                "linux-arm64": asset("^Vita3K-aarch64[.]AppImage$")
+                "linux-arm64": asset("^Vita3K-aarch64[.]AppImage$"),
+                "android-arm64": asset("^android-latest[.]apk$")
               } | with_entries(select(.value != null)))
             }')
           ENTRY=$entry yq -i -P '.nightly = [env(ENTRY)]' vita3k.yaml

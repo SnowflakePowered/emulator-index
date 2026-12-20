@@ -50,7 +50,8 @@ jobs:
           for spec in "win-x64 visualboyadvance-m-Win-x86_64.zip" \
                       "win-arm64 visualboyadvance-m-Win-ARM64.zip" \
                       "macos-arm64 visualboyadvance-m-Mac-ARM64.zip" \
-                      "macos-x64 visualboyadvance-m-Mac-x86_64.zip"; do
+                      "macos-x64 visualboyadvance-m-Mac-x86_64.zip" \
+                      "android-arm64 visualboyadvance-m-ARM64.apk"; do
             set -- $spec
             modified=$(curl -fsSI "$NIGHTLY/$2" | tr -d '\r' | sed -n 's/^[Ll]ast-[Mm]odified: *//p') || continue
             [ -n "$modified" ] || continue

@@ -21,7 +21,7 @@ jobs:
       # stable  = latest GitHub release; history is kept, newest first.
       # nightly = newest development build on builds.ppsspp.org (the data
       #           behind ppsspp.org/devbuilds), which only publishes Windows
-      #           (x64 and arm64) builds. The macOS and Linux builds come from the GitHub
+      #           (x64 and arm64) and Android builds. The macOS and Linux builds come from the GitHub
       #           Actions artifacts of the CI runs for that same commit,
       #           linked through nightly.link. Only the newest is kept.
       # PPSSPP has no preview channel.
@@ -71,6 +71,8 @@ jobs:
                   "win-x64": ([.builds.Windows[]? | select(test("^ppsspp_win_.*[.]zip$"))] | first
                               | if . then "https://builds.ppsspp.org/builds/\($d)/\(.)" else null end),
                   "win-arm64": ([.builds.WindowsARM64[]? | select(test("^PPSSPPWindowsARM64_.*[.]zip$"))] | first
+                              | if . then "https://builds.ppsspp.org/builds/\($d)/\(.)" else null end),
+                  "android-arm64": ([.builds.Android[]? | select(test("^ppsspp_v.*[.]apk$"))] | first
                               | if . then "https://builds.ppsspp.org/builds/\($d)/\(.)" else null end),
                   "macos-arm64": (if $macos != "" then $macos else null end),
                   "linux-x64":   (if $linux != "" then $linux else null end),

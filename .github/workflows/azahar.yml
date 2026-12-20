@@ -31,7 +31,8 @@ jobs:
                     {key: "win-x64",      name: "azahar-windows-msvc-\($t).zip"},
                     {key: "macos-arm64",  name: "azahar-macos-arm64-\($t).zip"},
                     {key: "macos-x64",    name: "azahar-macos-x86_64-\($t).zip"},
-                    {key: "linux-x64", name: "azahar.AppImage"}
+                    {key: "linux-x64", name: "azahar.AppImage"},
+                    {key: "android-arm64", name: "azahar-android-vanilla-\($t).apk"}
                   ]
                   | map(select(.name as $n | $names | index($n)))
                   | map({(.key): "https://github.com/\(env.REPO)/releases/download/\($t)/\(.name)"})
@@ -71,7 +72,8 @@ jobs:
                 assets: ({
                   "win-x64":      url("windows-msvc"),
                   "macos-arm64":  url("macos"),
-                  "linux-x64": url("linux-x86_64-appimage")
+                  "linux-x64": url("linux-x86_64-appimage"),
+                  "android-arm64": ([url("android-vanilla")] | first)
                 } | with_entries(select(.value != null)))
               }')
 
