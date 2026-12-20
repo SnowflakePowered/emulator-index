@@ -20,21 +20,21 @@ stable:
         size: 21547183
 preview: []
 nightly:
-  - version: "2026-12-19T14:23:19Z"
+  - version: "2026-12-19T23:27:46Z"
     assets:
       win-x64:
         url: https://nightly.visualboyadvance-m.org/visualboyadvance-m-Win-x86_64.zip
-        sha256: 3d0022382729eeaca712c39834b71910ff3b897dfd9fd0e06d0b3a86a1641b0b
-        size: 154040061
+        sha256: cc43ab8d62d9dff133723faa1c46c7294cca495c5a689a3881b627c959195e1d
+        size: 152527563
       win-arm64:
         url: https://nightly.visualboyadvance-m.org/visualboyadvance-m-Win-ARM64.zip
-        sha256: e5e7b14ebfed59dcefa27c37e40435d8be93ddf0733abf612c64813c24fa3deb
-        size: 152669533
+        sha256: 4f04ab680dc9a9f3d9be20fbbf2f4016abf035f589537c4b2ded7d3fe5f1c8df
+        size: 151112947
       macos-arm64:
         url: https://nightly.visualboyadvance-m.org/visualboyadvance-m-Mac-ARM64.zip
-        sha256: 91a80c9694b61250975ad601a23e7518e00636dc486fc3bb3ed804ab6ec83d01
-        size: 156197950
+        sha256: 85e37c06e7dbb1191f635f2aed1d5f7f7ce8686d528fea6aa5fb2072fe5a91a2
+        size: 156198957
       macos-x64:
         url: https://nightly.visualboyadvance-m.org/visualboyadvance-m-Mac-x86_64.zip
-        sha256: d12421e3afa9968d6e2cbfda4747ab89fed063585e9d5293c463d945f3cd088f
-        size: 160214366
+        sha256: d1a67c68466b36752e46a5d9970f012cdcea08f63337db2d66d368196b66046b
+        size: 160215466
