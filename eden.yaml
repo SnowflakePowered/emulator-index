@@ -22,6 +22,10 @@ stable:
         url: https://stable.eden-emu.dev/v0.2.1/Eden-Linux-v0.2.1-aarch64-clang-pgo.AppImage
         sha256: b64f926cbf74fd870a39b144971084323d895d51919b91e906328e7f81bea087
         size: 63437527
+      android-arm64:
+        url: https://stable.eden-emu.dev/v0.2.1/Eden-Android-v0.2.1-standard.apk
+        sha256: befbf70b1a05715811fe092ef9cf71e6f1c1672008a6c5caa31d633e99615668
+        size: 24970363
 preview: []
 nightly:
   - version: 8aeb5cdd3d
@@ -46,3 +50,7 @@ nightly:
         url: https://nightly.eden-emu.dev/v1797714445.8aeb5cdd3d/Eden-Linux-8aeb5cdd3d-aarch64-clang-pgo.AppImage
         sha256: 57345e63e3bf8d0dba751ed68b071a86d24a4514551da63366ac2b34680a55cd
         size: 67524683
+      android-arm64:
+        url: https://nightly.eden-emu.dev/v1797714445.8aeb5cdd3d/Eden-Android-8aeb5cdd3d-standard.apk
+        sha256: fe702509b3b67f8e93e064bf0a6b1c5d4043a758b0ca0483061ffae455231e3f
+        size: 28770658
