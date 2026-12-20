@@ -14,6 +14,14 @@ stable:
         url: https://github.com/ares-emulator/ares/releases/download/v148/ares-macos-universal.zip
         sha256: 1ae232ab6de341210f171f51d84b311527eb1399060706589334a8a7de136bb0
         size: 79914130
+      linux-x64:
+        url: https://github.com/pkgforge-dev/ares-emu-appimage/releases/download/v148%402026-12-07_1796676123/ares-v148-anylinux-x86_64.AppImage
+        sha256: 5d99e3f586df38d1b70787509bcaf28271c09f845c8f44dda85edad1ccbccb1f
+        size: 83034769
+      linux-arm64:
+        url: https://github.com/pkgforge-dev/ares-emu-appimage/releases/download/v148%402026-12-07_1796676123/ares-v148-anylinux-aarch64.AppImage
+        sha256: 057d22090e5b1ab9f8146b34d8fa0db76f8294eb8f29dc4f6b9e3c874eca7d37
+        size: 81774563
 preview: []
 nightly:
   - version: 4cb8d92
@@ -30,3 +38,11 @@ nightly:
         url: https://github.com/ares-emulator/ares/releases/download/nightly/ares-macos-universal.zip
         sha256: 72f3148c367e3d05dcd490aef60cd96848292e42b95e65cac3da27ebae01b9ab
         size: 80762850
+      linux-x64:
+        url: https://github.com/pkgforge-dev/ares-emu-appimage/releases/download/nightly/ares_Nightly-99a40a486-anylinux-x86_64.AppImage
+        sha256: 73143f999d966bbecac4976bec26a819f4127844b9368e35b90690566cb46655
+        size: 82879999
+      linux-arm64:
+        url: https://github.com/pkgforge-dev/ares-emu-appimage/releases/download/nightly/ares_Nightly-99a40a486-anylinux-aarch64.AppImage
+        sha256: 7161f85a3c0c9163ad40c2c628161184be64ef97ea66d23515878c238a7ba162
+        size: 81610473
