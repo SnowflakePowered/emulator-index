@@ -22,6 +22,10 @@ stable:
         url: https://github.com/gopher64/gopher64/releases/download/v1.2.6/gopher64-linux-aarch64
         sha256: 05f5ae8c60e1f5ca228defa1f9df64d5374287ec945e8f12a4a451c1b0e963c2
         size: 61026672
+      android-arm64:
+        url: https://github.com/gopher64/gopher64/releases/download/v1.2.6/gopher64-android.apk
+        sha256: 995843b6e34c2178d23846d12ddb6c8b0b19cab5cad47b74f14292d604b07b15
+        size: 58623916
   - version: 1.2.4
     assets:
       win-x64:
