@@ -20,21 +20,21 @@ stable:
         size: 24576384
 preview: []
 nightly:
-  - version: 9234-d1ffd58
+  - version: 9237-e86d28f
     assets:
       win-x64:
-        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-18-win64-9234-d1ffd5840ab672d51bdbb772d28f761222cfead9.7z
-        sha256: ace882d48cf093fa93d521406b6ad955a869714a333bfd23ee5ccab7462f7d83
-        size: 15652980
+        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-20-win64-9237-e86d28f1387a6b68c49a255e1b3edf56d9469b26.7z
+        sha256: 92e36204ec6086c8e607ab945e2b9310bb9955cba10fd02199c9ac6ce006d8ce
+        size: 15642020
       macos-arm64:
-        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-18-macos-9234-d1ffd5840ab672d51bdbb772d28f761222cfead9.dmg
-        sha256: a771ad4206f2a2f1bee83b76e30665074d45e03b52f15ae47227476b6b09e79a
-        size: 32163359
+        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-20-macos-9237-e86d28f1387a6b68c49a255e1b3edf56d9469b26.dmg
+        sha256: 05153024b1556a2d10564ac460f9b3afd20f7b76f82119a7fb9ad6499e56f97d
+        size: 32164667
       linux-x64:
-        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-18-appimage-x64-9234-d1ffd5840ab672d51bdbb772d28f761222cfead9.appimage
-        sha256: 8b426aa532addf97bd9c9d1960af8d2da7e5a2855f148b09295fcb5e152ba2e2
+        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-20-appimage-x64-9237-e86d28f1387a6b68c49a255e1b3edf56d9469b26.appimage
+        sha256: 311e3820af0f2f3ee97e8893ab131b5c1d91c4fe2cca19f78a6c33bf9982c512
         size: 27449848
       linux-arm64:
-        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-18-appimage-arm64-9234-d1ffd5840ab672d51bdbb772d28f761222cfead9.appimage
-        sha256: 4219046c1eb6654d0aeb0b5ed47f86ace6add62db8dbb8e69ccc81038d160ab2
-        size: 27425288
+        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-20-appimage-arm64-9237-e86d28f1387a6b68c49a255e1b3edf56d9469b26.appimage
+        sha256: a74cdd1cb3ee093e1a0d7297639eb32eca8f7a8d8dd6fb3516875bfce600cf5c
+        size: 27421192
