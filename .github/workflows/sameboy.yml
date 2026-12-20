@@ -10,6 +10,7 @@ permissions:
 
 env:
   REPO: LIJI32/SameBoy
+  APPIMAGE_REPO: pkgforge-dev/SameBoy-AppImage
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
@@ -20,7 +21,9 @@ jobs:
 
       # SameBoy only publishes tagged releases (its CI builds no desktop
       # binaries), so only stable is filled in; history is kept, newest first.
-      # There is no Linux binary, and no preview or nightly channel.
+      # There is no official Linux binary, so Linux comes from the unofficial
+      # AppImages of pkgforge-dev/SameBoy-AppImage (newest build of the same
+      # version, x86_64 and aarch64). There is no preview or nightly channel.
       - name: Update stable
         run: |
           entry=$(gh api "repos/$REPO/releases/latest" | jq -c '
@@ -32,6 +35,19 @@ jobs:
                 "macos-arm64": asset("^sameboy_cocoa_.*[.]zip$")
               } | with_entries(select(.value != null)))
             }')
+          # Linux assets of the newest unofficial pkgforge-dev AppImage release
+          # whose tag and file names match the given regexes ({} if none).
+          appimages=$(gh api "repos/$APPIMAGE_REPO/releases?per_page=30")
+          appimage_assets() { # tag regex, file name prefix regex
+            jq -c --arg tag "$1" --arg file "$2" '
+              [.[] | select((.draft | not) and (.tag_name | test($tag)))] | first // {assets: []}
+              | def asset($arch): [.assets[] | select(.name | test($file + "-anylinux-" + $arch + "[.]AppImage$")) | .browser_download_url] | first;
+                {"linux-x64": asset("x86_64"), "linux-arm64": asset("aarch64")} | with_entries(select(.value != null))' <<<"$appimages"
+          }
+          re_escape() { sed 's/[.+]/[&]/g' <<<"$1"; }
+          ver=$(re_escape "$(jq -r .version <<<"$entry")")
+          entry=$(jq -c --argjson l "$(appimage_assets "^$ver(-[0-9]+)?@" "^SameBoy-$ver(-[0-9]+)?")" '.assets += $l' <<<"$entry")
+
           ENTRY=$entry VER=$(jq -r .version <<<"$entry") yq -i -P '
             .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
           ' sameboy.yaml
