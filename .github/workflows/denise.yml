@@ -10,6 +10,7 @@ permissions:
 
 env:
   REPO: piciji/denise
+  APPIMAGE_REPO: pkgforge-dev/Denise-AppImage
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
@@ -20,6 +21,9 @@ jobs:
 
       # Denise only builds on release tags, so only stable is filled in;
       # history is kept, newest first. There is no preview or nightly channel.
+      # Linux prefers the unofficial AppImages of pkgforge-dev/Denise-AppImage
+      # (newest build of the same version, x86_64 and aarch64) and falls back
+      # to the official x86_64 Flatpak until such a build exists.
       - name: Update stable
         run: |
           entry=$(gh api "repos/$REPO/releases/latest" | jq -c '
@@ -33,6 +37,19 @@ jobs:
                 "linux-x64":   asset("^denise_linux_.*[.]flatpak$")
               } | with_entries(select(.value != null)))
             }')
+          # Linux assets of the newest unofficial pkgforge-dev AppImage release
+          # whose tag and file names match the given regexes ({} if none).
+          appimages=$(gh api "repos/$APPIMAGE_REPO/releases?per_page=30")
+          appimage_assets() { # tag regex, file name prefix regex
+            jq -c --arg tag "$1" --arg file "$2" '
+              [.[] | select((.draft | not) and (.tag_name | test($tag)))] | first // {assets: []}
+              | def asset($arch): [.assets[] | select(.name | test($file + "-anylinux-" + $arch + "[.]AppImage$")) | .browser_download_url] | first;
+                {"linux-x64": asset("x86_64"), "linux-arm64": asset("aarch64")} | with_entries(select(.value != null))' <<<"$appimages"
+          }
+          re_escape() { sed 's/[.+]/[&]/g' <<<"$1"; }
+          ver=$(re_escape "$(jq -r .version <<<"$entry")")
+          entry=$(jq -c --argjson l "$(appimage_assets "^$ver(-[0-9]+)?@" "^Denise-$ver(-[0-9]+)?")" '.assets += $l' <<<"$entry")
+
           ENTRY=$entry VER=$(jq -r .version <<<"$entry") yq -i -P '
             .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
           ' denise.yaml

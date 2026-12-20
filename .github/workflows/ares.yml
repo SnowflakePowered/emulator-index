@@ -10,6 +10,7 @@ permissions:
 
 env:
   REPO: ares-emulator/ares
+  APPIMAGE_REPO: pkgforge-dev/ares-emu-appimage
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
@@ -22,7 +23,11 @@ jobs:
       # nightly = the rolling "nightly" release. The tag never changes, so the
       #           version is the short sha of the commit it points at. Only
       #           the newest is kept.
-      # ares has no preview channel and no Linux binaries.
+      # ares has no preview channel and publishes no Linux binaries, so Linux
+      # comes from the unofficial AppImages of pkgforge-dev/ares-emu-appimage:
+      # for stable the newest build of the same version, for nightly their
+      # rolling nightly. ares's own nightly tag is not always moved forward,
+      # so that AppImage may be built from a newer commit than the version.
       - name: Update stable and nightly
         run: |
           release_entry='
@@ -41,6 +46,20 @@ jobs:
 
           sha=$(gh api "repos/$REPO/commits/nightly" --jq .sha)
           nightly=$(gh api "repos/$REPO/releases/tags/nightly" | jq -c --arg version "${sha:0:7}" "$release_entry")
+
+          # Linux assets of the newest unofficial pkgforge-dev AppImage release
+          # whose tag and file names match the given regexes ({} if none).
+          appimages=$(gh api "repos/$APPIMAGE_REPO/releases?per_page=30")
+          appimage_assets() { # tag regex, file name prefix regex
+            jq -c --arg tag "$1" --arg file "$2" '
+              [.[] | select((.draft | not) and (.tag_name | test($tag)))] | first // {assets: []}
+              | def asset($arch): [.assets[] | select(.name | test($file + "-anylinux-" + $arch + "[.]AppImage$")) | .browser_download_url] | first;
+                {"linux-x64": asset("x86_64"), "linux-arm64": asset("aarch64")} | with_entries(select(.value != null))' <<<"$appimages"
+          }
+          re_escape() { sed 's/[.+]/[&]/g' <<<"$1"; }
+          ver=$(re_escape "$(jq -r .version <<<"$stable")")
+          stable=$(jq -c --argjson l "$(appimage_assets "^$ver@" "^ares-$ver")" '.assets += $l' <<<"$stable")
+          nightly=$(jq -c --argjson l "$(appimage_assets '^nightly$' "^ares_Nightly-[0-9a-f]+")" '.assets += $l' <<<"$nightly")
 
           ENTRY=$stable VER=$(jq -r .version <<<"$stable") yq -i -P '
             .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
