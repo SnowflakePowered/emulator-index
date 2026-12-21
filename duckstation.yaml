@@ -124,25 +124,25 @@ preview:
         sha256: 7c73d3931ae829b0980668a3d90e6a610325c5bdf202250c87f4cf88851e32a9
         size: 90243328
 nightly:
-  - version: f195ec3
+  - version: 7b84426
     assets:
       win-x64:
         url: https://github.com/stenzek/duckstation/releases/download/preview/duckstation-windows-x64-release.zip
-        sha256: 333d34d9e5ec541240ca3e563b3c1801f1894e3df4d6b9662e3f94a6a33d5932
-        size: 77843724
+        sha256: 411ad47cc82ee83e19b99dd0fe8527f06dc5c75358247122cbfa02fd5028564b
+        size: 77883466
       win-arm64:
         url: https://github.com/stenzek/duckstation/releases/download/preview/duckstation-windows-arm64-release.zip
-        sha256: 5b1b5aaacc5d1f942763021d5c6659b3cb706deaf5c93f246a883041dbb744e9
-        size: 74756384
+        sha256: 263c5cdfed9ff4fac4fc6bfc3ff254921e71d2ef544fe6edd8fe2e4aecf10858
+        size: 74796219
       macos-arm64:
         url: https://github.com/stenzek/duckstation/releases/download/preview/duckstation-mac-release.zip
-        sha256: a057cc854db96cddd43816300ba7ef32f06d5a8ae96b1be6204d3386301f293c
-        size: 98749562
+        sha256: 770e96bab06d6aa9f482e2e4c57d1b0c44178fee9a607f10f9c26a862dd28efa
+        size: 98793387
       linux-x64:
         url: https://github.com/stenzek/duckstation/releases/download/preview/DuckStation-x64.AppImage
-        sha256: 21de01427ff8cc618d82098509f73917bebceb40f1fd8f32f3d296a42d9db2f1
-        size: 97206560
+        sha256: 50604c214cdce14dcae2ae00c9018fac678b5550fcea3f26c8fa6b857f5adba6
+        size: 97272096
       linux-arm64:
         url: https://github.com/stenzek/duckstation/releases/download/preview/DuckStation-arm64.AppImage
-        sha256: 0ce24def5b85498c935e6a9afda74ec10c08eda249cbc3cf9cef03b5db3c2e04
-        size: 90300672
+        sha256: cd60b0bd05e24455f969fe70f9e3482afedd2a5e614495d086aabeab41993312
+        size: 90317056
