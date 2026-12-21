@@ -24,25 +24,25 @@ stable:
         size: 37903116
 preview: []
 nightly:
-  - version: 10b3b58
+  - version: d870944
     assets:
       win-x64:
-        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17367453717.zip
-        sha256: 4c5770c4da7172638fabf67ed897e5ebd6e763eaca106fcf89b009361b5770c7
-        size: 32983821
+        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17415990352.zip
+        sha256: 41a14b5e587fdbae48ee4cff804ee0c061dcfb3adc7d0fcacb781168a5845cec
+        size: 32979878
       macos-arm64:
-        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17367548258.zip
-        sha256: 01345c76620c279c2f6887ac7c63083387725aeb11adbff5f1d408e1b3fe500d
-        size: 55535445
+        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17415461632.zip
+        sha256: 338e7bc4d0fcd376616d8f7179133f398323b7fdba907914df4fb721779b46fd
+        size: 55536550
       macos-x64:
-        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17368352119.zip
-        sha256: c5fc20ca63b1520b33024ce349631a9d8bb7628fa532ab1ecba679dd50f1734f
-        size: 59785185
+        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17415688573.zip
+        sha256: 194b7d896c2211cd0a03ae5f8523f7fe8547257fe08bfad8bfc02c8021e3d2ba
+        size: 59783196
       linux-x64:
-        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17367796089.zip
-        sha256: 1b9b7fb6102b9d3ffd939781da0ebb497f118f52888ade3e0c933e5b19ae98a6
+        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17415145958.zip
+        sha256: 643117667fd73a3469b7c8bba750a62018b2a8671b1ac3f541f06a2068ba870a
         size: 33754160
       linux-arm64:
-        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17367384064.zip
-        sha256: a3209df6d4aee681a550ebf046b296cb73e889ce952739c0d69b4e4219509331
-        size: 31657274
+        url: https://nightly.link/nesdev-org/MesenCE/actions/artifacts/17413714915.zip
+        sha256: 5c8e414a736f26c0f771d86215c45ca8dcd07486e1b87a7a243120f31f2d6cc6
+        size: 31657792
