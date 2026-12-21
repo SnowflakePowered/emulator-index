@@ -24,3 +24,7 @@ nightly:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-aarch64.AppImage
         sha256: 8c843330c5f94498cf35a2de00b23e2ad18cd23cb55e51df5f5aab0d665ca82d
         size: 91492153
+      android-arm64:
+        url: https://github.com/Vita3K/Vita3K/releases/download/continuous/android-latest.apk
+        sha256: d4c16b1b8bc06b7a1d086b91115f09ab4e35a905025e0b82985143fccaaa3090
+        size: 30336223
