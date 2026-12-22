@@ -1,0 +1,18 @@
+name: nanoboyadvance
+stable:
+  - version: 1.8.3
+    assets:
+      win-x64:
+        url: https://github.com/nba-emu/NanoBoyAdvance/releases/download/v1.8.3/NanoBoyAdvance-Windows-x64.zip
+        sha256: 47ff4fc83aa507e319e150b39037352fefc679ead92f6e9c161151a1089bf9bc
+        size: 13183270
+      macos-arm64:
+        url: https://github.com/nba-emu/NanoBoyAdvance/releases/download/v1.8.3/NanoBoyAdvance-macOS-arm64.dmg
+        sha256: c2b6eabc4530d2d43c298103c637dd3e16f25c665b2cdf219e98df7bf052c4fe
+        size: 34569183
+      linux-x64:
+        url: https://github.com/nba-emu/NanoBoyAdvance/releases/download/v1.8.3/NanoBoyAdvance-Linux-amd64.zip
+        sha256: 94c4f43edd6b44c49bd6a377a93de00b2892823f8868da1a286d113e16b86384
+        size: 834400
+preview: []
+nightly: []

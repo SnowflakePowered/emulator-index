@@ -176,3 +176,6 @@ emulators:
   clk:
     repository: https://github.com/TomHarte/CLK
     license: MIT
+  nanoboyadvance:
+    repository: https://github.com/nba-emu/NanoBoyAdvance
+    license: GPL-3.0
