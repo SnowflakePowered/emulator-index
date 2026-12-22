@@ -185,3 +185,6 @@ emulators:
   fs-uae:
     repository: https://github.com/FrodeSolheim/fs-uae
     license: GPL-2.0
+  hatari:
+    repository: https://framagit.org/hatari/hatari
+    license: GPL-2.0-or-later

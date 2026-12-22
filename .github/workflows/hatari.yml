@@ -1,0 +1,103 @@
+name: update-hatari
+
+on:
+  schedule:
+    - cron: "30 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # Hatari is developed on framagit.org (GitLab API, no token needed); the
+  # GitHub repository is a mirror that builds the macOS snapshots.
+  GITLAB: https://framagit.org/api/v4/projects/hatari%2Fhatari
+  PROJECT: https://framagit.org/hatari/hatari
+  MIRROR: hatari/hatari
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # stable  = latest framagit release; history is kept, newest first. Its
+      #           binaries live in the hatari/releases repository and are
+      #           linked from the release. The macOS build is universal.
+      # nightly = the development snapshots linked from hatari-emu.org: the
+      #           Windows builds of the newest successful framagit pipeline on
+      #           main, and the macOS build of the GitHub mirror's run for the
+      #           same commit, linked through nightly.link (only when that run
+      #           uploaded one). Only the newest is kept.
+      # Hatari publishes no Linux binaries and has no preview channel.
+      - name: Update stable
+        run: |
+          entry=$(curl -fsSL "$GITLAB/releases?per_page=1" | jq -c '
+            first
+            | def link($re): [.assets.links[] | select(.name | test($re)) | .url] | first;
+              {
+                version: (.tag_name | ltrimstr("v")),
+                assets: ({
+                  "win-x64":     link("^Windows 64-bit"),
+                  "win-x86":     link("^Windows 32-bit"),
+                  "macos-arm64": link("^macOS")
+                } | with_entries(select(.value != null)))
+              }')
+          ENTRY=$entry VER=$(jq -r .version <<<"$entry") yq -i -P '
+            .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
+          ' hatari.yaml
+
+      - name: Update nightly
+        run: |
+          # newest successful main pipeline whose Windows build kept its artifacts
+          win=""; win32=""; sha=""
+          for pipeline in $(curl -fsSL "$GITLAB/pipelines?ref=main&status=success&per_page=10" | jq -r '.[].id'); do
+            jobs=$(curl -fsSL "$GITLAB/pipelines/$pipeline/jobs?per_page=100")
+            job_id() { jq -r --arg n "$1" '[.[] | select(.name == $n and .status == "success" and any(.artifacts[]?; .file_type == "archive")) | .id] | first // empty' <<<"$jobs"; }
+            win=$(job_id build-mingw)
+            if [ -n "$win" ]; then
+              win32=$(job_id build-mingw-32)
+              sha=$(jq -r '.[0].commit.id' <<<"$jobs")
+              break
+            fi
+          done
+          [ -n "$win" ] || exit 0
+
+          # macOS bundle of the mirror's run for the same commit, if it uploaded one
+          mac=""
+          run=$(gh api "repos/$MIRROR/actions/workflows/macos.yml/runs?event=push&head_sha=$sha&per_page=1" --jq '.workflow_runs[0].id // empty')
+          if [ -n "$run" ]; then
+            mac=$(gh api "repos/$MIRROR/actions/runs/$run/artifacts?per_page=100" \
+              | jq -r --arg repo "$MIRROR" '[.artifacts[] | select((.expired | not) and .name == "hatari-snapshot.zip") | "https://nightly.link/\($repo)/actions/artifacts/\(.id).zip"] | first // empty')
+          fi
+
+          link() { [ -z "$1" ] || echo "$PROJECT/-/jobs/$1/artifacts/download"; }
+          entry=$(jq -nc --arg sha "${sha:0:7}" --arg win "$(link "$win")" --arg win32 "$(link "$win32")" --arg mac "$mac" '
+            {
+              version: $sha,
+              assets: ({"win-x64": $win, "win-x86": $win32, "macos-arm64": $mac} | with_entries(select(.value != "")))
+            }')
+          ENTRY=$entry yq -i -P '.nightly = [env(ENTRY)]' hatari.yaml
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh hatari.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- hatari.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hatari.yaml
+          git commit -m "hatari: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1

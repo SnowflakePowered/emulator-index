@@ -1,0 +1,28 @@
+name: hatari
+stable:
+  - version: 2.6.1
+    assets:
+      win-x64:
+        url: https://framagit.org/hatari/releases/-/raw/main/v2.6.1/hatari-2.6.1_windows64.zip
+        sha256: 996ff8df1fd6bd909ded90d5460d5639f3d8dee2c74921f3983a4cd10ff02812
+        size: 6257006
+      win-x86:
+        url: https://framagit.org/hatari/releases/-/raw/main/v2.6.1/hatari-2.6.1_windows.zip
+        sha256: 1ccf925aba940850c8482b8ac2d0bcc885c56c7ed8c119338015d8472f80b49e
+        size: 6185232
+      macos-arm64:
+        url: https://framagit.org/hatari/releases/-/raw/main/v2.6.1/hatari-2.6.1_macos.zip
+        sha256: 12a592b1e87025771c9c398d0a5f468fd127200eddd15069983fe953f1386b41
+        size: 17012144
+preview: []
+nightly:
+  - version: d9aba02
+    assets:
+      win-x64:
+        url: https://framagit.org/hatari/hatari/-/jobs/4509667/artifacts/download
+        sha256: ea1a7bf9c2e05fd7002b3cb5eaa989204f3b51bbfc0c4a52b6ea9f328e56f69d
+        size: 34109121
+      win-x86:
+        url: https://framagit.org/hatari/hatari/-/jobs/4509668/artifacts/download
+        sha256: 89db8c8768e2c77d5eec71c7e84abd31f678d698838ee85eadcd35222ec9a9d7
+        size: 33259806
