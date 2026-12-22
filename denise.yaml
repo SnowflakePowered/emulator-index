@@ -15,9 +15,13 @@ stable:
         sha256: feb13b26e5dc9e24ed745e4d352b9154ede5bbde3b013357b7ceb99cbdebb845
         size: 21105784
       linux-x64:
-        url: https://github.com/piciji/denise/releases/download/v3.0/denise_linux_v3.0.flatpak
-        sha256: db0fd946d5a0cbe788e121784e418021aba52de59d0270074ee6acbbb61a58f9
-        size: 16153992
+        url: https://github.com/pkgforge-dev/Denise-AppImage/releases/download/3.0%402026-12-22_1797964489/Denise-3.0-anylinux-x86_64.AppImage
+        sha256: 4ec56b74bb6b37b706d5b7a6159cd78be9ee8bf5cd9d25baaf2ca08e964256c8
+        size: 46039562
+      linux-arm64:
+        url: https://github.com/pkgforge-dev/Denise-AppImage/releases/download/3.0%402026-12-22_1797964489/Denise-3.0-anylinux-aarch64.AppImage
+        sha256: a6f314599593b7b7e7cfe12219beaafdac027ce521cacb5021538f8aa61987c8
+        size: 44938838
   - version: "2.9"
     assets:
       win-x64:
