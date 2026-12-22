@@ -146,3 +146,6 @@ emulators:
   ryubing:
     repository: https://git.ryujinx.app/projects/Ryubing
     license: MIT
+  xenia-canary:
+    repository: https://github.com/xenia-canary/xenia-canary
+    license: BSD-3-Clause
