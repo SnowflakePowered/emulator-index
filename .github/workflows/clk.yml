@@ -1,0 +1,61 @@
+name: update-clk
+
+on:
+  schedule:
+    - cron: "45 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  REPO: TomHarte/CLK
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Clock Signal publishes dated releases (e.g. 2026-12-17), so only stable is
+      # filled in; history is kept, newest first. Only a macOS build is
+      # published; it is built on arm64. There is no preview or nightly channel.
+
+      - name: Update stable
+        run: |
+          release_entry='
+            def asset($re): [.assets[] | select(.name | test($re)) | .browser_download_url] | first;
+            {
+              version: .tag_name,
+              assets: ({
+                "macos-arm64": asset("^Clock[.]Signal[.]macOS[.].*[.]zip$")
+              } | with_entries(select(.value != null)))
+            }'
+
+          stable=$(gh api "repos/$REPO/releases/latest" | jq -c "$release_entry")
+          ENTRY=$stable VER=$(jq -r .version <<<"$stable") yq -i -P '
+            .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
+          ' clk.yaml
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh clk.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- clk.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clk.yaml
+          git commit -m "clk: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1

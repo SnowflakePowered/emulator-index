@@ -173,3 +173,6 @@ emulators:
   openmsx:
     repository: https://github.com/openMSX/openMSX
     license: GPL-2.0
+  clk:
+    repository: https://github.com/TomHarte/CLK
+    license: MIT

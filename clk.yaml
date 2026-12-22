@@ -1,0 +1,10 @@
+name: clk
+stable:
+  - version: "2026-12-17"
+    assets:
+      macos-arm64:
+        url: https://github.com/TomHarte/CLK/releases/download/2026-12-17/Clock.Signal.macOS.2026-12-17.zip
+        sha256: ef7fdc58c302322839a2542db1a4c1f918659acf92a2a0bf791736f30e609d03
+        size: 9249282
+preview: []
+nightly: []
