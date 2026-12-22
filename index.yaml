@@ -149,3 +149,6 @@ emulators:
   xenia-canary:
     repository: https://github.com/xenia-canary/xenia-canary
     license: BSD-3-Clause
+  bsnes:
+    repository: https://github.com/bsnes-emu/bsnes
+    license: GPL-3.0

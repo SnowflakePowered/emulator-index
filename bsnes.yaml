@@ -1,0 +1,24 @@
+name: bsnes
+stable:
+  - version: v115
+    assets:
+      win-x64:
+        url: https://github.com/bsnes-emu/bsnes/releases/download/v115/bsnes_v115-windows.zip
+        sha256: be2b3d17523f011359d1a88e05a54a0e70c846ee98a6b520d1a60e7422b2f7ef
+        size: 4388722
+preview: []
+nightly:
+  - version: 11fa5e7
+    assets:
+      win-x64:
+        url: https://github.com/bsnes-emu/bsnes/releases/download/nightly/bsnes-windows.zip
+        sha256: 4412e501f169e00c7fd41aff6bcd11ce6de118ba79c3d721af4970a143ea5115
+        size: 5090814
+      macos-arm64:
+        url: https://github.com/bsnes-emu/bsnes/releases/download/nightly/bsnes-macos.zip
+        sha256: cd038331aa907bc4c444fb268ecc9cfbeb3d08c08af584be70b439d714d41640
+        size: 7430691
+      linux-x64:
+        url: https://github.com/bsnes-emu/bsnes/releases/download/nightly/bsnes-ubuntu.zip
+        sha256: 71222ed546803e7ba2ccf58c8fa7551276fecfbe9a492d825bd5dd0cb2de33ca
+        size: 5208173
