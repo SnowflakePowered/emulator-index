@@ -16,25 +16,25 @@ stable:
         size: 61423960
 preview: []
 nightly:
-  - version: cf79c58
+  - version: c9f3f1b
     assets:
       win-x64:
-        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17460105799.zip
-        sha256: 785b6ff7ccbfedf2930ba30df47d3b4b75482986f39f1c5a61a3d67e182e0690
-        size: 17562685
+        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17603005905.zip
+        sha256: 28c77e69f9401027bbcf39d177da8f7f99f8f9f82ba7a4e19e7873ef95493a52
+        size: 17595066
       macos-arm64:
-        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17458074847.zip
-        sha256: 5c861da3578591c0d95f1cbb10bc5c23a0f649bbb83283afb3e023c477a6a11a
-        size: 34796428
+        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17602505469.zip
+        sha256: e69bf7a7d48ff90ac36739f156dda16940eca84a02b7b43fca49a23c3d4167e4
+        size: 34820044
       macos-x64:
-        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17459755544.zip
-        sha256: 64644b418be46817335887a420e10b20f3346bfaab3a8d9c4bd7648637216951
-        size: 35850955
+        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17602970648.zip
+        sha256: b3b87b0acdc1405555d7fa9944e5487f22d404d90bb1a8db6560d988f46a95d5
+        size: 35881311
       linux-x64:
-        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17459828524.zip
-        sha256: c2f81b28afe39edf271ef011d15b1f085e4d7dd164310bf3e83e0638771a4b71
-        size: 62080412
+        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17601358168.zip
+        sha256: 343695f76c049a1f93e2c0db3327bed7b7e945d2d94b5d909dc669d7009c0a73
+        size: 62121669
       linux-arm64:
-        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17459752177.zip
-        sha256: 9009e5d80f1f089b187b75b70a5b36b79c4db22949ba2cc4fd795f8df9bc6105
-        size: 61548181
+        url: https://nightly.link/cemu-project/Cemu/actions/artifacts/17601792376.zip
+        sha256: e570f6dadf8b96024ffe653c3f573a7f17f361b04fbc458b6ba4c2c635f7f796
+        size: 61577458
