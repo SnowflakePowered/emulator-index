@@ -1,0 +1,14 @@
+name: nestopia
+stable:
+  - version: 2.0.0
+    assets:
+      win-x64:
+        url: https://github.com/0ldsk00l/nestopia/releases/download/2.0.0/nestopia-2.0.0-windows-x86_64.zip
+        sha256: 7e3dbdffaf966628948df68898f4f5cfe1d7564f187913396da6613edfedb396
+        size: 38746157
+      macos-arm64:
+        url: https://github.com/0ldsk00l/nestopia/releases/download/2.0.0/nestopia-2.0.0-macos-arm64.dmg
+        sha256: 9ce93c28d5d58a39673805cba7da52e79ddfdf36102d0bebd8393e7c8dee190a
+        size: 40655804
+preview: []
+nightly: []

@@ -158,3 +158,6 @@ emulators:
   fceux:
     repository: https://github.com/TASEmulators/fceux
     license: GPL-2.0
+  nestopia:
+    repository: https://github.com/0ldsk00l/nestopia
+    license: GPL-2.0
