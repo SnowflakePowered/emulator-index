@@ -1,0 +1,22 @@
+name: snes9x
+stable:
+  - version: "1.63"
+    assets:
+      win-x64:
+        url: https://github.com/snes9xgit/snes9x/releases/download/1.63/snes9x-1.63-win32-x64.zip
+        sha256: e2bd103819051eae57d163cdbbf6b3b92db73fdd4a6a0ee6a939e507eaa95db8
+        size: 5328695
+      win-x86:
+        url: https://github.com/snes9xgit/snes9x/releases/download/1.63/snes9x-1.63-win32.zip
+        sha256: 71b364acfc9377b3d94bcdd7f7cfafe7f26b94ba44f9024b72adc9d7b9dbf275
+        size: 3413047
+      macos-arm64:
+        url: https://github.com/snes9xgit/snes9x/releases/download/1.63/Snes9x-1.63-Mac.zip
+        sha256: dce88223b0b373357249bfb604415a379dcba6a996ca254bdeca5b16a8564c69
+        size: 3387062
+      linux-x64:
+        url: https://github.com/snes9xgit/snes9x/releases/download/1.63/Snes9x-1.63-x86_64.AppImage
+        sha256: 21a3d120dac7525a9effac3dbec82bd809dd91684bd46451c010480614427c39
+        size: 16721088
+preview: []
+nightly: []

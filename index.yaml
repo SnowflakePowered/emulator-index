@@ -152,3 +152,6 @@ emulators:
   bsnes:
     repository: https://github.com/bsnes-emu/bsnes
     license: GPL-3.0
+  snes9x:
+    repository: https://github.com/snes9xgit/snes9x
+    license: Custom non-commercial
