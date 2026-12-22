@@ -1,0 +1,65 @@
+name: update-supermodel
+
+on:
+  schedule:
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  REPO: trzy/Supermodel
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Supermodel publishes a release for every development build (tagged e.g.
+      # v0.4-20261218-git-1e71a77) and has no stable release, so only nightly is
+      # filled in: the newest release. Only the newest is kept. The macOS build is
+      # built on arm64. There is no preview channel.
+
+      - name: Update nightly
+        run: |
+          release_entry='
+            def asset($re): [.assets[] | select(.name | test($re)) | .browser_download_url] | first;
+            {
+              version: (.tag_name | ltrimstr("v")),
+              assets: ({
+                "win-x64":     asset("-windows[.]zip$"),
+                "macos-arm64": asset("-macos[.]tar[.]gz$"),
+                "linux-x64":   asset("-linux[.]tar[.]gz$")
+              } | with_entries(select(.value != null)))
+            }'
+
+          nightly=$(gh api "repos/$REPO/releases/latest" | jq -c "$release_entry")
+
+          if [ -n "$nightly" ] && [ "$(jq '.assets | length' <<<"$nightly")" -gt 0 ]; then
+            ENTRY=$nightly yq -i -P '.nightly = [env(ENTRY)]' supermodel.yaml
+          fi
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh supermodel.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- supermodel.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add supermodel.yaml
+          git commit -m "supermodel: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1

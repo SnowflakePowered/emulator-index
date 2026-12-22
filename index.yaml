@@ -164,3 +164,6 @@ emulators:
   rmg:
     repository: https://github.com/Rosalie241/RMG
     license: GPL-3.0
+  supermodel:
+    repository: https://github.com/trzy/Supermodel
+    license: GPL-3.0
