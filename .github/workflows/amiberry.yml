@@ -1,0 +1,66 @@
+name: update-amiberry
+
+on:
+  schedule:
+    - cron: "15 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  REPO: BlitterStudio/amiberry
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Amiberry only publishes tagged releases, so only stable is filled in;
+      # history is kept, newest first. Windows uses the portable zips, Linux the
+      # AppImages; the per-distro packages and the libretro cores are not
+      # listed. There is no preview or nightly channel.
+
+      - name: Update stable
+        run: |
+          release_entry='
+            def asset($re): [.assets[] | select(.name | test($re)) | .browser_download_url] | first;
+            {
+              version: (.tag_name | ltrimstr("v")),
+              assets: ({
+                "win-x64":     asset("-windows-x64-portable[.]zip$"),
+                "win-arm64":   asset("-windows-arm64-portable[.]zip$"),
+                "macos-arm64": asset("-macOS-universal[.]dmg$"),
+                "linux-x64":   asset("-x86_64[.]AppImage$"),
+                "linux-arm64": asset("-aarch64[.]AppImage$")
+              } | with_entries(select(.value != null)))
+            }'
+
+          stable=$(gh api "repos/$REPO/releases/latest" | jq -c "$release_entry")
+          ENTRY=$stable VER=$(jq -r .version <<<"$stable") yq -i -P '
+            .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
+          ' amiberry.yaml
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh amiberry.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- amiberry.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add amiberry.yaml
+          git commit -m "amiberry: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1

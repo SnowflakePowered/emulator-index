@@ -167,3 +167,6 @@ emulators:
   supermodel:
     repository: https://github.com/trzy/Supermodel
     license: GPL-3.0
+  amiberry:
+    repository: https://github.com/BlitterStudio/amiberry
+    license: GPL-3.0
