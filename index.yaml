@@ -206,3 +206,6 @@ emulators:
   play:
     repository: https://github.com/jpd002/Play-
     license: BSD-2-Clause
+  project64:
+    repository: https://github.com/project64/project64
+    license: GPL-2.0

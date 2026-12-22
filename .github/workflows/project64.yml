@@ -1,0 +1,63 @@
+name: update-project64
+
+on:
+  schedule:
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  SITE: https://www.pj64-emu.com
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Project64 publishes its releases on pj64-emu.com, not as GitHub release
+      # assets. stable = the newest portable zip listed on the public releases
+      # page (a 32-bit Windows build); history is kept, newest first. Its
+      # development builds are only available to Patreon supporters, so there
+      # is no preview or nightly channel, and there are no macOS or Linux
+      # builds.
+      - name: Update stable
+        run: |
+          # e.g. /download/project64-3-0-1-zip
+          page=$(curl -fsSL "$SITE/public-releases" | grep -oE '/download/project64-[0-9]+(-[0-9]+)*-zip' \
+            | sort -u -t- -k2,2n -k3,3n -k4,4n | tail -1)
+          [ -n "$page" ] || { echo "download page not found"; exit 1; }
+          version=$(sed -E 's|^/download/project64-(.+)-zip$|\1|; s/-/./g' <<<"$page")
+
+          # the download page links the file itself, e.g. /file/project64-3-0-1-5664-2df3434/
+          file=$(curl -fsSL "$SITE$page" | grep -oE 'href="/file/project64-[^"]+/"' | head -1 | sed -E 's/^href="//; s/"$//')
+          [ -n "$file" ] || { echo "file link not found"; exit 1; }
+
+          entry=$(jq -nc --arg v "$version" --arg url "$SITE$file" '{version: $v, assets: {"win-x86": $url}}')
+          ENTRY=$entry VER=$version yq -i -P '
+            .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
+          ' project64.yaml
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh project64.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- project64.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project64.yaml
+          git commit -m "project64: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1

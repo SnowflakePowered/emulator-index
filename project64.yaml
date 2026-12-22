@@ -1,0 +1,10 @@
+name: project64
+stable:
+  - version: 3.0.1
+    assets:
+      win-x86:
+        url: https://www.pj64-emu.com/file/project64-3-0-1-5664-2df3434/
+        sha256: f8be471f105e844e32589d21f3c1ee466d5ff4d93b8b7aff69e1badf511faf7f
+        size: 4496865
+preview: []
+nightly: []
