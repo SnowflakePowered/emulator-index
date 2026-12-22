@@ -1,0 +1,48 @@
+name: play
+stable:
+  - version: "0.72"
+    assets:
+      win-x64:
+        url: https://purei.org/downloads/play/stable/0.72/Play-x86-64.exe
+        sha256: 466e3bebc4839726682c95c63004847b43244cbe74fb0afcbbba413561fb0f3a
+        size: 10868964
+      win-x86:
+        url: https://purei.org/downloads/play/stable/0.72/Play-x86-32.exe
+        sha256: 77fd19bfa06a8fb2986b7ece9f4dbde8f88815d631dd2aebe8d488d44f134363
+        size: 9326517
+      macos-arm64:
+        url: https://purei.org/downloads/play/stable/0.72/Play.dmg
+        sha256: ad9e03164a5bfe79c99e6d9d8c04db7b706a749eba29b33bef39bb7db2a36f36
+        size: 28581077
+      linux-x64:
+        url: https://purei.org/downloads/play/stable/0.72/Play!-8de4a71f-x86_64.AppImage
+        sha256: 5523586c7d89f90e0e6eb9cbc70008d1d6ef3d38656fea809517d3f5fd3004d3
+        size: 52587000
+      android-arm64:
+        url: https://purei.org/downloads/play/stable/0.72/Play-release.apk
+        sha256: 571aa713aef3f981d23dee85033a21afa6a6167d7822f8fbedf409f8c7110be8
+        size: 13752783
+preview: []
+nightly:
+  - version: fcca0c4a
+    assets:
+      win-x64:
+        url: https://s3.us-east-2.amazonaws.com/playbuilds/fcca0c4a/Play-x86-64.exe
+        sha256: fae16386d521da5ad939337c1260c1f1003f4aab5be28a56d08fb7202dbaa308
+        size: 10875866
+      win-x86:
+        url: https://s3.us-east-2.amazonaws.com/playbuilds/fcca0c4a/Play-x86-32.exe
+        sha256: d8250de9775125f82ce34c71fbd0f53dcfddf7a1fa9c095db78bb3b63167507d
+        size: 9334202
+      macos-arm64:
+        url: https://s3.us-east-2.amazonaws.com/playbuilds/fcca0c4a/Play.dmg
+        sha256: 44ed260e36ba2846fa8e8f820848ab2191efecb78192feaf191167a3f927bd37
+        size: 28662865
+      linux-x64:
+        url: https://s3.us-east-2.amazonaws.com/playbuilds/fcca0c4a/Play!-fcca0c4a-x86_64.AppImage
+        sha256: 1dce8655346c4aa65c66fce573eb6f341747cdca72cfdef8c3d617c0e0ed27ee
+        size: 54200824
+      android-arm64:
+        url: https://s3.us-east-2.amazonaws.com/playbuilds/fcca0c4a/Play-release.apk
+        sha256: 7b11273c870e1b1814c969989806d05c3a05b6ff41e5a069c8303babc2b27ff1
+        size: 13489867

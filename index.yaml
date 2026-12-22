@@ -203,3 +203,6 @@ emulators:
   pcsx-redux:
     repository: https://github.com/pcsx-redux/pcsx-redux
     license: GPL-2.0
+  play:
+    repository: https://github.com/jpd002/Play-
+    license: BSD-2-Clause

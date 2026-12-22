@@ -1,0 +1,99 @@
+name: update-play
+
+on:
+  schedule:
+    - cron: "45 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  REPO: jpd002/Play-
+  STABLE: https://purei.org/downloads/play/stable
+  BUILDS: https://s3.us-east-2.amazonaws.com/playbuilds
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Play! publishes no GitHub releases; the downloads come from purei.org.
+      # stable  = highest version directory under purei.org/downloads/play/
+      #           stable/; history is kept, newest first.
+      # nightly = the CI build of the newest master commit that has one, from
+      #           the playbuilds bucket the downloads page links to (one
+      #           directory per commit, named after its first 8 characters).
+      #           Only the newest is kept.
+      # Windows is only published as installers. The macOS build is universal.
+      # The APK holds every Android ABI. Play! has no preview channel.
+      - name: Update stable
+        run: |
+          version=$(curl -fsSL "$STABLE/" | grep -oE 'href="[0-9]+[.][0-9]+/"' | grep -oE '[0-9]+[.][0-9]+' | sort -V | tail -1)
+          [ -n "$version" ] || { echo "no version found"; exit 1; }
+          files=$(curl -fsSL "$STABLE/$version/" | grep -oE 'href="Play[^"]+"' | sed -E 's/^href="//; s/"$//')
+
+          entry=$(jq -Rn --arg v "$version" --arg base "$STABLE/$version" '
+            [inputs] as $f
+            | def file($re): [$f[] | select(test($re)) | "\($base)/\(.)"] | first;
+              {
+                version: $v,
+                assets: ({
+                  "win-x64":       file("^Play-x86-64[.]exe$"),
+                  "win-x86":       file("^Play-x86-32[.]exe$"),
+                  "macos-arm64":   file("^Play[.]dmg$"),
+                  "linux-x64":     file("^Play!-[0-9a-f]+-x86_64[.]AppImage$"),
+                  "android-arm64": file("^Play-release[.]apk$")
+                } | with_entries(select(.value != null)))
+              }' <<<"$files")
+          if [ "$(jq '.assets | length' <<<"$entry")" -gt 0 ]; then
+            ENTRY=$entry VER=$version yq -i -P '
+              .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
+            ' play.yaml
+          fi
+
+      - name: Update nightly
+        run: |
+          exists() { curl -fsIL -o /dev/null "$1"; }
+          sha=""
+          for c in $(gh api "repos/$REPO/commits?sha=master&per_page=20" --jq '.[].sha[0:8]'); do
+            if exists "$BUILDS/$c/Play-x86-64.exe"; then sha=$c; break; fi
+          done
+          [ -n "$sha" ] || exit 0
+
+          assets=$(
+            for spec in \
+              "win-x64 Play-x86-64.exe" \
+              "win-x86 Play-x86-32.exe" \
+              "macos-arm64 Play.dmg" \
+              "linux-x64 Play!-$sha-x86_64.AppImage" \
+              "android-arm64 Play-release.apk"; do
+              set -- $spec
+              if exists "$BUILDS/$sha/$2"; then echo "$1 $BUILDS/$sha/$2"; fi
+            done | jq -Rn '[inputs | split(" ") | {(.[0]): .[1]}] | add // {}')
+          entry=$(jq -nc --arg v "$sha" --argjson a "$assets" '{version: $v, assets: $a}')
+          ENTRY=$entry yq -i -P '.nightly = [env(ENTRY)]' play.yaml
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh play.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- play.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add play.yaml
+          git commit -m "play: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1
