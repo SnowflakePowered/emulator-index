@@ -2,29 +2,29 @@ name: vita3k
 stable: []
 preview: []
 nightly:
-  - version: 187b09e
+  - version: "7546104"
     assets:
       win-x64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-latest.zip
-        sha256: a817bb00c05d5b73eac391950c8433e2a66c9251278842fc65fa450501f9c67e
-        size: 38595825
+        sha256: 6c813ed15a3ff9ed48692e34896ffbc1491093f8c63334cbe86af7542280869d
+        size: 38594939
       win-arm64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-arm64-latest.zip
-        sha256: 06fb22b3a85ce60ebe06af076b6f7da92ff90af5574c62438b24ead5e838d335
-        size: 91250661
+        sha256: fc1e57d2875d6dea898a173d1c3a403620d0df19e27c057d64ce0d3a58665ac6
+        size: 91250775
       macos-arm64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/macos-arm64-latest.dmg
-        sha256: 027d8509b3d8dd7699face32bd7e991064c60249434d93b44d32f34d341df289
-        size: 61079446
+        sha256: 03228469702963cc2dbda53679469e2594d87bc068319ff327cb27f333ff99ef
+        size: 61080477
       linux-x64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage
-        sha256: f90336adeb92c39f69cf64d9c1321bd25d2cb1e46308909d512f0bd3adf8004e
-        size: 91138271
+        sha256: 0c464a27ab6a10bb02fa5b5df7e745693c1f3e1e284dc698b75f12ad4c9a79aa
+        size: 91134360
       linux-arm64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-aarch64.AppImage
-        sha256: a7dc04fedb20509b2e27455ec35d0504184dc8c46dfbdec71d7b67f98a0f3c33
-        size: 91600331
+        sha256: 2267f683e184b9716faf66cab80f4ca37142d30f6752ef5e732039de131c9730
+        size: 91602051
       android-arm64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/android-latest.apk
-        sha256: 83c39946fee3c7a3aa499e2411105cb492084d8b2cd1c12682d60572b312cf16
-        size: 30337227
+        sha256: 19f51c1cf44a42dda0fc79983bf7e1e50d19dbf895b71d55b813d5a93d334165
+        size: 30339787
