@@ -182,3 +182,6 @@ emulators:
   ruffle:
     repository: https://github.com/ruffle-rs/ruffle
     license: MIT OR Apache-2.0
+  fs-uae:
+    repository: https://github.com/FrodeSolheim/fs-uae
+    license: GPL-2.0

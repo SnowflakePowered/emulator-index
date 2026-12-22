@@ -1,0 +1,92 @@
+name: update-fs-uae
+
+on:
+  schedule:
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  REPO: FrodeSolheim/fs-uae
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # stable  = latest release (3.x); history is kept, newest first.
+      # preview = newest versioned prerelease (the 5.x series), but only while
+      #           it is newer than the latest stable release; otherwise empty.
+      # nightly = the rolling "dev" prerelease; its version comes from the source
+      #           tarball name (e.g. 5.0.9-dev.20261213T1915+g5812fc1f51).
+      # Only the newest preview and nightly are kept.
+
+      - name: Update stable, preview and nightly
+        run: |
+          release_entry='
+            def asset($re): [.assets[] | select(.name | test($re)) | .browser_download_url] | first;
+            {
+              version: $version,
+              assets: ({
+                "win-x64":     asset("(_Windows_x86-64|_x86_64-w64-mingw32)[.]zip$"),
+                "macos-arm64": asset("(_macOS_ARM64|_arm64-apple-darwin)[.]dmg$"),
+                "macos-x64":   asset("(_macOS_x86-64|_x86_64-apple-darwin)[.]dmg$"),
+                "linux-x64":   asset("(_Linux_x86-64|_x86_64-linux-gnu)[.]tar[.]xz$"),
+                "linux-arm64": asset("(_Linux_ARM64|_aarch64-linux-gnu)[.]tar[.]xz$")
+              } | with_entries(select(.value != null)))
+            }'
+
+          tagged() { jq -c --arg version "$(jq -r '.tag_name | ltrimstr("v")' <<<"$1")" "$release_entry" <<<"$1"; }
+
+          stable_json=$(gh api "repos/$REPO/releases/latest")
+          stable=$(tagged "$stable_json")
+          ENTRY=$stable VER=$(jq -r .version <<<"$stable") yq -i -P '
+            .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
+          ' fs-uae.yaml
+
+          releases=$(gh api "repos/$REPO/releases?per_page=30")
+          preview_json=$(jq -c --arg since "$(jq -r .published_at <<<"$stable_json")" '
+            [.[] | select(.prerelease and (.draft | not) and (.tag_name | test("^v[0-9]")) and .published_at > $since)]
+            | max_by(.published_at) // empty' <<<"$releases")
+          if [ -n "$preview_json" ]; then
+            ENTRY=$(tagged "$preview_json") yq -i -P '.preview = [env(ENTRY)]' fs-uae.yaml
+          else
+            yq -i -P '.preview = []' fs-uae.yaml
+          fi
+
+          dev_json=$(jq -c '[.[] | select(.tag_name == "dev")] | first // empty' <<<"$releases")
+          nightly=""
+          if [ -n "$dev_json" ]; then
+            version=$(jq -r '[.assets[].name | capture("^fs-uae-(?<v>.+)[.]tar[.]gz$").v] | first // empty' <<<"$dev_json")
+            [ -z "$version" ] || nightly=$(jq -c --arg version "$version" "$release_entry" <<<"$dev_json")
+          fi
+
+          if [ -n "$nightly" ] && [ "$(jq '.assets | length' <<<"$nightly")" -gt 0 ]; then
+            ENTRY=$nightly yq -i -P '.nightly = [env(ENTRY)]' fs-uae.yaml
+          fi
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh fs-uae.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- fs-uae.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fs-uae.yaml
+          git commit -m "fs-uae: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1

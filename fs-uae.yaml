@@ -1,0 +1,70 @@
+name: fs-uae
+stable:
+  - version: 3.2.35
+    assets:
+      win-x64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_Windows_x86-64.zip
+        sha256: b402e2802d518a085c878be96c5c0a656fa3dec57dcf0019d226f3285069063e
+        size: 49123213
+      macos-arm64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_macOS_ARM64.dmg
+        sha256: ef8115986c0ddb987dc024f159da59f788b96d20f7b77ca97b465a9f4492eff8
+        size: 7721877
+      macos-x64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_macOS_x86-64.dmg
+        sha256: f291c2c93f575115c4ffbc73be3144bbec88e39e590a1932e443e67eb735128f
+        size: 8735340
+      linux-x64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_Linux_x86-64.tar.xz
+        sha256: dbecec21bba0d66c4b3d1e280c7dba472511c1c04ff07c34757c46d596cd07ca
+        size: 7108828
+      linux-arm64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/v3.2.35/FS-UAE_3.2.35_Linux_ARM64.tar.xz
+        sha256: 1c06913ac370d97cb102de8a9387172d82678b74668b1c1ff3f15333f691b90e
+        size: 6351224
+preview:
+  - version: 5.0.8
+    assets:
+      win-x64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/v5.0.8/FS-UAE_5.0.8_x86_64-w64-mingw32.zip
+        sha256: 2fe58f29af9804fad7be0177095bb31b80f855e0aff30e9b5d710fd837f7535e
+        size: 40256249
+      macos-arm64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/v5.0.8/FS-UAE_5.0.8_arm64-apple-darwin.dmg
+        sha256: eafcfdce228eb1cec6b9fad75c861172240f2f3d36a460317cc4b93d25240f31
+        size: 33490255
+      macos-x64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/v5.0.8/FS-UAE_5.0.8_x86_64-apple-darwin.dmg
+        sha256: 92568d92de33e65b49333d9b96920d2f107e21c0ebd86779f77e242697578238
+        size: 36707712
+      linux-x64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/v5.0.8/FS-UAE_5.0.8_x86_64-linux-gnu.tar.xz
+        sha256: 66678677766e9ba31cefd3b22ef9e57363a0d91b5e20c679ecef9f1fc28845a4
+        size: 27004668
+      linux-arm64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/v5.0.8/FS-UAE_5.0.8_aarch64-linux-gnu.tar.xz
+        sha256: c342cca98b880430e85dca2173a47dabf22ed18a3db7dfdb0b9089b4023edae1
+        size: 23430252
+nightly:
+  - version: 5.0.9-dev.20261213T1915+g5812fc1f51
+    assets:
+      win-x64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/dev/FS-UAE_dev_x86_64-w64-mingw32.zip
+        sha256: cc785e4f783875605f7e1838ff91b479ea494d670d91dfd95214fb244b1178be
+        size: 41771251
+      macos-arm64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/dev/FS-UAE_dev_arm64-apple-darwin.dmg
+        sha256: e401b076e061678274b62a2a25620dbea222d954c8f5bba5f1ebc66b80c5e65b
+        size: 35082863
+      macos-x64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/dev/FS-UAE_dev_x86_64-apple-darwin.dmg
+        sha256: 3bf566f7cd95f34a7e0c2f67d73e9675ba009b15b891d02e01687a0e2192f004
+        size: 38194231
+      linux-x64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/dev/FS-UAE_dev_x86_64-linux-gnu.tar.xz
+        sha256: 24979e1228172341c49a79b85d73563a326609ec14601cfe3d8e9d04765104fe
+        size: 28461780
+      linux-arm64:
+        url: https://github.com/FrodeSolheim/fs-uae/releases/download/dev/FS-UAE_dev_aarch64-linux-gnu.tar.xz
+        sha256: f7cf89b5e9890b4b9721b5f724ca3fcea4f04cccd45c4f0a93fa3d43ee6be3b1
+        size: 24891012
