@@ -161,3 +161,6 @@ emulators:
   nestopia:
     repository: https://github.com/0ldsk00l/nestopia
     license: GPL-2.0
+  rmg:
+    repository: https://github.com/Rosalie241/RMG
+    license: GPL-3.0
