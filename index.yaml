@@ -143,3 +143,6 @@ emulators:
   armsx1:
     repository: https://github.com/ARMSX2/ARMSX1
     license: Proprietary
+  ryubing:
+    repository: https://git.ryujinx.app/projects/Ryubing
+    license: MIT
