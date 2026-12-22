@@ -1,0 +1,44 @@
+name: scummvm
+stable:
+  - version: 2026.4.0
+    assets:
+      win-x64:
+        url: https://downloads.scummvm.org/frs/scummvm/2026.4.0/scummvm-2026.4.0-win32-x86_64.zip
+        sha256: fb60cfc0828ed86ef24a60c04b9390676493ab85892d81c56d1de90367d56736
+        size: 123325985
+      macos-arm64:
+        url: https://downloads.scummvm.org/frs/scummvm/2026.4.0/scummvm-2026.4.0-macosx.dmg
+        sha256: 5614527fa57ffce14773c69923b96eeb7b1b135bcd96bfe74640ca341cad4598
+        size: 169280944
+      macos-x64:
+        url: https://downloads.scummvm.org/frs/scummvm/2026.4.0/scummvm-2026.4.0-macosx-x86_64.dmg
+        sha256: 159069c79541f1f72da560ee8d14316c7e92c7d197374922cf19ca840b9fd0dc
+        size: 124186011
+      android-arm64:
+        url: https://downloads.scummvm.org/frs/scummvm/2026.4.0/scummvm-2026.4.1-android-arm64-v8a.apk
+        sha256: 56957441024564d1e0f79600c5cd01e4f3e0dc6e55818895ab4bb6abb9ae116f
+        size: 129307009
+preview: []
+nightly:
+  - version: 3afde3e2
+    assets:
+      win-x64:
+        url: https://buildbot.scummvm.org/dailybuilds/master/windows-x86-64-master-3afde3e2.zip
+        sha256: b43b10dbf6e4e15a6b61dc50914e132544bdc5407b1997834dbb033431758c55
+        size: 137569803
+      macos-arm64:
+        url: https://buildbot.scummvm.org/dailybuilds/master/macosx-arm64-master-3afde3e2.tar.xz
+        sha256: dae19519f03ece9a0576194fd3cc25575fea6db99b3dce31cd3ad93f2b1fff1e
+        size: 113285632
+      macos-x64:
+        url: https://buildbot.scummvm.org/dailybuilds/master/macosx-x86_64-master-3afde3e2.tar.xz
+        sha256: 075295462e0c20418b3971d64287c02a9205f49934384bdcb0a11d228f40364d
+        size: 120791288
+      linux-x64:
+        url: https://buildbot.scummvm.org/dailybuilds/master/debian-x86-64-master-3afde3e2.tar.xz
+        sha256: 6b5863dd75bfcc2a093213a3120e94aa373817d0b9e13da539afec5dc2bcb6ee
+        size: 120987648
+      android-arm64:
+        url: https://buildbot.scummvm.org/dailybuilds/master/android-arm64-master-3afde3e2.zip
+        sha256: 6df91313354c4e3df00488b850cf13f891d65674e8af341c61a46f658cce7339
+        size: 147105076

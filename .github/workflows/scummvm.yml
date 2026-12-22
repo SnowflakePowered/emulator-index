@@ -1,0 +1,98 @@
+name: update-scummvm
+
+on:
+  schedule:
+    - cron: "15 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  FRS: https://downloads.scummvm.org/frs/scummvm
+  DAILY: https://buildbot.scummvm.org/dailybuilds/master
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # ScummVM's GitHub releases carry no files; the downloads come from its
+      # own servers.
+      # stable  = highest version directory under downloads.scummvm.org/frs/
+      #           scummvm/; history is kept, newest first. Linux is only
+      #           published as distro packages, Flatpak and Snap, so stable has
+      #           no Linux key. macosx.dmg is the universal build.
+      # nightly = newest commit of the master daily builds on buildbot.scummvm.org
+      #           (the files named after the commit, not the rolling "-latest"
+      #           ones); the version is the commit. Linux is the Debian x86-64
+      #           build. Only the newest is kept.
+      # ScummVM has no preview channel.
+      - name: Update stable
+        run: |
+          version=$(curl -fsSL "$FRS/" | grep -oE 'href="[0-9]+[.][0-9]+[.][0-9]+/"' | grep -oE '[0-9.]+[0-9]' | sort -V | tail -1)
+          [ -n "$version" ] || { echo "no version found"; exit 1; }
+          files=$(curl -fsSL "$FRS/$version/" | grep -oE 'href="scummvm-[^"]+"' | sed -E 's/^href="//; s/"$//' | grep -v '[.]sha256$')
+
+          entry=$(jq -Rn --arg v "$version" --arg base "$FRS/$version" '
+            [inputs] as $f
+            | def file($re): [$f[] | select(test($re)) | "\($base)/\(.)"] | first;
+              {
+                version: $v,
+                assets: ({
+                  "win-x64":       file("^scummvm-[0-9.]+-win32-x86_64[.]zip$"),
+                  "macos-arm64":   file("^scummvm-[0-9.]+-macosx[.]dmg$"),
+                  "macos-x64":     file("^scummvm-[0-9.]+-macosx-x86_64[.]dmg$"),
+                  "android-arm64": file("^scummvm-[0-9.]+-android-arm64-v8a[.]apk$")
+                } | with_entries(select(.value != null)))
+              }' <<<"$files")
+          if [ "$(jq '.assets | length' <<<"$entry")" -gt 0 ]; then
+            ENTRY=$entry VER=$version yq -i -P '
+              .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
+            ' scummvm.yaml
+          fi
+
+      - name: Update nightly
+        run: |
+          # newest first (Apache index sorted by modification time)
+          files=$(curl -fsSL "$DAILY/?C=M;O=D" | grep -oE 'href="[a-z0-9_-]+-master-[0-9a-f]{7,40}[.][a-z0-9.]+"' | sed -E 's/^href="//; s/"$//')
+          sha=$(grep -oE '^windows-x86-64-master-[0-9a-f]+[.]zip$' <<<"$files" | head -1 | sed -E 's/^windows-x86-64-master-([0-9a-f]+)[.]zip$/\1/')
+          [ -n "$sha" ] || exit 0
+
+          entry=$(jq -Rn --arg sha "$sha" --arg base "$DAILY" '
+            [inputs] as $f
+            | def file($p): [$f[] | select(test("^" + $p + "-master-" + $sha + "[.]"))  | "\($base)/\(.)"] | first;
+              {
+                version: $sha,
+                assets: ({
+                  "win-x64":       file("windows-x86-64"),
+                  "macos-arm64":   file("macosx-arm64"),
+                  "macos-x64":     file("macosx-x86_64"),
+                  "linux-x64":     file("debian-x86-64"),
+                  "android-arm64": file("android-arm64")
+                } | with_entries(select(.value != null)))
+              }' <<<"$files")
+          ENTRY=$entry yq -i -P '.nightly = [env(ENTRY)]' scummvm.yaml
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh scummvm.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- scummvm.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scummvm.yaml
+          git commit -m "scummvm: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1
