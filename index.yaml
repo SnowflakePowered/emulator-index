@@ -137,3 +137,9 @@ emulators:
   armsx2:
     repository: https://github.com/ARMSX2/ARMSX2
     license: GPL-3.0
+  armsx3:
+    repository: https://github.com/ARMSX2/ARMSX3
+    license: GPL-2.0
+  armsx1:
+    repository: https://github.com/ARMSX2/ARMSX1
+    license: Proprietary

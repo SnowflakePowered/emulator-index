@@ -1,0 +1,61 @@
+name: update-armsx3
+
+on:
+  schedule:
+    - cron: "45 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  REPO: ARMSX2/ARMSX3
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # ARMSX3 only builds Android APKs (arm64), so android-arm64 is its only
+      # key. Of the four APKs in each release, the Android 11+ (ARMv8.2) one
+      # is used.
+      # stable = latest release; history is kept, newest first. ARMSX3
+      # releases often, and its CI artifacts lag behind the releases, so
+      # there is no preview or nightly channel.
+      - name: Update stable
+        run: |
+          entry=$(gh api "repos/$REPO/releases/latest" | jq -c '
+            def asset($re): [.assets[] | select(.name | test($re)) | .browser_download_url] | first;
+            {
+              version: .tag_name,
+              assets: ({
+                "android-arm64": asset("-a11-armv8[.]2-sdk[0-9]+[.]apk$")
+              } | with_entries(select(.value != null)))
+            }')
+          ENTRY=$entry VER=$(jq -r .version <<<"$entry") yq -i -P '
+            .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
+          ' armsx3.yaml
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh armsx3.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- armsx3.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add armsx3.yaml
+          git commit -m "armsx3: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1
