@@ -1,0 +1,94 @@
+name: update-desmume
+
+on:
+  schedule:
+    - cron: "45 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  REPO: TASEmulators/desmume
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # stable  = latest GitHub release (0.9.13, from 2022); history is kept,
+      #           newest first.
+      # nightly = artifacts of the newest master push that built successfully
+      #           on Windows (build_win.yml), plus the universal macOS app of
+      #           the DeSmuME workflow (build.yml) for the same commit, linked
+      #           through nightly.link. Only the newest is kept.
+      # The only Linux CI build is a GTK+2/CLI tarball, so there is no Linux
+      # key. DeSmuME has no preview channel.
+      - name: Update stable
+        run: |
+          entry=$(gh api "repos/$REPO/releases/latest" | jq -c '
+            def asset($re): [.assets[] | select(.name | test($re)) | .browser_download_url] | first;
+            {
+              version: (.tag_name | ltrimstr("release_") | gsub("_"; ".")),
+              assets: ({
+                "win-x64":     asset("^desmume-[0-9.]+-win64[.]zip$"),
+                "macos-arm64": asset("^desmume-[0-9.]+-macOS[.]dmg$")
+              } | with_entries(select(.value != null)))
+            }')
+          ENTRY=$entry VER=$(jq -r .version <<<"$entry") yq -i -P '
+            .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
+          ' desmume.yaml
+
+      - name: Update nightly
+        run: |
+          # newest successful master push run of a workflow, optionally for a given commit
+          run_for() { # workflow file, [sha]
+            gh api "repos/$REPO/actions/workflows/$1/runs?branch=master&event=push&status=success&per_page=1${2:+&head_sha=$2}" \
+              --jq '.workflow_runs[0] | select(.) | "\(.id) \(.head_sha)"'
+          }
+          # nightly.link URL of the non-expired artifact in a run with a given name
+          artifact() { # run id, name
+            gh api "repos/$REPO/actions/runs/$1/artifacts?per_page=100" \
+              | jq -r --arg repo "$REPO" --arg n "$2" '[.artifacts[] | select((.expired | not) and .name == $n) | "https://nightly.link/\($repo)/actions/artifacts/\(.id).zip"] | first // empty'
+          }
+
+          read -r win_run sha <<<"$(run_for build_win.yml)"
+          [ -n "$sha" ] || exit 0
+          mac_run=$(run_for build.yml "$sha" | cut -d' ' -f1)
+
+          win=$(artifact "$win_run" desmume-win-x64)
+          mac=""
+          [ -z "$mac_run" ] || mac=$(artifact "$mac_run" macos)
+
+          entry=$(jq -nc --arg sha "${sha:0:7}" --arg win "$win" --arg mac "$mac" '
+            {
+              version: $sha,
+              assets: ({"win-x64": $win, "macos-arm64": $mac} | with_entries(select(.value != "")))
+            }')
+          if [ "$(jq '.assets | length' <<<"$entry")" -gt 0 ]; then
+            ENTRY=$entry yq -i -P '.nightly = [env(ENTRY)]' desmume.yaml
+          fi
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh desmume.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- desmume.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add desmume.yaml
+          git commit -m "desmume: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1

@@ -188,3 +188,6 @@ emulators:
   hatari:
     repository: https://framagit.org/hatari/hatari
     license: GPL-2.0-or-later
+  desmume:
+    repository: https://github.com/TASEmulators/desmume
+    license: GPL-2.0

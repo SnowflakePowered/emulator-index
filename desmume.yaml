@@ -1,0 +1,24 @@
+name: desmume
+stable:
+  - version: 0.9.13
+    assets:
+      win-x64:
+        url: https://github.com/TASEmulators/desmume/releases/download/release_0_9_13/desmume-0.9.13-win64.zip
+        sha256: cbf710b8e6b29f0904e289a9b9a895548a2d7c7af5a3145c8279b97a69a09276
+        size: 6086795
+      macos-arm64:
+        url: https://github.com/TASEmulators/desmume/releases/download/release_0_9_13/desmume-0.9.13-macOS.dmg
+        sha256: d42e4bbf8f96b6bfdb3c8be6cf469b606a3b105352460636b1051b8dd0365ebc
+        size: 15031644
+preview: []
+nightly:
+  - version: b549f71
+    assets:
+      win-x64:
+        url: https://nightly.link/TASEmulators/desmume/actions/artifacts/14731603289.zip
+        sha256: 10fdf6d68a4addc8652e807b2ae1ba114e650b298a8b861e12e23bc42b70f2da
+        size: 2463421
+      macos-arm64:
+        url: https://nightly.link/TASEmulators/desmume/actions/artifacts/14731359418.zip
+        sha256: 2d36e752b9571cac0abb1fd5fbf2d3e354ff6a378a285d20ffdae47fb1d0f612
+        size: 9215133
