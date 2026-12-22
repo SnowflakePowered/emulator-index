@@ -155,3 +155,6 @@ emulators:
   snes9x:
     repository: https://github.com/snes9xgit/snes9x
     license: Custom non-commercial
+  fceux:
+    repository: https://github.com/TASEmulators/fceux
+    license: GPL-2.0
