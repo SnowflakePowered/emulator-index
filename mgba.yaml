@@ -26,7 +26,15 @@ nightly:
         url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-21-win64-9239-ebad43b94f4d240c13646b787bc56562e81e7973.7z
         sha256: 87587c98830d2ca98f33f9857e1e3bbe7fcb001d18f54f04fa17376f6f5d415e
         size: 15618883
+      macos-arm64:
+        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-22-macos-9239-ebad43b94f4d240c13646b787bc56562e81e7973.dmg
+        sha256: 1f0ac408792bf57d0a39689372c2feea9a8e49081b1b48acff9f5178e5f26085
+        size: 32168185
       linux-x64:
         url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-21-appimage-x64-9239-ebad43b94f4d240c13646b787bc56562e81e7973.appimage
         sha256: 9abfe4df9a5950395155656793ffe85ad88445c24819edbbc39d7064159d758a
         size: 27453944
+      linux-arm64:
+        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-22-appimage-arm64-9239-ebad43b94f4d240c13646b787bc56562e81e7973.appimage
+        sha256: 17f7960084cc0283bafb4ce929e7cda57202dfb8b165c1fbdc4b961ff242745a
+        size: 27425288
