@@ -100,29 +100,29 @@ stable:
         size: 8824540
 preview: []
 nightly:
-  - version: 0.4.4-dev_96a86c1e
+  - version: 0.4.4-dev_e12c8689
     assets:
       win-x64:
-        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-windows-x86_64-AVX2-v0.4.4-dev_96a86c1e.zip
-        sha256: 946cf9de4d612514a7f17bfefe640e5e5702a551c9f019e8f63dfec4894e7316
-        size: 21059737
+        url: https://github.com/ymir-emu/Ymir/releases/download/rolling-e12c8689/ymir-windows-x86_64-AVX2-v0.4.4-dev_e12c8689.zip
+        sha256: e90d1ca15705fb56eceed342f8fc64ed51734452c0e5fcdf7aad4d1d495fc72e
+        size: 21063614
       win-arm64:
-        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-windows-ARM64-v0.4.4-dev_96a86c1e.zip
-        sha256: a44eeff3ddd99aabc1e169a3b82eba6a8131f05e0231f787ccfbdfbe26b74dc6
-        size: 20591785
+        url: https://github.com/ymir-emu/Ymir/releases/download/rolling-e12c8689/ymir-windows-ARM64-v0.4.4-dev_e12c8689.zip
+        sha256: 6d39189bef3acee7da705820f1c6750f8ccb11b9fabc961dfb29d08fb604263c
+        size: 20596724
       macos-arm64:
-        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-macos-arm64-v0.4.4-dev_96a86c1e.zip
-        sha256: 3f417384c5cba4684cff5f533116eeafd9ed7464c198483188e19dc2fe2fca87
-        size: 8784126
+        url: https://github.com/ymir-emu/Ymir/releases/download/rolling-e12c8689/ymir-macos-arm64-v0.4.4-dev_e12c8689.zip
+        sha256: 959eb960cba7f3bf669c9a05d9ce0e4a691d38098204315d621c59dbe001052c
+        size: 8791374
       macos-x64:
-        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-macos-x64-v0.4.4-dev_96a86c1e.zip
-        sha256: 755fa2b518564a8ca6e812cce24588a1069616611ee067015ab0d3b80f9365a3
-        size: 9339696
+        url: https://github.com/ymir-emu/Ymir/releases/download/rolling-e12c8689/ymir-macos-x64-v0.4.4-dev_e12c8689.zip
+        sha256: 98708afdeb22ba146d88b1a8d51149cf82592be3624b126fb9ffb7f08577d412
+        size: 9343349
       linux-x64:
-        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-linux-x86_64-AVX2-v0.4.4-dev_96a86c1e.tar.xz
-        sha256: f1e2d2d0d773093cee12ba3899534e86987462ea97169c99063fa31ca6182a86
-        size: 23732400
+        url: https://github.com/ymir-emu/Ymir/releases/download/rolling-e12c8689/ymir-linux-x86_64-AVX2-v0.4.4-dev_e12c8689.tar.xz
+        sha256: cbc018a53e30084b804c5beb177a19eee196e3c886158bb16561e2f95ea4ce4a
+        size: 23751132
       linux-arm64:
-        url: https://github.com/ymir-emu/Ymir/releases/download/latest-nightly/ymir-linux-AArch64-NEON-v0.4.4-dev_96a86c1e.tar.xz
-        sha256: b8d894f84311f60ea692e4295da39a7b836f77be415a057c361a7ecfa9a124b0
-        size: 22927064
+        url: https://github.com/ymir-emu/Ymir/releases/download/rolling-e12c8689/ymir-linux-AArch64-NEON-v0.4.4-dev_e12c8689.tar.xz
+        sha256: 6453531448c3bd15d3861c1231ea5c4605f1d9cb8a9cfd23c45bdfa687e222e5
+        size: 22948772
