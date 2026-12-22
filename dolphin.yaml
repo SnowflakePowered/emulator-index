@@ -42,29 +42,29 @@ stable:
         size: 17798088
 preview: []
 nightly:
-  - version: 2609-398
+  - version: 2609-404
     assets:
       win-x64:
-        url: https://dl.dolphin-emu.org/builds/1d/f3/dolphin-master-2609-398-x64.7z
-        sha256: 52acbb1d53f52e9a39dd05d4a627e9f706593e9b8aef54d6e105b6c5704c3b95
-        size: 20173817
+        url: https://dl.dolphin-emu.org/builds/78/08/dolphin-master-2609-404-x64.7z
+        sha256: ee6b6e3ef89657d2b2bc49f1ae92294539436130c67d7e98134ab7c7593840e8
+        size: 20171772
       win-arm64:
-        url: https://dl.dolphin-emu.org/builds/69/3f/dolphin-master-2609-398-arm64.7z
-        sha256: f591676587b721c31de7bac10447c438d0b64bdc676d5970dfccb4b7c982c1b3
-        size: 16669420
+        url: https://dl.dolphin-emu.org/builds/30/aa/dolphin-master-2609-404-arm64.7z
+        sha256: 75950e6e313f3629f2d96e967c171e836fe573372902a91d37cfb689ed8a2595
+        size: 16671971
       macos-arm64:
-        url: https://dl.dolphin-emu.org/builds/b0/21/dolphin-master-2609-398-universal.dmg
-        sha256: a7eaefab63df0e8f362ee2a26f53c46a6898c1e18339f16c7dfc7393c69cc3c2
-        size: 50739033
+        url: https://dl.dolphin-emu.org/builds/f2/a3/dolphin-master-2609-404-universal.dmg
+        sha256: 31045f9a87087cf0891b3aaa1a31d72e662ea826148e2cfa81e1792d4d0e61d5
+        size: 50740043
       linux-x64:
-        url: https://dl.dolphin-emu.org/builds/ee/3c/dolphin-master-2609-398-x64.AppImage
-        sha256: 372249a81801eb4797a5032777de827808f017d692da4a755cd3aa9837f35117
-        size: 99551736
+        url: https://dl.dolphin-emu.org/builds/b4/f7/dolphin-master-2609-404-x64.AppImage
+        sha256: ce207ff52c8d8a4a1fe4f6f8dbc652de7e9bea9a96a442a43b0f381a948818da
+        size: 96754168
       linux-arm64:
-        url: https://dl.dolphin-emu.org/builds/63/9f/dolphin-master-2609-398-arm64.AppImage
-        sha256: e08133fc57f2f7b49026b1f6e2d7c9f67263d789482540c0f4d87a8d30dcfb7b
-        size: 92400136
+        url: https://dl.dolphin-emu.org/builds/7b/7d/dolphin-master-2609-404-arm64.AppImage
+        sha256: d5900a6f55f7c440a18fbc7532d0912d9025288b02bfcdb50d938183e92612fb
+        size: 89668104
       android-arm64:
-        url: https://dl.dolphin-emu.org/builds/20/bf/dolphin-master-2609-398.apk
-        sha256: 40985bd19a1548bcda6776376ec71425511c11e86539c8d9ab596e7a4d213a12
+        url: https://dl.dolphin-emu.org/builds/dc/19/dolphin-master-2609-404.apk
+        sha256: 7ef1917fc33429eeb5a78b9302b0266b7036f1e43de9e84f9e9f75d4d3cb6446
         size: 22319151
