@@ -1,0 +1,77 @@
+name: update-zesarux
+
+on:
+  schedule:
+    - cron: "45 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  REPO: chernandezba/zesarux
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # stable  = latest release; history is kept, newest first.
+      # preview = newest beta or release candidate (a prerelease), but only while
+      #           it is newer than the latest stable release; otherwise empty. Only
+      #           the newest is kept.
+      # Linux uses the AppImage when there is one, else the Ubuntu x86_64
+      # tarball; Windows the regular (not legacy) zip. ZEsarUX has no nightly
+      # channel.
+
+      - name: Update stable and preview
+        run: |
+          release_entry='
+            def asset($re): [.assets[] | select(.name | test($re)) | .browser_download_url] | first;
+            {
+              version: (.tag_name | ltrimstr("ZEsarUX-")),
+              assets: ({
+                "win-x64":     asset("^ZEsarUX_win(dows)?-[0-9][^-]*(-(Beta|RC)[0-9]*)?[.]zip$"),
+                "macos-arm64": asset("^ZEsarUX_macos-silicon-.*[.]dmg$"),
+                "macos-x64":   asset("^ZEsarUX_macos-intel-.*[.]dmg$"),
+                "linux-x64":   (asset("^ZEsarUX_linux-.*-x86_64[.]AppImage$") // asset("^ZEsarUX_linux-.*-ubuntu[0-9]+_x86_64[.]tar[.]gz$"))
+              } | with_entries(select(.value != null)))
+            }'
+
+          stable_json=$(gh api "repos/$REPO/releases/latest")
+          stable=$(jq -c "$release_entry" <<<"$stable_json")
+          ENTRY=$stable VER=$(jq -r .version <<<"$stable") yq -i -P '
+            .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
+          ' zesarux.yaml
+
+          preview=$(gh api "repos/$REPO/releases?per_page=30" | jq -c --arg since "$(jq -r .published_at <<<"$stable_json")" "
+            [.[] | select(.prerelease and (.draft | not) and .published_at > \$since)] | max_by(.published_at) // empty | $release_entry")
+          if [ -n "$preview" ]; then
+            ENTRY=$preview yq -i -P '.preview = [env(ENTRY)]' zesarux.yaml
+          else
+            yq -i -P '.preview = []' zesarux.yaml
+          fi
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh zesarux.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- zesarux.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add zesarux.yaml
+          git commit -m "zesarux: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1

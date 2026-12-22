@@ -1,0 +1,40 @@
+name: zesarux
+stable:
+  - version: "13.0"
+    assets:
+      win-x64:
+        url: https://github.com/chernandezba/zesarux/releases/download/ZEsarUX-13.0/ZEsarUX_windows-13.0.zip
+        sha256: 960ae170ce895fa204d6fccc35d820df64591fe2f8140da2af939fa58880ddd2
+        size: 46597938
+      macos-arm64:
+        url: https://github.com/chernandezba/zesarux/releases/download/ZEsarUX-13.0/ZEsarUX_macos-silicon-13.0.dmg
+        sha256: 6902cdf17a04ae65cb1b6d243788e627e0d9b7ead66139e66779006c5dbc7747
+        size: 42567589
+      macos-x64:
+        url: https://github.com/chernandezba/zesarux/releases/download/ZEsarUX-13.0/ZEsarUX_macos-intel-13.0.dmg
+        sha256: b6258aaa492c8790c5020da1a2bdedc91d7a9603a4e2a07211916735c6c3e266
+        size: 42672696
+      linux-x64:
+        url: https://github.com/chernandezba/zesarux/releases/download/ZEsarUX-13.0/ZEsarUX_linux-13.0-ubuntu24_x86_64.tar.gz
+        sha256: 596388df21388fd6c485dab23f7d157ef5b1753f872e63ed77574c9e8c642d55
+        size: 45042615
+preview:
+  - version: 13.1-Beta1
+    assets:
+      win-x64:
+        url: https://github.com/chernandezba/zesarux/releases/download/ZEsarUX-13.1-Beta1/ZEsarUX_win-13.1-Beta1.zip
+        sha256: b4e62925b2d58183e026650d143df3cd920430bdd835f725ae35ff722f3deb59
+        size: 48308941
+      macos-arm64:
+        url: https://github.com/chernandezba/zesarux/releases/download/ZEsarUX-13.1-Beta1/ZEsarUX_macos-silicon-13.1-Beta1.dmg
+        sha256: 1de43961f3f601f7ef853ab7a3d36e5ea00eb693a58c5e6f658a7d3b4cc240f9
+        size: 44055493
+      macos-x64:
+        url: https://github.com/chernandezba/zesarux/releases/download/ZEsarUX-13.1-Beta1/ZEsarUX_macos-intel-13.1-Beta1.dmg
+        sha256: f8320205094f3afb23a0116008c4cdf7378ac9985b5fdacece3ea2782b1e595c
+        size: 44154475
+      linux-x64:
+        url: https://github.com/chernandezba/zesarux/releases/download/ZEsarUX-13.1-Beta1/ZEsarUX_linux-13.1-Beta1-x86_64.AppImage
+        sha256: 0cf4b287772df2d3ea8f207932d4e1581e0f1f7d39c9e4392028ed493591cfe8
+        size: 49687032
+nightly: []

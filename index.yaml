@@ -191,3 +191,6 @@ emulators:
   desmume:
     repository: https://github.com/TASEmulators/desmume
     license: GPL-2.0
+  zesarux:
+    repository: https://github.com/chernandezba/zesarux
+    license: GPL-3.0
