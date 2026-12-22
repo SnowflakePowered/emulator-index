@@ -134,3 +134,6 @@ emulators:
   5do:
     repository: https://github.com/purelogiccode/5DO
     license: LGPL-2.1 (FreeDO modified, non-commercial)
+  armsx2:
+    repository: https://github.com/ARMSX2/ARMSX2
+    license: GPL-3.0
