@@ -1,0 +1,18 @@
+name: hypseus-singe
+stable:
+  - version: 3.0.2
+    assets:
+      win-x64:
+        url: https://github.com/DirtBagXon/hypseus-singe/releases/download/v3.0.2/Hypseus.Singe-v3.0.2-nag-win64.zip
+        sha256: 6e98a19a67dc522d4b64b806d5dbe528b1fc78cd59609ea2b291e66354048dff
+        size: 9825674
+      macos-arm64:
+        url: https://github.com/DirtBagXon/hypseus-singe/releases/download/v3.0.2/Hypseus.Singe-v3.0.2-macOS-arm64-Tahoe.zip
+        sha256: aa2958f88a992d227478f903952ee1c9d6ed786e00a5b6003c83cb64ea6b8bc8
+        size: 9884558
+      linux-x64:
+        url: https://github.com/DirtBagXon/hypseus-singe/releases/download/v3.0.2/hypseus-singe_v3.0.2_AppImage.tar.gz
+        sha256: 158e4468900499b2172f4af90790b1e00a1854554bd17b85f2070ba785e07e03
+        size: 22521858
+preview: []
+nightly: []

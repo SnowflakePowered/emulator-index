@@ -194,3 +194,6 @@ emulators:
   zesarux:
     repository: https://github.com/chernandezba/zesarux
     license: GPL-3.0
+  hypseus-singe:
+    repository: https://github.com/DirtBagXon/hypseus-singe
+    license: GPL-3.0

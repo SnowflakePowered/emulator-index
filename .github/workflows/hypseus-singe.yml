@@ -1,0 +1,64 @@
+name: update-hypseus-singe
+
+on:
+  schedule:
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  REPO: DirtBagXon/hypseus-singe
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Hypseus Singe only publishes tagged releases, so only stable is filled
+      # in; history is kept, newest first. Windows uses the 64-bit zip, Linux the
+      # AppImage (shipped inside a tarball). There is no preview or nightly
+      # channel.
+
+      - name: Update stable
+        run: |
+          release_entry='
+            def asset($re): [.assets[] | select(.name | test($re)) | .browser_download_url] | first;
+            {
+              version: (.tag_name | ltrimstr("v")),
+              assets: ({
+                "win-x64":     asset("-win64[.]zip$"),
+                "macos-arm64": asset("-macOS-arm64(-[A-Za-z]+)?[.]zip$"),
+                "linux-x64":   asset("_AppImage[.]tar[.]gz$")
+              } | with_entries(select(.value != null)))
+            }'
+
+          stable=$(gh api "repos/$REPO/releases/latest" | jq -c "$release_entry")
+          ENTRY=$stable VER=$(jq -r .version <<<"$stable") yq -i -P '
+            .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
+          ' hypseus-singe.yaml
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh hypseus-singe.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- hypseus-singe.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hypseus-singe.yaml
+          git commit -m "hypseus-singe: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1
