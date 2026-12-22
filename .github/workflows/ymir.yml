@@ -19,16 +19,16 @@ jobs:
       - uses: actions/checkout@v7
 
       # stable  = latest tagged release; history is kept, newest first.
-      # nightly = the rolling "latest-nightly" release; only the newest is
-      #           kept. Its version comes from the asset names
-      #           (e.g. 0.4.0-dev_839aef3b).
+      # nightly = the newest "rolling-<commit>" prerelease (Ymir publishes one
+      #           per development build); only the newest is kept. Versions
+      #           come from the asset names (e.g. 0.4.4-dev_e12c8689).
       # Ymir has no preview channel.
       - name: Update stable and nightly
         run: |
           release_entry='
             def asset($re): [.assets[] | select(.name | test($re)) | .browser_download_url] | first;
             {
-              version: ([.assets[].name | capture("^ymir-windows-x86_64-AVX2-v(?<v>.+)[.]zip$").v] | first),
+              version: ([.assets[].name | capture("^ymir-.+?-v(?<v>[0-9][^-]*(-dev_[0-9a-f]+)?)[.](zip|tar[.]xz)$").v] | first),
               assets: ({
                 "win-x64":     asset("^ymir-windows-x86_64-AVX2-"),
                 "win-arm64":   asset("^ymir-windows-ARM64-"),
@@ -40,12 +40,15 @@ jobs:
             }'
 
           stable=$(gh api "repos/$REPO/releases/latest" | jq -c "$release_entry")
-          nightly=$(gh api "repos/$REPO/releases/tags/latest-nightly" | jq -c "$release_entry")
+          nightly=$(gh api "repos/$REPO/releases?per_page=30" \
+            | jq -c "[.[] | select(.prerelease and (.draft | not) and (.tag_name | startswith(\"rolling-\")))] | first // empty | $release_entry")
 
           ENTRY=$stable VER=$(jq -r .version <<<"$stable") yq -i -P '
             .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
           ' ymir.yaml
-          ENTRY=$nightly yq -i -P '.nightly = [env(ENTRY)]' ymir.yaml
+          if [ -n "$nightly" ] && [ "$(jq '.assets | length' <<<"$nightly")" -gt 0 ]; then
+            ENTRY=$nightly yq -i -P '.nightly = [env(ENTRY)]' ymir.yaml
+          fi
 
       # adds sha256 and size to every asset (see scripts/checksums.sh)
       - name: Add checksums
