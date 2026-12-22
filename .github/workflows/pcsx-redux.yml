@@ -1,0 +1,87 @@
+name: update-pcsx-redux
+
+on:
+  schedule:
+    - cron: "30 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # PCSX-Redux publishes its builds on distrib.app (the "AppDistrib" service
+  # its built-in updater uses), one project per platform.
+  MANIFESTS: https://distrib.app/storage/manifests/pcsx-redux
+  STORAGE: https://distrib.app
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # PCSX-Redux has no releases, only continuous "dev" builds, so only
+      # nightly is filled in. Each platform builds separately and not for every
+      # commit (macOS least often), so the nightly is the newest commit that has
+      # a build for every platform among each platform's recent builds; if there
+      # is none, the newest Windows build and whichever platforms built that
+      # same commit. The version is the commit (first 8 characters). Linux
+      # builds are zipped AppImages; macOS is arm64 only. Only the newest is
+      # kept.
+      - name: Update nightly
+        run: |
+          # "<build id> <changeset>" for the 20 newest builds of a project
+          recent() { # project
+            curl -fsSL "$MANIFESTS/$1/manifest.json" | jq -r '.builds | sort_by(-.id) | .[0:20][] | .id' \
+              | while read -r id; do
+                  curl -fsSL "$MANIFESTS/$1/manifest-$id.json" | jq -r --arg id "$id" '"\($id) \(.manifest.changeset)"' || true
+                done
+          }
+          # project:key pairs, in the order the keys are listed
+          platforms="dev-win-x64:win-x64 dev-macos-arm:macos-arm64 dev-linux-x64:linux-x64 dev-linux-arm64:linux-arm64"
+          declare -A builds
+          for pk in $platforms; do builds[${pk%%:*}]=$(recent "${pk%%:*}"); done
+
+          # newest Windows commit that every platform built, else the newest Windows commit
+          commit=""
+          while read -r _ c; do
+            all=1
+            for pk in $platforms; do grep -q " $c\$" <<<"${builds[${pk%%:*}]}" || all=0; done
+            if [ "$all" = 1 ]; then commit=$c; break; fi
+          done <<<"${builds[dev-win-x64]}"
+          [ -n "$commit" ] || commit=$(head -1 <<<"${builds[dev-win-x64]}" | cut -d' ' -f2)
+          [ -n "$commit" ] || exit 0
+
+          assets='{}'
+          for pk in $platforms; do
+            id=$(grep " $commit\$" <<<"${builds[${pk%%:*}]}" | head -1 | cut -d' ' -f1)
+            [ -n "$id" ] || continue
+            path=$(curl -fsSL "$MANIFESTS/${pk%%:*}/manifest-$id.json" | jq -r .path)
+            assets=$(jq -c --arg k "${pk#*:}" --arg u "$STORAGE$path" '. + {($k): $u}' <<<"$assets")
+          done
+          entry=$(jq -nc --arg v "${commit:0:8}" --argjson a "$assets" '{version: $v, assets: $a}')
+          if [ "$(jq '.assets | length' <<<"$entry")" -gt 0 ]; then
+            ENTRY=$entry yq -i -P '.nightly = [env(ENTRY)]' pcsx-redux.yaml
+          fi
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh pcsx-redux.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- pcsx-redux.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pcsx-redux.yaml
+          git commit -m "pcsx-redux: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1

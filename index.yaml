@@ -200,3 +200,6 @@ emulators:
   scummvm:
     repository: https://github.com/scummvm/scummvm
     license: GPL-3.0
+  pcsx-redux:
+    repository: https://github.com/pcsx-redux/pcsx-redux
+    license: GPL-2.0
