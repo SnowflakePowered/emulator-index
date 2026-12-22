@@ -170,3 +170,6 @@ emulators:
   amiberry:
     repository: https://github.com/BlitterStudio/amiberry
     license: GPL-3.0
+  openmsx:
+    repository: https://github.com/openMSX/openMSX
+    license: GPL-2.0
