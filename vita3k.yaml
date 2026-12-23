@@ -2,29 +2,29 @@ name: vita3k
 stable: []
 preview: []
 nightly:
-  - version: "7546104"
+  - version: f8e66ee
     assets:
       win-x64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-latest.zip
-        sha256: 6c813ed15a3ff9ed48692e34896ffbc1491093f8c63334cbe86af7542280869d
-        size: 38594939
+        sha256: af62cf9a87613c24fa189fc9b3ed552587ea955799d490dbe440c0a2bcb7230c
+        size: 38599532
       win-arm64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-arm64-latest.zip
-        sha256: fc1e57d2875d6dea898a173d1c3a403620d0df19e27c057d64ce0d3a58665ac6
-        size: 91250775
+        sha256: 5a112c4a837be9ffc9b6838ae269ff8fe7d692e7a5c541ba3776e8a4c6b08d5a
+        size: 91265068
       macos-arm64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/macos-arm64-latest.dmg
-        sha256: 03228469702963cc2dbda53679469e2594d87bc068319ff327cb27f333ff99ef
-        size: 61080477
+        sha256: 1b8abba5e53ffba25012ccd26c5e309cb1218a88bbfd24bfcaf664c49a78815f
+        size: 61077317
       linux-x64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage
-        sha256: 0c464a27ab6a10bb02fa5b5df7e745693c1f3e1e284dc698b75f12ad4c9a79aa
-        size: 91134360
+        sha256: 32237c7ecf942a71a64b64e68a67500077f8dbf102bfabc2dd79f35c0c21595d
+        size: 91156222
       linux-arm64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-aarch64.AppImage
-        sha256: 2267f683e184b9716faf66cab80f4ca37142d30f6752ef5e732039de131c9730
-        size: 91602051
+        sha256: 133308f98dfb5b9e9d5b4c710a4cf4fffd94eba7e48f0d7a92c7f737f31761ec
+        size: 91600698
       android-arm64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/android-latest.apk
-        sha256: 19f51c1cf44a42dda0fc79983bf7e1e50d19dbf895b71d55b813d5a93d334165
-        size: 30339787
+        sha256: 145b7f396d5d8c4f09df060996290dde4d05e75180093261586d957208896e09
+        size: 30330443
