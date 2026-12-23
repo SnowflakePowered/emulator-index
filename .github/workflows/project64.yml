@@ -26,13 +26,13 @@ jobs:
       - name: Update stable
         run: |
           # e.g. /download/project64-3-0-1-zip
-          page=$(curl -fsSL "$SITE/public-releases" | grep -oE '/download/project64-[0-9]+(-[0-9]+)*-zip' \
+          page=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$SITE/public-releases" | grep -oE '/download/project64-[0-9]+(-[0-9]+)*-zip' \
             | sort -u -t- -k2,2n -k3,3n -k4,4n | tail -1)
           [ -n "$page" ] || { echo "download page not found"; exit 1; }
           version=$(sed -E 's|^/download/project64-(.+)-zip$|\1|; s/-/./g' <<<"$page")
 
           # the download page links the file itself, e.g. /file/project64-3-0-1-5664-2df3434/
-          file=$(curl -fsSL "$SITE$page" | grep -oE 'href="/file/project64-[^"]+/"' | head -1 | sed -E 's/^href="//; s/"$//')
+          file=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$SITE$page" | grep -oE 'href="/file/project64-[^"]+/"' | head -1 | sed -E 's/^href="//; s/"$//')
           [ -n "$file" ] || { echo "file link not found"; exit 1; }
 
           entry=$(jq -nc --arg v "$version" --arg url "$SITE$file" '{version: $v, assets: {"win-x86": $url}}')

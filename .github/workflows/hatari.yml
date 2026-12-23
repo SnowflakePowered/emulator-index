@@ -33,7 +33,7 @@ jobs:
       # Hatari publishes no Linux binaries and has no preview channel.
       - name: Update stable
         run: |
-          entry=$(curl -fsSL "$GITLAB/releases?per_page=1" | jq -c '
+          entry=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$GITLAB/releases?per_page=1" | jq -c '
             first
             | def link($re): [.assets.links[] | select(.name | test($re)) | .url] | first;
               {
@@ -52,8 +52,8 @@ jobs:
         run: |
           # newest successful main pipeline whose Windows build kept its artifacts
           win=""; win32=""; sha=""
-          for pipeline in $(curl -fsSL "$GITLAB/pipelines?ref=main&status=success&per_page=10" | jq -r '.[].id'); do
-            jobs=$(curl -fsSL "$GITLAB/pipelines/$pipeline/jobs?per_page=100")
+          for pipeline in $(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$GITLAB/pipelines?ref=main&status=success&per_page=10" | jq -r '.[].id'); do
+            jobs=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$GITLAB/pipelines/$pipeline/jobs?per_page=100")
             job_id() { jq -r --arg n "$1" '[.[] | select(.name == $n and .status == "success" and any(.artifacts[]?; .file_type == "archive")) | .id] | first // empty' <<<"$jobs"; }
             win=$(job_id build-mingw)
             if [ -n "$win" ]; then

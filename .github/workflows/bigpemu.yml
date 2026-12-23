@@ -23,7 +23,7 @@ jobs:
       # key. There is no preview or nightly channel.
       - name: Update stable
         run: |
-          html=$(curl -fsSL "$PAGE")
+          html=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$PAGE")
           version=$(grep -oE 'Current Version: *(<[^>]+>)*[0-9.]+' <<<"$html" | grep -oE '[0-9.]+$' | head -1)
           win=$(grep -oE 'https://www[.]richwhitehouse[.]com/jaguar/builds/BigPEmu_v[0-9]+[.]zip' <<<"$html" | head -1)
           win_arm=$(grep -oE 'https://www[.]richwhitehouse[.]com/jaguar/builds/BigPEmu_WinARM64_v[0-9]+[.]zip' <<<"$html" | head -1)

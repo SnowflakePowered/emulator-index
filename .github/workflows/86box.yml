@@ -58,7 +58,7 @@ jobs:
 
       - name: Update nightly
         run: |
-          build=$(curl -fsSLg "$JENKINS/lastSuccessfulBuild/api/json?tree=number,artifacts[relativePath]")
+          build=$(curl -fsSLg --retry 3 --retry-delay 10 --retry-all-errors "$JENKINS/lastSuccessfulBuild/api/json?tree=number,artifacts[relativePath]")
           entry=$(jq -c --arg base "$JENKINS" '
             .number as $n
             | def url($re): [.artifacts[].relativePath | select(test("^(Old Recompiler [(]recommended[)]/)?" + $re)) | "\($base)/\($n)/artifact/\(split("/") | map(@uri) | join("/"))"] | first;

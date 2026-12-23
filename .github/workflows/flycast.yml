@@ -47,7 +47,7 @@ jobs:
       - name: Update preview and nightly
         run: |
           list() { # branch, platform prefix, file name
-            curl -fsSL "$BUCKET/?prefix=$2/heads/$1-&max-keys=1000" | yq -p=xml -o=json '.'               | jq -c --arg bucket "$BUCKET" --arg branch "$1" --arg file "$3" '
+            curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$BUCKET/?prefix=$2/heads/$1-&max-keys=1000" | yq -p=xml -o=json '.'               | jq -c --arg bucket "$BUCKET" --arg branch "$1" --arg file "$3" '
                   .ListBucketResult
                   | if (.IsTruncated | tostring) == "true" then error("bucket listing truncated") else . end
                   | [.Contents // empty | if type == "array" then .[] else . end

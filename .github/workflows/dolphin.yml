@@ -35,8 +35,8 @@ jobs:
               } | with_entries(select(.value != null)))
             }'
 
-          stable=$(curl -fsSL https://dolphin-emu.org/update/latest/beta | jq -c "$entry_filter")
-          nightly=$(curl -fsSL https://dolphin-emu.org/update/latest/dev | jq -c "$entry_filter")
+          stable=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors https://dolphin-emu.org/update/latest/beta | jq -c "$entry_filter")
+          nightly=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors https://dolphin-emu.org/update/latest/dev | jq -c "$entry_filter")
 
           ENTRY=$stable VER=$(jq -r .version <<<"$stable") yq -i -P '
             .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))

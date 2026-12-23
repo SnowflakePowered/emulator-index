@@ -25,7 +25,7 @@ jobs:
       # no linux-x64 key. There is no preview or nightly channel.
       - name: Update stable
         run: |
-          file=$(curl -fsSL "$SITE/" | grep -oE 'windows-releases/parallel-launcher-v[0-9.]+-windows64[.]zip' | head -1)
+          file=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$SITE/" | grep -oE 'windows-releases/parallel-launcher-v[0-9.]+-windows64[.]zip' | head -1)
           [ -n "$file" ] || { echo "download link not found"; exit 1; }
           version=$(sed -E 's|.*-v([0-9.]+)-windows64[.]zip|\1|' <<<"$file")
 

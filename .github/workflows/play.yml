@@ -31,9 +31,9 @@ jobs:
       # The APK holds every Android ABI. Play! has no preview channel.
       - name: Update stable
         run: |
-          version=$(curl -fsSL "$STABLE/" | grep -oE 'href="[0-9]+[.][0-9]+/"' | grep -oE '[0-9]+[.][0-9]+' | sort -V | tail -1)
+          version=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$STABLE/" | grep -oE 'href="[0-9]+[.][0-9]+/"' | grep -oE '[0-9]+[.][0-9]+' | sort -V | tail -1)
           [ -n "$version" ] || { echo "no version found"; exit 1; }
-          files=$(curl -fsSL "$STABLE/$version/" | grep -oE 'href="Play[^"]+"' | sed -E 's/^href="//; s/"$//')
+          files=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$STABLE/$version/" | grep -oE 'href="Play[^"]+"' | sed -E 's/^href="//; s/"$//')
 
           entry=$(jq -Rn --arg v "$version" --arg base "$STABLE/$version" '
             [inputs] as $f
@@ -56,7 +56,7 @@ jobs:
 
       - name: Update nightly
         run: |
-          exists() { curl -fsIL -o /dev/null "$1"; }
+          exists() { curl -fsIL --retry 3 --retry-delay 10 -o /dev/null "$1"; }
           sha=""
           for c in $(gh api "repos/$REPO/commits?sha=master&per_page=20" --jq '.[].sha[0:8]'); do
             if exists "$BUILDS/$c/Play-x86-64.exe"; then sha=$c; break; fi

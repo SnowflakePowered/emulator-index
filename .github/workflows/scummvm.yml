@@ -31,9 +31,9 @@ jobs:
       # ScummVM has no preview channel.
       - name: Update stable
         run: |
-          version=$(curl -fsSL "$FRS/" | grep -oE 'href="[0-9]+[.][0-9]+[.][0-9]+/"' | grep -oE '[0-9.]+[0-9]' | sort -V | tail -1)
+          version=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$FRS/" | grep -oE 'href="[0-9]+[.][0-9]+[.][0-9]+/"' | grep -oE '[0-9.]+[0-9]' | sort -V | tail -1)
           [ -n "$version" ] || { echo "no version found"; exit 1; }
-          files=$(curl -fsSL "$FRS/$version/" | grep -oE 'href="scummvm-[^"]+"' | sed -E 's/^href="//; s/"$//' | grep -v '[.]sha256$')
+          files=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$FRS/$version/" | grep -oE 'href="scummvm-[^"]+"' | sed -E 's/^href="//; s/"$//' | grep -v '[.]sha256$')
 
           entry=$(jq -Rn --arg v "$version" --arg base "$FRS/$version" '
             [inputs] as $f
@@ -56,7 +56,7 @@ jobs:
       - name: Update nightly
         run: |
           # newest first (Apache index sorted by modification time)
-          files=$(curl -fsSL "$DAILY/?C=M;O=D" | grep -oE 'href="[a-z0-9_-]+-master-[0-9a-f]{7,40}[.][a-z0-9.]+"' | sed -E 's/^href="//; s/"$//')
+          files=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$DAILY/?C=M;O=D" | grep -oE 'href="[a-z0-9_-]+-master-[0-9a-f]{7,40}[.][a-z0-9.]+"' | sed -E 's/^href="//; s/"$//')
           sha=$(grep -oE '^windows-x86-64-master-[0-9a-f]+[.]zip$' <<<"$files" | head -1 | sed -E 's/^windows-x86-64-master-([0-9a-f]+)[.]zip$/\1/')
           [ -n "$sha" ] || exit 0
 

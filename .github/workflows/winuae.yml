@@ -28,14 +28,14 @@ jobs:
       # WinUAE is Windows-only and has no preview channel.
       - name: Update stable
         run: |
-          url=$(curl -fsSL "$PAGE" | grep -oE 'https://download[.]abime[.]net/winuae/releases/WinUAE[0-9]+_x64[.]zip' | head -1)
+          url=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$PAGE" | grep -oE 'https://download[.]abime[.]net/winuae/releases/WinUAE[0-9]+_x64[.]zip' | head -1)
           [ -n "$url" ] || { echo "download link not found"; exit 1; }
           digits=$(sed -E 's|.*/WinUAE([0-9]+)_x64[.]zip|\1|' <<<"$url")
           # 6030 -> 6.0.3, 6031 -> 6.0.3.1 (the last digit is a build suffix)
           version=$(sed -E 's/^([0-9]+)([0-9])([0-9])([0-9])$/\1.\2.\3.\4/; s/[.]0$//' <<<"$digits")
 
           # the arm64 zip is listed next to the x64 one, under the same version
-          arm=$(curl -fsSL "$PAGE" | grep -oE "https://download[.]abime[.]net/winuae/releases/WinUAE${digits}_arm64[.]zip" | head -1)
+          arm=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$PAGE" | grep -oE "https://download[.]abime[.]net/winuae/releases/WinUAE${digits}_arm64[.]zip" | head -1)
           entry=$(jq -nc --arg v "$version" --arg url "$url" --arg arm "$arm" '
             {version: $v, assets: ({"win-x64": $url, "win-arm64": $arm} | with_entries(select(.value != "")))}')
           ENTRY=$entry VER=$version yq -i -P '

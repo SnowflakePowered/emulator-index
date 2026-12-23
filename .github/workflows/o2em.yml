@@ -24,7 +24,7 @@ jobs:
       # preview or nightly channel.
       - name: Update stable
         run: |
-          version=$(curl -fsSL "$SITE/rss?path=/o2em" \
+          version=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$SITE/rss?path=/o2em" \
             | grep -oE 'o2em/[0-9]+[.][0-9]+/o2em[0-9]+win[.]zip' | cut -d/ -f2 \
             | sort -V | tail -1)
           [ -n "$version" ] || { echo "download link not found"; exit 1; }

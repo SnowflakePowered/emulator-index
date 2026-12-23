@@ -45,7 +45,7 @@ jobs:
 
       - name: Update nightly
         run: |
-          status=$(curl -fsSL https://builds.ppsspp.org/meta/status.json)
+          status=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors https://builds.ppsspp.org/meta/status.json)
           sha=$(jq -r .latest.hash <<<"$status")
 
           # Artifact of the CI run for the same commit, via nightly.link.

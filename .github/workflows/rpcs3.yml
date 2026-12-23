@@ -24,7 +24,7 @@ jobs:
       # build tag.
       - name: Update nightly
         run: |
-          latest=$(curl -fsSL "https://update.rpcs3.net/?api=v2&c=0000000000000000000000000000000000000000" | jq -c .latest_build)
+          latest=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "https://update.rpcs3.net/?api=v2&c=0000000000000000000000000000000000000000" | jq -c .latest_build)
           version=$(jq -r .version <<<"$latest")
           win=$(jq -r .windows.download <<<"$latest")
           linux=$(jq -r .linux.download <<<"$latest")

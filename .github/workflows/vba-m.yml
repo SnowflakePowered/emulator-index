@@ -53,7 +53,7 @@ jobs:
                       "macos-x64 visualboyadvance-m-Mac-x86_64.zip" \
                       "android-arm64 visualboyadvance-m-ARM64.apk"; do
             set -- $spec
-            modified=$(curl -fsSI "$NIGHTLY/$2" | tr -d '\r' | sed -n 's/^[Ll]ast-[Mm]odified: *//p') || continue
+            modified=$(curl -fsSI --retry 3 --retry-delay 10 "$NIGHTLY/$2" | tr -d '\r' | sed -n 's/^[Ll]ast-[Mm]odified: *//p') || continue
             [ -n "$modified" ] || continue
             seconds=$(date -u -d "$modified" +%s)
             [ "$seconds" -le "$newest" ] || newest=$seconds

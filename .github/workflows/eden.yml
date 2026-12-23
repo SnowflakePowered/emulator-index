@@ -28,7 +28,7 @@ jobs:
       # Eden has no preview channel.
       - name: Update stable
         run: |
-          entry=$(curl -fsSL "$API/eden-emu/eden/releases/latest" | jq -c '
+          entry=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$API/eden-emu/eden/releases/latest" | jq -c '
             def asset($re): [.assets[] | select(.name | test($re)) | .browser_download_url] | first;
             {
               version: (.tag_name | ltrimstr("v")),
@@ -47,7 +47,7 @@ jobs:
 
       - name: Update nightly
         run: |
-          release=$(curl -fsSL "$API/eden-ci/nightly/releases/latest")
+          release=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$API/eden-ci/nightly/releases/latest")
           tag=$(jq -r .tag_name <<<"$release")
           urls=$(jq -r .body <<<"$release" | grep -oE "https://nightly[.]eden-emu[.]dev/$tag/[^ )\"]+" | sort -u)
 

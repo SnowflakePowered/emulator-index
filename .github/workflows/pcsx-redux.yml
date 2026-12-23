@@ -32,9 +32,9 @@ jobs:
         run: |
           # "<build id> <changeset>" for the 20 newest builds of a project
           recent() { # project
-            curl -fsSL "$MANIFESTS/$1/manifest.json" | jq -r '.builds | sort_by(-.id) | .[0:20][] | .id' \
+            curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$MANIFESTS/$1/manifest.json" | jq -r '.builds | sort_by(-.id) | .[0:20][] | .id' \
               | while read -r id; do
-                  curl -fsSL "$MANIFESTS/$1/manifest-$id.json" | jq -r --arg id "$id" '"\($id) \(.manifest.changeset)"' || true
+                  curl -fsSL --retry 3 --retry-delay 10 "$MANIFESTS/$1/manifest-$id.json" | jq -r --arg id "$id" '"\($id) \(.manifest.changeset)"' || true
                 done
           }
           # project:key pairs, in the order the keys are listed
@@ -56,7 +56,7 @@ jobs:
           for pk in $platforms; do
             id=$(grep " $commit\$" <<<"${builds[${pk%%:*}]}" | head -1 | cut -d' ' -f1)
             [ -n "$id" ] || continue
-            path=$(curl -fsSL "$MANIFESTS/${pk%%:*}/manifest-$id.json" | jq -r .path)
+            path=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$MANIFESTS/${pk%%:*}/manifest-$id.json" | jq -r .path)
             assets=$(jq -c --arg k "${pk#*:}" --arg u "$STORAGE$path" '. + {($k): $u}' <<<"$assets")
           done
           entry=$(jq -nc --arg v "${commit:0:8}" --argjson a "$assets" '{version: $v, assets: $a}')

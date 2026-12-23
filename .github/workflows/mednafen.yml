@@ -23,7 +23,7 @@ jobs:
       # macOS or Linux binary (source only), and no preview or nightly channel.
       - name: Update stable
         run: |
-          version=$(curl -fsSL "$SITE/releases/" \
+          version=$(curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors "$SITE/releases/" \
             | grep -oE 'files/mednafen-[0-9]+([.][0-9]+)+-win64[.]zip' | grep -oE '[0-9]+([.][0-9]+)+' \
             | sort -V | tail -1)
           [ -n "$version" ] || { echo "download link not found"; exit 1; }
