@@ -2,21 +2,9 @@ name: pcsx-redux
 stable: []
 preview: []
 nightly:
-  - version: 71c77878
+  - version: 005d8ff4
     assets:
       win-x64:
-        url: https://distrib.app/storage/assets/f24/fe5/34f/7c8ebc8bc3b86598712b52d6c19df5fbed900167fc6196889b5fe8e/pcsx-redux-nightly-35194.20261221.7-x64.zip
-        sha256: 824a8068a1419f5ee1cf74509d17d5fe795d137f0a9b51c0dcef25c6f64fc178
-        size: 51567524
-      macos-arm64:
-        url: https://distrib.app/storage/assets/4c0/6ce/25f/88e65151b34cf5150bc88c730c277757e0414e575c73a9eb3bf18e7/PCSX-Redux-71c77878-Arm.dmg
-        sha256: d70cb46e24a6d1329fbceb336033825cb7a2bb5f8bdab8a8611d9d70dc871f00
-        size: 52487870
-      linux-x64:
-        url: https://distrib.app/storage/assets/489/9d2/cac/c6a0365e9ca8c397425c94aa7283ca04b493f9f942f83936b11aaec/PCSX-Redux-71c77878-linux-x86_64.zip
-        sha256: ee6b265d1a573c99280cbd9cbbb915826ef5ad6f637a83e874414e137d8c2c43
-        size: 93078687
-      linux-arm64:
-        url: https://distrib.app/storage/assets/303/dee/fd6/f4d6df5d990cae98f94e33e80c1808affbca6dccf5200f50a1838e3/PCSX-Redux-71c77878-linux-aarch64.zip
-        sha256: b9acfea9e4d3b33eab74b8254f301fa9be2ea7d0308aa1b5065cac81c1e8df5b
-        size: 88544131
+        url: https://distrib.app/storage/assets/f6d/498/c5c/f2179b74357b06d76a2b07a84c4fc09dfb4301a5fc1e8dcfe22bc88/pcsx-redux-nightly-35476.20261223.28-x64.zip
+        sha256: 73d484241b7d54fd54d2dd1d1dd8651ebb58d58ae618d7d29888b2d99c1bded1
+        size: 51626887
