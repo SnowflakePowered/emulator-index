@@ -12,21 +12,13 @@ stable:
         size: 85192947
 preview: []
 nightly:
-  - version: 220040c
+  - version: 700b394
     assets:
       win-x64:
-        url: https://nightly.link/mamedev/mame/actions/artifacts/17700373023.zip
-        sha256: c4ac742cdb352ea270d9c8bff18293afbae5edc5d6e1ab7b6e18a8697de9b3c6
-        size: 144955714
+        url: https://nightly.link/mamedev/mame/actions/artifacts/17797075668.zip
       win-arm64:
-        url: https://nightly.link/mamedev/mame/actions/artifacts/17693043336.zip
-        sha256: 6eb67ed217f2ca320abd3fa40fa90beac7c894bd98753e7e4da65c3600cf266c
-        size: 113030196
+        url: https://nightly.link/mamedev/mame/actions/artifacts/17789894630.zip
       macos-arm64:
-        url: https://nightly.link/mamedev/mame/actions/artifacts/17693116341.zip
-        sha256: 24c8f49a0993b389b048fcefb9bcfce1c7eb0fafa66b4db3572f7e1ce015bb91
-        size: 115039288
+        url: https://nightly.link/mamedev/mame/actions/artifacts/17789617688.zip
       linux-x64:
-        url: https://nightly.link/mamedev/mame/actions/artifacts/17692242374.zip
-        sha256: 51521870a28d38051ffc556e520daa90417c453b4a14bb016d7401f9e40f5313
-        size: 132104393
+        url: https://nightly.link/mamedev/mame/actions/artifacts/17790210716.zip
