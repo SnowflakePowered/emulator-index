@@ -1,0 +1,62 @@
+name: update-watermelonu
+
+on:
+  schedule:
+    - cron: "15 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  REPO: SapphireRhodonite/Cemu
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # WatermelonU is a Cemu fork that only builds for Android on arm64.
+      # stable = newest release with a WatermelonU APK; history is kept, newest
+      #          first. The repo's older releases are "Cemu DualScreen" builds,
+      #          an earlier app with its own package name, and are not listed.
+      # WatermelonU has no preview or nightly channel.
+      - name: Update stable
+        run: |
+          stable=$(gh api "repos/$REPO/releases?per_page=30" | jq -c '
+            def asset($re): [.assets[] | select(.name | test($re)) | .browser_download_url] | first;
+            [.[] | select((.draft or .prerelease) | not) | {
+              version: .tag_name,
+              assets: ({
+                "android-arm64": asset("^WatermelonU-.*[.]apk$")
+              } | with_entries(select(.value != null)))
+            } | select(.assets | length > 0)] | first // empty')
+          [ -n "$stable" ] || { echo "No WatermelonU release"; exit 1; }
+
+          ENTRY=$stable VER=$(jq -r .version <<<"$stable") yq -i -P '
+            .stable = ([env(ENTRY)] + ((.stable // []) | map(select(.version != strenv(VER)))))
+          ' watermelonu.yaml
+
+      # adds sha256 and size to every asset (see scripts/checksums.sh)
+      - name: Add checksums
+        run: bash scripts/checksums.sh watermelonu.yaml
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- watermelonu.yaml; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add watermelonu.yaml
+          git commit -m "watermelonu: update releases"
+          # several update workflows can run at once (see global-dispatch), so
+          # rebase and retry if another one pushed first
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$(git rev-parse --abbrev-ref HEAD)"
+          done
+          exit 1

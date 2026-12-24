@@ -1,0 +1,10 @@
+name: watermelonu
+stable:
+  - version: 2.6.097020d-0.0.1
+    assets:
+      android-arm64:
+        url: https://github.com/SapphireRhodonite/Cemu/releases/download/2.6.097020d-0.0.1/WatermelonU-2.6.097020d-0.0.1.apk
+        sha256: c2951ca6936cb5da2d35000b4601b2e3e368dedb5895e9fef104a7fe737ab889
+        size: 39610524
+preview: []
+nightly: []
