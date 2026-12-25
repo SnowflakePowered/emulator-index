@@ -22,17 +22,17 @@ stable:
         size: 72854076
 preview: []
 nightly:
-  - version: 20261224-731def87a5
+  - version: 20261225-3424f15cb4
     assets:
       win-arm64:
-        url: https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261224/ARMSX2-nightly-20261224-731def87a5-Windows-arm64.zip
-        sha256: ac02609c3d09779aee2d0fef99dc7b0c10f0da4f4e6f723bd0a66cc331d7d432
-        size: 50941904
+        url: https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261225/ARMSX2-nightly-20261225-3424f15cb4-Windows-arm64.zip
+        sha256: c13ff55d0af51fbdb5e0ebf28fd7bd96d725d795e43f0c8f9c0f36fae8ac1379
+        size: 50987832
       linux-arm64:
-        url: https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261224/ARMSX2-nightly-20261224-731def87a5-Linux-arm64.AppImage
-        sha256: e26731225ada1a04f32dd513f96bde7b315c782fa724fa0d1728061c467e7deb
-        size: 65116680
+        url: https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261225/ARMSX2-nightly-20261225-3424f15cb4-Linux-arm64.AppImage
+        sha256: 6ca260d7720091a674b9b192367d39d470cfab0c7c8e5253bd9eb2a899107352
+        size: 65235464
       android-arm64:
-        url: https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261224/ARMSX2-nightly-20261224-731def87a5-Android-arm64.apk
-        sha256: e955a5d11881ae8599b2ecc3331c44ef85c6460d31cb91a5e5f1e639b17df2fa
-        size: 65222989
+        url: https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261225/ARMSX2-nightly-20261225-3424f15cb4-Android-arm64.apk
+        sha256: afc7cce7e76ac4456697f07f00034fb892a8756b027f488561dc3984ca3e6116
+        size: 65296717
