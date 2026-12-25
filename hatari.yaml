@@ -26,3 +26,5 @@ nightly:
         url: https://framagit.org/hatari/hatari/-/jobs/4516306/artifacts/download
         sha256: e6d9fb3526c02d32c63dd2a6c648eecda4e62d20cbea025056a38f3a856b6122
         size: 33262998
+      macos-arm64:
+        url: https://nightly.link/hatari/hatari/actions/artifacts/17787147338.zip
