@@ -38,21 +38,21 @@ stable:
         size: 24576384
 preview: []
 nightly:
-  - version: 9243-83ff099
+  - version: 9247-85da8d5
     assets:
       win-x64:
-        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-24-win64-9243-83ff09919a1ae7a580868fa2a955e01c3454bd59.7z
-        sha256: 1deba30f3f4202dde7fb118320d321b7a944fe491964bbe1694012b54aeb5594
-        size: 15622712
+        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-25-win64-9247-85da8d5b88a2dbb3dc8b49f6c4011942e7d8427b.7z
+        sha256: 207f6aa5cc93a5e905ac015a4b4e88c3238611fc954007f73d12d57035209d40
+        size: 15627229
       macos-arm64:
-        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-24-macos-9243-83ff09919a1ae7a580868fa2a955e01c3454bd59.dmg
-        sha256: 70d7b85bc6c0ca76e87829891cf2b4fa40573c4481a5d04a8069f1327558c1cd
-        size: 32286591
+        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-25-macos-9247-85da8d5b88a2dbb3dc8b49f6c4011942e7d8427b.dmg
+        sha256: 527a45be63d83d1467ecb2afe8a8cf4ede02e457d6dbee43680177fb30692096
+        size: 32286023
       linux-x64:
-        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-24-appimage-x64-9243-83ff09919a1ae7a580868fa2a955e01c3454bd59.appimage
-        sha256: 5060e00b981aef245f5639853b827c727dad7bc9a711c095321838f5108701ad
-        size: 27449848
+        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-25-appimage-x64-9247-85da8d5b88a2dbb3dc8b49f6c4011942e7d8427b.appimage
+        sha256: ed0f699c555497220e41cd273ade21111f045e9577aad8cc91dc6e81dfc52073
+        size: 27458040
       linux-arm64:
-        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-24-appimage-arm64-9243-83ff09919a1ae7a580868fa2a955e01c3454bd59.appimage
-        sha256: ca968e46f80639577abda89d9c39675d64c865b1e1b9d93163b9f251f3e6e28d
-        size: 27417096
+        url: https://s3.amazonaws.com/mgba/build/mGBA-build-2026-12-25-appimage-arm64-9247-85da8d5b88a2dbb3dc8b49f6c4011942e7d8427b.appimage
+        sha256: 4c519180bf2aac5b93dac536b61109ad096602b42975c1b927d8c69115b0fb73
+        size: 27413000
