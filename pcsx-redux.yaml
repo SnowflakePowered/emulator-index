@@ -2,9 +2,13 @@ name: pcsx-redux
 stable: []
 preview: []
 nightly:
-  - version: 005d8ff4
+  - version: ed5412ca
     assets:
       win-x64:
-        url: https://distrib.app/storage/assets/f6d/498/c5c/f2179b74357b06d76a2b07a84c4fc09dfb4301a5fc1e8dcfe22bc88/pcsx-redux-nightly-35476.20261223.28-x64.zip
-        sha256: 73d484241b7d54fd54d2dd1d1dd8651ebb58d58ae618d7d29888b2d99c1bded1
-        size: 51626887
+        url: https://distrib.app/storage/assets/81e/20e/4c9/9f6f47be788815d2578f3eebf433c7932b5e96ddc15f267b310e9a3/pcsx-redux-nightly-35733.20261224.51-x64.zip
+        sha256: d2d499ac4748ddf7de93f27199cd030d5a32f8d905fabc61c5a2d96d25efa3a1
+        size: 51870576
+      linux-arm64:
+        url: https://distrib.app/storage/assets/421/85a/8b6/46e0dc816cd50a84ebf9be3b05d158b325b992df7c0854c3a1cf440/PCSX-Redux-ed5412ca-linux-aarch64.zip
+        sha256: 4c0bf823cc4389e7413dfb0d42e35b8411057e4a5b8eb273138a045e535da611
+        size: 88889776
