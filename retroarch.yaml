@@ -31,9 +31,9 @@ nightly:
         sha256: 23585f20fca9b5fd28c02715743f2087762a0a3db7218022082da13f2289e1f3
         size: 255428964
       linux-x64:
-        url: https://buildbot.libretro.com/nightly/linux/x86_64/2026-12-25_RetroArch.7z
-        sha256: 304f14196f753df7d386e0778ba70881d42a8c61a7a0c98d3655ca9e158b9cfa
-        size: 199294377
+        url: https://buildbot.libretro.com/nightly/linux/x86_64/2026-12-26_RetroArch.7z
+        sha256: 929b2a4396cabca548cab08b8f234789580eee9cdf99ec3cb42be6b3f37b7e97
+        size: 199349932
       linux-arm64:
         url: https://buildbot.libretro.com/nightly/linux/aarch64/2026-12-26_RetroArch.7z
         sha256: 266439125de1b540f48f79c9ebd3376336534e732b8f4c74b0cbf007a383d4b9
