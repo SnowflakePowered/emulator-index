@@ -28,3 +28,5 @@ nightly:
         size: 33262998
       macos-arm64:
         url: https://nightly.link/hatari/hatari/actions/artifacts/17787147338.zip
+        sha256: 483dae79d45150f7cef8513d0390fe514f6b4e48881e9adfaa1c2d152c3ef632
+        size: 19888121
