@@ -1,0 +1,34 @@
+name: seedlessds
+stable:
+  - version: 1.0.4
+    assets:
+      android-arm64:
+        url: https://github.com/SapphireRhodonite/SeedlessDS/releases/download/1.0.4/SeedlessDS-1.0.4-release.apk
+        sha256: 805e682ae1fd7f749d17994e9087724d9e8b30a6647d54ae5754abfd24e42ef2
+        size: 17620347
+  - version: 1.0.3
+    assets:
+      android-arm64:
+        url: https://github.com/SapphireRhodonite/SeedlessDS/releases/download/1.0.3/SeedlessDS-1.0.3-release.apk
+        sha256: bd4b96c36ea238500e410011499dad00475cc120ae330a5d040fb421cb4d4f15
+        size: 17158395
+  - version: 1.0.2
+    assets:
+      android-arm64:
+        url: https://github.com/SapphireRhodonite/SeedlessDS/releases/download/1.0.2/SeedlessDS-1.0.2-release.apk
+        sha256: d2609f11f3a8f2526e20a0c8a986c96f95992eb646e9970976ee2afe2088ec29
+        size: 16507563
+  - version: 1.0.1
+    assets:
+      android-arm64:
+        url: https://github.com/SapphireRhodonite/SeedlessDS/releases/download/1.0.1/SeedlessDS-1.0.1-release.apk
+        sha256: 33052ab120a4ad0af28c9f72c50d0c45841353268f614652da5d1df6eb5d0dd0
+        size: 15527601
+  - version: 1.0.0
+    assets:
+      android-arm64:
+        url: https://github.com/SapphireRhodonite/SeedlessDS/releases/download/1.0.0/SeedlessDS-1.0.0.apk
+        sha256: 2e40d21e6528291f5bb3d39d23297595bfc996219d2e69f01db4c3d01e44d14f
+        size: 10904877
+preview: []
+nightly: []

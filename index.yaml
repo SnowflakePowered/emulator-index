@@ -212,3 +212,6 @@ emulators:
   watermelonu:
     repository: https://github.com/SapphireRhodonite/Cemu
     license: MPL-2.0
+  seedlessds:
+    repository: https://github.com/SapphireRhodonite/SeedlessDS
+    license: GPL-3.0
