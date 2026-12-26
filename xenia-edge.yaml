@@ -2,5 +2,5 @@ name: xenia-edge
 stable: []
 preview: []
 nightly:
-  - version: "20261225.2"
+  - version: "20261226.0"
     assets: {}
