@@ -20,25 +20,25 @@ stable:
         size: 183956821
 preview: []
 nightly:
-  - version: "2026-12-25"
+  - version: "2026-12-26"
     assets:
       win-x64:
-        url: https://buildbot.libretro.com/nightly/windows/x86_64/2026-12-25_RetroArch.7z
-        sha256: 714d5ae0e742e082fbd6a24d07a430da850a522150f130ccb61e992dacaf8cfe
-        size: 244201371
+        url: https://buildbot.libretro.com/nightly/windows/x86_64/2026-12-26_RetroArch.7z
+        sha256: 5bd1557e08dfc87d4f3d521cad962547bfb18938a271e58c7dbbe4697f4a9040
+        size: 244217596
       macos-arm64:
-        url: https://buildbot.libretro.com/nightly/apple/osx/universal/2026-12-25_RetroArch_Metal.dmg
-        sha256: e66d046da53695664b5d16aa025dd35edaa7618597c39e3bb57a17d6d56f3cc3
-        size: 255204143
+        url: https://buildbot.libretro.com/nightly/apple/osx/universal/2026-12-26_RetroArch_Metal.dmg
+        sha256: 23585f20fca9b5fd28c02715743f2087762a0a3db7218022082da13f2289e1f3
+        size: 255428964
       linux-x64:
         url: https://buildbot.libretro.com/nightly/linux/x86_64/2026-12-25_RetroArch.7z
-        sha256: d6ff2184e35dec9097009d0335ed4a402ea1e08a875af151c25f38e130735b03
-        size: 199272512
+        sha256: 304f14196f753df7d386e0778ba70881d42a8c61a7a0c98d3655ca9e158b9cfa
+        size: 199294377
       linux-arm64:
-        url: https://buildbot.libretro.com/nightly/linux/aarch64/2026-12-25_RetroArch.7z
-        sha256: 7b317aace3454ae09ab93c9757d8c72a5ef09d12758985966541a6bc3f2c1f46
-        size: 8222431
+        url: https://buildbot.libretro.com/nightly/linux/aarch64/2026-12-26_RetroArch.7z
+        sha256: 266439125de1b540f48f79c9ebd3376336534e732b8f4c74b0cbf007a383d4b9
+        size: 8305422
       android-arm64:
         url: https://buildbot.libretro.com/nightly/android/2026-12-25-RetroArch_aarch64.apk
-        sha256: cabd1f551a70087ecbba2327041e8003269c2cee190122573b2369fdd5b8ea9e
-        size: 204847690
+        sha256: 51c2d9354ac78f12384377fc9db92fbc772008f08d0de33f74820ac2980a64c5
+        size: 205041793
