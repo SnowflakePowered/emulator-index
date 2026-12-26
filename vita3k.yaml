@@ -2,29 +2,29 @@ name: vita3k
 stable: []
 preview: []
 nightly:
-  - version: d6cb4d7
+  - version: "5003855"
     assets:
       win-x64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-latest.zip
-        sha256: 3f105065a634e41fc82e6c77e1b910847500dd6fe8b1cecb33d2ab5c7584b104
-        size: 38433010
+        sha256: 06cb6625b8c02780c66de0614b61ffe757828667b1f256d99f4dfca342390d74
+        size: 38441822
       win-arm64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-arm64-latest.zip
-        sha256: 015bf99c47e86005abc884b315b38243801294867b5d947c00deef4054be7c7f
-        size: 91311718
+        sha256: a611c70eb02e19a631de1458ffc2a03f61b696827c213be62043337cea79c5a2
+        size: 91321292
       macos-arm64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/macos-arm64-latest.dmg
-        sha256: ce4b6a9006137a48d379a727f5003694be37473f239aa562420d3117aebb3384
-        size: 61286873
+        sha256: 72d07df1a05c5155da9ed344a6338e140eba54216ec3e4c7df55cb61ba1df862
+        size: 61294122
       linux-x64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage
-        sha256: c8d5b5d0fadceedfc1fc565c680f0546602e02bd283d06d4317e3cce33a6bd52
-        size: 91235551
+        sha256: cab8df9cc1edcd46d99fbbf9b2d77ace954e0fe42353af5fd8be1e3505896336
+        size: 91247091
       linux-arm64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-aarch64.AppImage
-        sha256: e2b430ad45d3a3850c9a9642e271e3649bb87b7cc51c5ef2af3ebeb8bac97c10
-        size: 91674066
+        sha256: cdc318212e4688466f504dbc528d7e25dcaebe8bde2b69777c24d9fe11b2705f
+        size: 91683799
       android-arm64:
         url: https://github.com/Vita3K/Vita3K/releases/download/continuous/android-latest.apk
-        sha256: 197dea0f49056dc3413d9036ce69b9aadd40f1db0bab5f17eb41210221b43ef1
-        size: 30384539
+        sha256: 80e8d8d6a7728a7088d031b005766a8e543863a2ac477766e9a70ade075b9dca
+        size: 30403991
