@@ -39,10 +39,10 @@ nightly:
         sha256: 72f3148c367e3d05dcd490aef60cd96848292e42b95e65cac3da27ebae01b9ab
         size: 80762850
       linux-x64:
-        url: https://github.com/pkgforge-dev/ares-emu-appimage/releases/download/nightly/ares_Nightly-99a40a486-anylinux-x86_64.AppImage
-        sha256: 73143f999d966bbecac4976bec26a819f4127844b9368e35b90690566cb46655
-        size: 82879999
+        url: https://github.com/pkgforge-dev/ares-emu-appimage/releases/download/nightly/ares_Nightly-620acad1f-anylinux-x86_64.AppImage
+        sha256: 083fc07a019051e190d89e58b04a90eca3bfd8b218b22c49401a6e3d3ba7c00e
+        size: 88776747
       linux-arm64:
-        url: https://github.com/pkgforge-dev/ares-emu-appimage/releases/download/nightly/ares_Nightly-99a40a486-anylinux-aarch64.AppImage
-        sha256: 7161f85a3c0c9163ad40c2c628161184be64ef97ea66d23515878c238a7ba162
-        size: 81610473
+        url: https://github.com/pkgforge-dev/ares-emu-appimage/releases/download/nightly/ares_Nightly-620acad1f-anylinux-aarch64.AppImage
+        sha256: b7f52564fa1d118ea9c33e77b928bc1088fa8c26f2478a350e53bbe446df8adc
+        size: 89053798
