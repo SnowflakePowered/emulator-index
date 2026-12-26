@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 env:
-  REPO: Vita3K/Vita3K
+  REPO: Vita3K/Vita3K-builds
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
@@ -18,25 +18,27 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Vita3K only publishes the rolling "continuous" release, so only
-      # nightly is filled in. The tag never changes, so the version is the
-      # short sha of the commit it points at. Only the newest is kept.
+      # Vita3K only publishes CI builds, so only nightly is filled in. The
+      # "continuous" release in the main repository is overwritten by every
+      # build, which would break the checksums here, so the numbered releases in
+      # Vita3K/Vita3K-builds are used instead. Of the newest ones, the latest with
+      # the most assets wins, as a release can still be uploading. Only that one
+      # is kept.
       - name: Update nightly
         run: |
-          sha=$(gh api "repos/$REPO/commits/continuous" --jq .sha)
-          entry=$(gh api "repos/$REPO/releases/tags/continuous" | jq -c --arg version "${sha:0:7}" '
+          entry=$(gh api "repos/$REPO/releases?per_page=10" --jq '
             def asset($re): [.assets[] | select(.name | test($re)) | .browser_download_url] | first;
-            {
-              version: $version,
+            map(select(.tag_name | test("^[0-9]+$")) | {
+              version: .tag_name,
               assets: ({
-                "win-x64":     asset("^windows-latest[.]zip$"),
-                "win-arm64":   asset("^windows-arm64-latest[.]zip$"),
-                "macos-arm64": asset("^macos-arm64-latest[.]dmg$"),
+                "win-x64":     asset("-windows-x86_64[.]7z$"),
+                "win-arm64":   asset("-windows-arm64[.]7z$"),
+                "macos-arm64": asset("-macos-arm64[.]dmg$"),
                 "linux-x64":   asset("^Vita3K-x86_64[.]AppImage$"),
                 "linux-arm64": asset("^Vita3K-aarch64[.]AppImage$"),
-                "android-arm64": asset("^android-latest[.]apk$")
+                "android-arm64": asset("-android[.]apk$")
               } | with_entries(select(.value != null)))
-            }')
+            }) | max_by([(.assets | length), (.version | tonumber)])')
           ENTRY=$entry yq -i -P '.nightly = [env(ENTRY)]' vita3k.yaml
 
       # adds sha256 and size to every asset (see scripts/checksums.sh)
