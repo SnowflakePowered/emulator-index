@@ -2,17 +2,17 @@ name: supermodel
 stable: []
 preview: []
 nightly:
-  - version: 0.4-20261226-git-9ace860
+  - version: 0.4-20261227-git-8fe8406
     assets:
       win-x64:
-        url: https://github.com/trzy/Supermodel/releases/download/v0.4-20261226-git-9ace860/supermodel-0.4-20261226-git-9ace860-windows.zip
-        sha256: 19193952b3ea6f2e907a9103f2032acd503842819176fdafc84b985a55d34b3a
-        size: 5928168
+        url: https://github.com/trzy/Supermodel/releases/download/v0.4-20261227-git-8fe8406/supermodel-0.4-20261227-git-8fe8406-windows.zip
+        sha256: c342c31210fcab34cd29132b499032040f02d75f7f7a33155d0aa57c6baff3fe
+        size: 6253368
       macos-arm64:
-        url: https://github.com/trzy/Supermodel/releases/download/v0.4-20261226-git-9ace860/supermodel-0.4-20261226-git-9ace860-macos.tar.gz
-        sha256: 8fb6d7121e8bdadaeb6c0f26911d98784fa32addc2cf8367f7fc2b81bc68fa3b
-        size: 7655901
+        url: https://github.com/trzy/Supermodel/releases/download/v0.4-20261227-git-8fe8406/supermodel-0.4-20261227-git-8fe8406-macos.tar.gz
+        sha256: ea3e676ea02342608ffa41bb0f892ce9fd84315308dd2bc0b1df8c488ffadcae
+        size: 7914230
       linux-x64:
-        url: https://github.com/trzy/Supermodel/releases/download/v0.4-20261226-git-9ace860/supermodel-0.4-20261226-git-9ace860-linux.tar.gz
-        sha256: 6fdbe94101bc7f7bab87dc4ed3026c92267c9a87668248388ff44c696a8f760d
-        size: 2895995
+        url: https://github.com/trzy/Supermodel/releases/download/v0.4-20261227-git-8fe8406/supermodel-0.4-20261227-git-8fe8406-linux.tar.gz
+        sha256: 6c958e0ae6a0495d39eb8448f41b047b975a2c1c78ece1710e215f1a4a760bb9
+        size: 3247883
