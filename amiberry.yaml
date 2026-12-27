@@ -1,5 +1,27 @@
 name: amiberry
 stable:
+  - version: 8.6.1
+    assets:
+      win-x64:
+        url: https://github.com/BlitterStudio/amiberry/releases/download/v8.6.1/amiberry-v8.6.1-windows-x64-portable.zip
+        sha256: b397b9091efaa16d07561377f6a7d2f30fd9aed3fab92ee0b7890b125441f854
+        size: 42504151
+      win-arm64:
+        url: https://github.com/BlitterStudio/amiberry/releases/download/v8.6.1/amiberry-v8.6.1-windows-arm64-portable.zip
+        sha256: a626a3c769a359689fdb5a59920d4df0ba3a6e639953397877b705e67f9ee44a
+        size: 28987600
+      macos-arm64:
+        url: https://github.com/BlitterStudio/amiberry/releases/download/v8.6.1/Amiberry-8.6.1-macOS-universal.dmg
+        sha256: cc6765185fcb31c8ef10bfbbfc19f268b61132480a4e62afab7affcfa2ae2d76
+        size: 79442685
+      linux-x64:
+        url: https://github.com/BlitterStudio/amiberry/releases/download/v8.6.1/Amiberry-8.6.1-x86_64.AppImage
+        sha256: b4c2b01647cc62e7f47e077f0a075204cdd68d33ab545cefc2baf4dde041ecd4
+        size: 35219960
+      linux-arm64:
+        url: https://github.com/BlitterStudio/amiberry/releases/download/v8.6.1/Amiberry-8.6.1-aarch64.AppImage
+        sha256: 942ab5638dc783d61a2a060cc248cdb835845acfd5bc66e6ef18a59f9f1d11d7
+        size: 32877064
   - version: 8.6.0
     assets:
       win-x64:
