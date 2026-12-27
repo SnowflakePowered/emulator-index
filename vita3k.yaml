@@ -2,29 +2,29 @@ name: vita3k
 stable: []
 preview: []
 nightly:
-  - version: c34a034
-    assets:
-      win-x64:
-        url: https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-latest.zip
-        sha256: 3196f433eaa5ee685f7666408441e108ef409b667f46d6c91dc78b767e6fe41a
-        size: 38441536
-      win-arm64:
-        url: https://github.com/Vita3K/Vita3K/releases/download/continuous/windows-arm64-latest.zip
-        sha256: c3478510965d833373391d0af59348c6595d5c3ea352dc7385dafadf9e6f742b
-        size: 91327094
-      macos-arm64:
-        url: https://github.com/Vita3K/Vita3K/releases/download/continuous/macos-arm64-latest.dmg
-        sha256: 954b9bf95dfb21df1a55667157da793435964f9b3db02d78508c3003b6f0146c
-        size: 61296021
-      linux-x64:
-        url: https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-x86_64.AppImage
-        sha256: 16b3d8a55ad60bb1d872a592c7ebb8ea9432a2f6f1b6b12ab8148d3d93135f5f
-        size: 91252404
-      linux-arm64:
-        url: https://github.com/Vita3K/Vita3K/releases/download/continuous/Vita3K-aarch64.AppImage
-        sha256: 8375df56c637bbbf72832c7ebeb2ebe79c71f2a0410a457e59853cb9ccdd2729
-        size: 91690267
+  - assets:
       android-arm64:
-        url: https://github.com/Vita3K/Vita3K/releases/download/continuous/android-latest.apk
-        sha256: 26eafb12fc8790656498601cc1a58ef220286edcd53c6a1c36bb68cbe25c2781
-        size: 30402639
+        url: https://github.com/Vita3K/Vita3K-builds/releases/download/4790/vita3k-4790-4cd05ed48-android.apk
+        sha256: 789b5027f6bc7329392e4686b633d1383c4b91f9a8a06c386ee028fd42538cc3
+        size: 30408263
+      linux-arm64:
+        url: https://github.com/Vita3K/Vita3K-builds/releases/download/4790/Vita3K-aarch64.AppImage
+        sha256: 66ca7f7437492fcc65c382839589657d3c838a24e1d934c4dfca9ee1a64700fe
+        size: 91690400
+      linux-x64:
+        url: https://github.com/Vita3K/Vita3K-builds/releases/download/4790/Vita3K-x86_64.AppImage
+        sha256: 50f7ba4af14f9496265ac806f62ceffef12d83f3daf3f322464f6426134d8c7b
+        size: 91238792
+      macos-arm64:
+        url: https://github.com/Vita3K/Vita3K-builds/releases/download/4790/vita3k-4790-4cd05ed48-macos-arm64.dmg
+        sha256: 08f0826843bba044f70e02c25dbe3e4a1766e15f9d48c523a9d34a48a46cb7f8
+        size: 61302310
+      win-arm64:
+        url: https://github.com/Vita3K/Vita3K-builds/releases/download/4790/vita3k-4790-4cd05ed48-windows-arm64.7z
+        sha256: 50e9a8280c1c4e9ed155ea177bd9032729404c4aa29e219a68981742880e85b1
+        size: 55250029
+      win-x64:
+        url: https://github.com/Vita3K/Vita3K-builds/releases/download/4790/vita3k-4790-4cd05ed48-windows-x86_64.7z
+        sha256: fb13b28a920f079a0e5d72870c370b1b6a31a3f82f8f6abb1b804bce2883de1b
+        size: 24882646
+    version: "4790"
