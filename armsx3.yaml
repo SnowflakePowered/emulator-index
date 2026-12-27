@@ -1,5 +1,11 @@
 name: armsx3
 stable:
+  - version: 1.10.2
+    assets:
+      android-arm64:
+        url: https://github.com/ARMSX2/ARMSX3/releases/download/1.10.2/ARMSX3-1.10.2-a11-armv8.2-sdk29.apk
+        sha256: 1595a5c9717373ef6e903e97fd8ecc47f68e5f1591e0976c108fdff248e5b292
+        size: 86413575
   - version: 1.9.10
     assets:
       android-arm64:
