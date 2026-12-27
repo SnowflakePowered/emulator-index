@@ -1,5 +1,15 @@
 name: armsx2
 stable:
+  - version: "3.1"
+    assets:
+      linux-arm64:
+        url: https://github.com/ARMSX2/ARMSX2/releases/download/3.1/ARMSX2-3.1-Linux-arm64.AppImage
+        sha256: ce2d6d2f9a5671277f8ac4f8276424e986a058551d0109f027d7b70dc02afe83
+        size: 66886152
+      android-arm64:
+        url: https://github.com/ARMSX2/ARMSX2/releases/download/3.1/ARMSX2-3.1-a11-armv8.2-sdk30.apk
+        sha256: 56b79cebb847ddce4589a04e528156a9b13ad5c813beeea004abb119e2bbed53
+        size: 74967538
   - version: 3.0.6
     assets:
       linux-arm64:
