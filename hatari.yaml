@@ -16,17 +16,13 @@ stable:
         size: 17012144
 preview: []
 nightly:
-  - version: 33b9593
+  - version: 7deb4ff
     assets:
       win-x64:
-        url: https://framagit.org/hatari/hatari/-/jobs/4532596/artifacts/download
-        sha256: c0ed3dfeb9089d1ccda460f94cdb57aa960bb14a017cf6fb5f88c2b660b4fbc5
-        size: 34115928
+        url: https://framagit.org/hatari/hatari/-/jobs/4540553/artifacts/download
+        sha256: a8a824e788a328bfea93ab03fb49fd494c44959767f2e00c171f255852ab3c2b
+        size: 34126980
       win-x86:
-        url: https://framagit.org/hatari/hatari/-/jobs/4532597/artifacts/download
-        sha256: e3bc748a496fbd271b3775e3491f4f2d9860234d24a9f1cabe3da6b0faf15e82
-        size: 33275357
-      macos-arm64:
-        url: https://nightly.link/hatari/hatari/actions/artifacts/17927978983.zip
-        sha256: 8bcba3b88846d9ec1c4f3efc48ea1e5c0bf51a087e71325e02239a88de4e8480
-        size: 19890365
+        url: https://framagit.org/hatari/hatari/-/jobs/4540554/artifacts/download
+        sha256: 0504e3006a195d27cfc34cd67074141b0010c5c4ebe03df4f103a3f00d7fedc1
+        size: 33313131
