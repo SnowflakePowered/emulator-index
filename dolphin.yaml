@@ -68,29 +68,29 @@ stable:
         size: 17798088
 preview: []
 nightly:
-  - version: 2612-93
+  - version: 2612-106
     assets:
       win-x64:
-        url: https://dl.dolphin-emu.org/builds/92/fa/dolphin-master-2612-93-x64.7z
-        sha256: d62702be8b535d842eff628f8515183754aa0e0e9cdfdb9e756db279afefc6f8
-        size: 18828280
+        url: https://dl.dolphin-emu.org/builds/0b/cf/dolphin-master-2612-106-x64.7z
+        sha256: 4f8693a35b589ed3d70c6c99f3adc3d21861cba9521a6224fdc3e223bcd75e05
+        size: 18854770
       win-arm64:
-        url: https://dl.dolphin-emu.org/builds/73/6a/dolphin-master-2612-93-arm64.7z
-        sha256: b654cfe51c8273b8caac81778f1a02b19d0d3b12b7b33729d725ec3a09453625
-        size: 16632447
+        url: https://dl.dolphin-emu.org/builds/fe/96/dolphin-master-2612-106-arm64.7z
+        sha256: a698f5a738568d2058f9733654e9a96d9c30d8ec3e5d2650c5034c60e13c40b5
+        size: 16645175
       macos-arm64:
-        url: https://dl.dolphin-emu.org/builds/b0/a4/dolphin-master-2612-93-universal.dmg
-        sha256: 5ef61c9d9d97299b7edcf006a4a85881ef1936411d2f1dc26aff523e6f32fcc9
-        size: 51211663
+        url: https://dl.dolphin-emu.org/builds/cf/de/dolphin-master-2612-106-universal.dmg
+        sha256: 287780624544f7544a656646737b2762b917c944e6ef322c3c2ac1064c73b8c7
+        size: 51164711
       linux-x64:
-        url: https://dl.dolphin-emu.org/builds/53/dc/dolphin-master-2612-93-x64.AppImage
-        sha256: 0928659b518f582a70405a646cadc40d5eda84dbeb7022ddd6d93deeb81da637
-        size: 97081848
+        url: https://dl.dolphin-emu.org/builds/5a/0d/dolphin-master-2612-106-x64.AppImage
+        sha256: 6bd44b32c874f0fb2b28209708b21c05d9205f05d027372a3ea34e8a982f3aa4
+        size: 97126904
       linux-arm64:
-        url: https://dl.dolphin-emu.org/builds/5a/40/dolphin-master-2612-93-arm64.AppImage
-        sha256: 6f82ea923ea1281e6cbd4242d35291df5ecf8f28b8f21fdc8459e3d64c7dc814
-        size: 89942536
+        url: https://dl.dolphin-emu.org/builds/5b/5a/dolphin-master-2612-106-arm64.AppImage
+        sha256: f5101816894c732c85c7ba69ed29b7b9951a026b375ac6e132f31005e345895e
+        size: 89995784
       android-arm64:
-        url: https://dl.dolphin-emu.org/builds/de/3a/dolphin-master-2612-93.apk
-        sha256: 00bc145f35c57aa35408f4861cbd3bbd7e4d0b49844df8f8c7f308e2d257e755
-        size: 22541399
+        url: https://dl.dolphin-emu.org/builds/c3/0e/dolphin-master-2612-106.apk
+        sha256: 46c904d64c9ead80cf3bd5a66ff54e4aeba68c2df88fe14837b0476c7a7702b0
+        size: 22545495
