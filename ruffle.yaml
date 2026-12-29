@@ -2,25 +2,25 @@ name: ruffle
 stable: []
 preview: []
 nightly:
-  - version: "2026-12-28"
+  - version: "2026-12-29"
     assets:
       win-x64:
-        url: https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-28/ruffle-nightly-2026_12_28-windows-x86_64.zip
-        sha256: 2b1184e2c3ef58651d3dbfb7b068a1dc72af71c3a5a03aa37e06b9156a2b1a11
-        size: 22374792
+        url: https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-29/ruffle-nightly-2026_12_29-windows-x86_64.zip
+        sha256: f01d4935b7b4b1670fd319ba56c82c1612d131d9739f80784bc21a9fb461757f
+        size: 22374225
       win-x86:
-        url: https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-28/ruffle-nightly-2026_12_28-windows-x86_32.zip
-        sha256: 6415f4da6a3d943fc4c5be4f2923825935255aebcd6d7aa095179e867b426aa4
-        size: 21691436
+        url: https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-29/ruffle-nightly-2026_12_29-windows-x86_32.zip
+        sha256: a70e6277be462b19e0a7053d47e4acbaf74e20cd1a34db0df0fee2f86c4e9e66
+        size: 21698372
       macos-arm64:
-        url: https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-28/ruffle-nightly-2026_12_28-macos-universal.tar.gz
-        sha256: 4487bfdbc9ebae82c05ee2f8226424014550dab389c60a510b03ebe8047cd228
-        size: 34813090
+        url: https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-29/ruffle-nightly-2026_12_29-macos-universal.tar.gz
+        sha256: afe4c32bf233f4d1a2782b5acb2d173d863d89ec0b59b8b67976cfefd38359dc
+        size: 34848550
       linux-x64:
-        url: https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-28/ruffle-nightly-2026_12_28-linux-x86_64.tar.gz
-        sha256: 5a862698c4456e3c540f89915538d649f01d9ee6d5458d6c9a76c78767b74da5
-        size: 14679488
+        url: https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-29/ruffle-nightly-2026_12_29-linux-x86_64.tar.gz
+        sha256: f2b85a59c1db17e54eb3afa3a8c674a28a04a495ca187b8c6a7f5a23e8b637c4
+        size: 14682250
       linux-arm64:
-        url: https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-28/ruffle-nightly-2026_12_28-linux-aarch64.tar.gz
-        sha256: 47a88615363934f453fa570bc4193f2fc74927439985b6a5c685048efefe56cb
-        size: 13779224
+        url: https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-29/ruffle-nightly-2026_12_29-linux-aarch64.tar.gz
+        sha256: 872cba1bd91383b00a9c4ac1a3b398ea48117928cd9176919ca1ff2ac00067f8
+        size: 13780208
