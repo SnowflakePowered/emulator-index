@@ -1,5 +1,11 @@
 name: armsx1
 stable:
+  - version: 0.7.2
+    assets:
+      android-arm64:
+        url: https://github.com/ARMSX2/ARMSX1/releases/download/0.7.2/ARMSX1-0.7.2.apk
+        sha256: 902c7828ec385224db36f2ad91747545f931cadcf304c2bb67891451469b6b73
+        size: 68191926
   - version: 0.7.1
     assets:
       android-arm64:
