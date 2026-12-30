@@ -28,29 +28,29 @@ stable:
         size: 24970363
 preview: []
 nightly:
-  - version: 8aeb5cdd3d
+  - version: 276b9eff70
     assets:
       win-x64:
-        url: https://nightly.eden-emu.dev/v1797714445.8aeb5cdd3d/Eden-Windows-8aeb5cdd3d-amd64-clang-pgo.zip
-        sha256: 326e02c6d44e4558e5b3d7a310c27fe4ebe1b01dbfec14e1a0adbc7363723198
-        size: 39776988
+        url: https://nightly.eden-emu.dev/v1798585052.276b9eff70/Eden-Windows-276b9eff70-amd64-clang-pgo.zip
+        sha256: d8b187c2d989a0948a963ecf0eaef10ff762d2c3f241348a1d9ee37619633fb1
+        size: 40087466
       win-arm64:
-        url: https://nightly.eden-emu.dev/v1797714445.8aeb5cdd3d/Eden-Windows-8aeb5cdd3d-arm64-clang-pgo.zip
-        sha256: 5bbd2aa24c4e405924db7e511fd1d62c2998bf91ec945c2c9342986f999ca700
-        size: 32567598
+        url: https://nightly.eden-emu.dev/v1798585052.276b9eff70/Eden-Windows-276b9eff70-arm64-clang-pgo.zip
+        sha256: 5a4ad5037901f571bd477e4d079dec67988c844fec01796a0b4b6dd51dd1a086
+        size: 32852405
       macos-arm64:
-        url: https://nightly.eden-emu.dev/v1797714445.8aeb5cdd3d/Eden-macOS-8aeb5cdd3d.dmg
-        sha256: 3d234be334b576cae68bd693ed0aba880ed68fa4cbf199e4c00dc2dacf4d69af
-        size: 27120238
+        url: https://nightly.eden-emu.dev/v1798585052.276b9eff70/Eden-macOS-276b9eff70.dmg
+        sha256: fd85f9d558b29069e9d2efa85969d1152247467c8a6bcfea5078e592dc325f20
+        size: 27283577
       linux-x64:
-        url: https://nightly.eden-emu.dev/v1797714445.8aeb5cdd3d/Eden-Linux-8aeb5cdd3d-amd64-clang-pgo.AppImage
-        sha256: 4b01ea48e6bb36a2bfabd90f6422af20aec2f6eb124a385ba028a0a10fc8bf99
-        size: 68199266
+        url: https://nightly.eden-emu.dev/v1798585052.276b9eff70/Eden-Linux-276b9eff70-amd64-clang-pgo.AppImage
+        sha256: 62903a6334994bffee610c621f7848c76187c4ebbd7c91f7ff3365ee619d5795
+        size: 68796513
       linux-arm64:
-        url: https://nightly.eden-emu.dev/v1797714445.8aeb5cdd3d/Eden-Linux-8aeb5cdd3d-aarch64-clang-pgo.AppImage
-        sha256: 57345e63e3bf8d0dba751ed68b071a86d24a4514551da63366ac2b34680a55cd
-        size: 67524683
+        url: https://nightly.eden-emu.dev/v1798585052.276b9eff70/Eden-Linux-276b9eff70-aarch64-clang-pgo.AppImage
+        sha256: 800b7053414d8a617bc72182a76c369ae53a7337624a12170f4a9792394aa7a0
+        size: 67914473
       android-arm64:
-        url: https://nightly.eden-emu.dev/v1797714445.8aeb5cdd3d/Eden-Android-8aeb5cdd3d-standard.apk
-        sha256: fe702509b3b67f8e93e064bf0a6b1c5d4043a758b0ca0483061ffae455231e3f
-        size: 28770658
+        url: https://nightly.eden-emu.dev/v1798585052.276b9eff70/Eden-Android-276b9eff70-standard.apk
+        sha256: a1256f173e75099545eb7d54d28ab4b7191d25304b09e60aa7261ba3921cc3b4
+        size: 28957678
