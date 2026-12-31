@@ -18,13 +18,13 @@ stable:
         size: 11374798
 preview: []
 nightly:
-  - version: 905dbea
+  - version: 5d633f0
     assets:
       win-x64:
-        url: https://nightly.link/tonioni/WinUAE/actions/artifacts/18258308084.zip
-        sha256: f972f376ce2c30486e47ab9ec34e7fd9dad05dd5a298d8d09507cc2e7473c701
-        size: 13536980
+        url: https://nightly.link/tonioni/WinUAE/actions/artifacts/18328835927.zip
+        sha256: b7fe76fc8f0becf3eecf0f2a80d49441118795efef11507c9918d3669cc6b927
+        size: 13536996
       win-arm64:
-        url: https://nightly.link/tonioni/WinUAE/actions/artifacts/18259046138.zip
-        sha256: cf76a843c51c70366d6d6c443c66adcb071beb248dce594ab85cbe12de1a42fa
-        size: 9943864
+        url: https://nightly.link/tonioni/WinUAE/actions/artifacts/18328312878.zip
+        sha256: cf0e8fc9562bb1e47b8be65c3adfa94126760ddef16ccc72fdadac279063131f
+        size: 9943853
