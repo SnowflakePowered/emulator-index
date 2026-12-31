@@ -2,13 +2,13 @@ name: xenia-canary
 stable: []
 preview: []
 nightly:
-  - version: e589269
+  - version: 22f9008
     assets:
       win-x64:
-        url: https://github.com/xenia-canary/xenia-canary/releases/download/e589269/xenia_canary_windows.7z
-        sha256: 9e5b55ceb02149acc2af76f9bd60c6a9fdb5666567b3fc1fc2163f73484586b5
-        size: 4058866
+        url: https://github.com/xenia-canary/xenia-canary/releases/download/22f9008/xenia_canary_windows.7z
+        sha256: 1327520700089d20753f3f3fa70e72b34db25b62ea90614b1351132077ed2cdc
+        size: 4059129
       linux-x64:
-        url: https://github.com/xenia-canary/xenia-canary/releases/download/e589269/xenia_canary_linux.AppImage
-        sha256: 3e8f43839a6bd9f4c65cec7b234a0a9730123f6d2486a672b7e37f4d35868e32
+        url: https://github.com/xenia-canary/xenia-canary/releases/download/22f9008/xenia_canary_linux.AppImage
+        sha256: f74e35d476fffc8158848c47f6d6b569b648ac8c8bc5bb33d3c0957c8ace53f5
         size: 17086968
