@@ -20,25 +20,25 @@ stable:
         size: 183956821
 preview: []
 nightly:
-  - version: "2026-12-30"
+  - version: "2026-12-31"
     assets:
       win-x64:
-        url: https://buildbot.libretro.com/nightly/windows/x86_64/2026-12-30_RetroArch.7z
-        sha256: 33f3403fc9e25fd091c131c0555c4933520e51e715d2f4436fb664366da2832d
-        size: 247625210
+        url: https://buildbot.libretro.com/nightly/windows/x86_64/2026-12-31_RetroArch.7z
+        sha256: 36400ca5948e4637531e439b6240ccfc2cfc29dc329352436920867c2f527be4
+        size: 247758058
       macos-arm64:
-        url: https://buildbot.libretro.com/nightly/apple/osx/universal/2026-12-30_RetroArch_Metal.dmg
-        sha256: d43f52063ac2547560c6408b626be9cd6286863b02ba0a3bb970891750a6b557
-        size: 260675485
+        url: https://buildbot.libretro.com/nightly/apple/osx/universal/2026-12-31_RetroArch_Metal.dmg
+        sha256: ea4ed1282401830a1628f80d9353ec20354e723d9fbb8e90733b37107346c9af
+        size: 260786780
       linux-x64:
-        url: https://buildbot.libretro.com/nightly/linux/x86_64/2026-12-30_RetroArch.7z
-        sha256: c1197fec4c6399af496fe9c589d7fa3086680cab989c5cc8e5efc1c2d7875000
-        size: 203254504
+        url: https://buildbot.libretro.com/nightly/linux/x86_64/2026-12-31_RetroArch.7z
+        sha256: 4b3ba23d627cf72457eb851f07d0922edcdb1b783b05e87de0b5bd15ee0484a3
+        size: 203440794
       linux-arm64:
-        url: https://buildbot.libretro.com/nightly/linux/aarch64/2026-12-30_RetroArch.7z
-        sha256: 1ac136be84cac5d0afa645066f9d4ebeb3f3e3619751c10dd8ffa2a3b0a19ff7
-        size: 8670011
+        url: https://buildbot.libretro.com/nightly/linux/aarch64/2026-12-31_RetroArch.7z
+        sha256: d8ac1c90a6276e86c15106785e54408c5d4835d4df674d037ac3a934c4d460f8
+        size: 8785981
       android-arm64:
-        url: https://buildbot.libretro.com/nightly/android/2026-12-30-RetroArch_aarch64.apk
-        sha256: d62958db89122dd9ee8d6992d01164fadafb5a7fc17b92ff96360b6a25deecb5
-        size: 210185874
+        url: https://buildbot.libretro.com/nightly/android/2026-12-31-RetroArch_aarch64.apk
+        sha256: 50fec3c6ef8e2504a3699af1ca3905f6eefc71e0d61bdb4e53613d2c1a1b19be
+        size: 195551753
