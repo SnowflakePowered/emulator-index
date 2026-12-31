@@ -34,25 +34,25 @@ stable:
         size: 102364921
 preview: []
 nightly:
-  - version: 72a22f6
+  - version: 3fecccb
     assets:
       win-x64:
-        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/18255508225.zip
-        sha256: 5b698c2245066e49c1e18a2bc5fc46a8f2f5edb433ce8204b40d7a57034b86d2
-        size: 45306151
+        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/18352965166.zip
+        sha256: af26181c0dbaa240795ec16c6a1f5415d6192edb09089b947c166e4e55d7241c
+        size: 45309270
       win-arm64:
-        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/18255955801.zip
-        sha256: 4ae6572f1b2429cc7a95108c5bf2f094c6521cf85398525145600a2417ac45b7
-        size: 41556462
+        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/18352729646.zip
+        sha256: 65be8f804e0e385196faa155ef34d6a1d349de50eda7f4ad95b4bc868038c2d7
+        size: 41558699
       macos-arm64:
-        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/18255259127.zip
-        sha256: 8e8e067e841c6e2f0c9df76f76a9d25a26c5f6d0aff5c862aba52e5f9672ea9e
-        size: 94320414
+        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/18349391594.zip
+        sha256: 80bad31072184b11094560b14c4b4b366ac7a719a42a4c5a8104d7dd4d16ebfd
+        size: 94320003
       macos-x64:
-        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/18255810915.zip
-        sha256: 22393c8e8a65d9819235dabf1ba7c68c736f4934bd6036657ad28f94474a31fb
-        size: 133431810
+        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/18349917011.zip
+        sha256: e898dabc9501b25447c419f92a891985aa19668ca5b1244974f1042b2cb33b52
+        size: 133433535
       linux-x64:
-        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/18254616751.zip
-        sha256: a9c811a43f33ea74f6c06f793ddf2769ad4f2fc549072f227e8ae1d2c03a6fb9
-        size: 84537261
+        url: https://nightly.link/joncampbell123/dosbox-x/actions/artifacts/18349343475.zip
+        sha256: f00b32cff6f0c82d2225367f974891cdddebc0ab303b1cfb560084303cc14113
+        size: 84537880
