@@ -68,29 +68,21 @@ stable:
         size: 17798088
 preview: []
 nightly:
-  - version: 2612-108
+  - version: 2612-114
     assets:
-      win-x64:
-        url: https://dl.dolphin-emu.org/builds/1f/5c/dolphin-master-2612-108-x64.7z
-        sha256: d83eb86d0964223daef2ef1593b40429237e6fc63d45b42cd493dd64f3dabaec
-        size: 18856234
-      win-arm64:
-        url: https://dl.dolphin-emu.org/builds/59/cf/dolphin-master-2612-108-arm64.7z
-        sha256: ae813a01be36cb5103a68c39be6b1f27f2a39f58ebcfebc94b8298308dbb9982
-        size: 16652651
       macos-arm64:
-        url: https://dl.dolphin-emu.org/builds/25/ea/dolphin-master-2612-108-universal.dmg
-        sha256: b3a84e05668ffe45ac53950a3dc278aa250a46a79c383b49895a13c3b0bc657c
-        size: 51165574
+        url: https://dl.dolphin-emu.org/builds/50/48/dolphin-master-2612-114-universal.dmg
+        sha256: 2244b8af86f0cdbd365cf784239754d95fc9a0e7557e21503b3eef3fc370a87e
+        size: 51169942
       linux-x64:
-        url: https://dl.dolphin-emu.org/builds/22/45/dolphin-master-2612-108-x64.AppImage
-        sha256: b1fd8c3de727161178aded2dcb2044381f780d57d7e79aeead24fdb810c87470
-        size: 97126904
+        url: https://dl.dolphin-emu.org/builds/b5/b8/dolphin-master-2612-114-x64.AppImage
+        sha256: e6def2e56bdf9a8dbc78ae288352972d0c2a2ae098fe95c1d38dbe44b74fa022
+        size: 87878136
       linux-arm64:
-        url: https://dl.dolphin-emu.org/builds/80/5a/dolphin-master-2612-108-arm64.AppImage
-        sha256: fbf84b7fd36d84ee017d76c8b1dfcaa5b4f9703cd53c84180a7e7c56abafeb2a
-        size: 89995784
+        url: https://dl.dolphin-emu.org/builds/72/3a/dolphin-master-2612-114-arm64.AppImage
+        sha256: df8ddff39cbc5b298b3735fc9ad0dd9f8ec5091e049486eb1a5238e2bfc76fd8
+        size: 81619464
       android-arm64:
-        url: https://dl.dolphin-emu.org/builds/a2/30/dolphin-master-2612-108.apk
-        sha256: 824b6b6e66853f3df011d1fcacb5e1dc1baa8332a9b3e8bab91ea4bd4df27391
-        size: 22545495
+        url: https://dl.dolphin-emu.org/builds/b9/34/dolphin-master-2612-114.apk
+        sha256: 76663934d33cf4bf1da523fe08a3a2d5477ef22ef31d93d564031e523c510c9c
+        size: 22553687
