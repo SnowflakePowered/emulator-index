@@ -20,25 +20,25 @@ stable:
         size: 129307009
 preview: []
 nightly:
-  - version: 861fd99a
+  - version: eca199ae
     assets:
       win-x64:
-        url: https://buildbot.scummvm.org/dailybuilds/master/windows-x86-64-master-861fd99a.zip
-        sha256: cbc40a4b657a719282999b61ee2da9873d595ba7b0235d9e6c86b92503326b5f
-        size: 139694823
+        url: https://buildbot.scummvm.org/dailybuilds/master/windows-x86-64-master-eca199ae.zip
+        sha256: b22360cdd9b9b41c1342748c0388808db52e52cdda86214e9cc8e26a8a5b9cd7
+        size: 139983033
       macos-arm64:
-        url: https://buildbot.scummvm.org/dailybuilds/master/macosx-arm64-master-861fd99a.tar.xz
-        sha256: 24c7423cbbf1ef07c50618f97adf6320e7ab202a931a2e32a598d97c9e23a51d
-        size: 114654344
+        url: https://buildbot.scummvm.org/dailybuilds/master/macosx-arm64-master-eca199ae.tar.xz
+        sha256: 961aaa42ed237aba0c3e59c7f18adbf06b1f95589e211b62c5e418db0bf96677
+        size: 114766928
       macos-x64:
-        url: https://buildbot.scummvm.org/dailybuilds/master/macosx-x86_64-master-861fd99a.tar.xz
-        sha256: 5749f3081270b6302a19425b88b87cd125db88f08d6862d7d88752a9b486524c
-        size: 122397528
+        url: https://buildbot.scummvm.org/dailybuilds/master/macosx-x86_64-master-eca199ae.tar.xz
+        sha256: 93de76cbaa5982ab626ed903c17acbeef391342bb39ead585595b5c9c3cead69
+        size: 122605264
       linux-x64:
-        url: https://buildbot.scummvm.org/dailybuilds/master/debian-x86-64-master-861fd99a.tar.xz
-        sha256: 7dc933af44ae56dc238108c709eb592729fa485eb38edff1787cf88127b4f90e
-        size: 122827720
+        url: https://buildbot.scummvm.org/dailybuilds/master/debian-x86-64-master-eca199ae.tar.xz
+        sha256: e8c4bb3aa0a438e4b8f47be1ffe88517750f24c56fb3fffdf342cc8e551af1d1
+        size: 123075264
       android-arm64:
-        url: https://buildbot.scummvm.org/dailybuilds/master/android-arm64-master-861fd99a.zip
-        sha256: 5fd7f7341a896ae44bdc40ca8c93528aead0e358cd315877b4eb80b7a4b1aa3d
-        size: 149528531
+        url: https://buildbot.scummvm.org/dailybuilds/master/android-arm64-master-eca199ae.zip
+        sha256: 95a5550c50fa421ac1e1affb0880596d20365f9aabad38c3250b386e402e87a6
+        size: 149915435
