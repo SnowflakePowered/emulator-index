@@ -16,17 +16,17 @@ stable:
         size: 60119544
 preview: []
 nightly:
-  - version: 2.9.276
+  - version: 2.9.282
     assets:
       win-x64:
-        url: https://github.com/PCSX2/pcsx2/releases/download/v2.9.276/pcsx2-v2.9.276-windows-x64-Qt.7z
-        sha256: 2f7733f2353ce444247a9472d2764579c1d6f91fcbce161bfb7a2a63b65b6437
-        size: 32015360
+        url: https://github.com/PCSX2/pcsx2/releases/download/v2.9.282/pcsx2-v2.9.282-windows-x64-Qt.7z
+        sha256: e48874628291d6b556543cdeaf79b377cdbf07fbeb92a2ba0a50100086c55115
+        size: 32038785
       macos-arm64:
-        url: https://github.com/PCSX2/pcsx2/releases/download/v2.9.276/pcsx2-v2.9.276-macos-Qt.tar.xz
-        sha256: 79f0e850e6080550de5c96044ce8c41f7756aa5088cb5300e431b944c2379df2
-        size: 24713180
+        url: https://github.com/PCSX2/pcsx2/releases/download/v2.9.282/pcsx2-v2.9.282-macos-Qt.tar.xz
+        sha256: 4da41ac5d216cda797cbd79ad2f5dc591c58bab448292ecfed85dee679398b28
+        size: 24709756
       linux-x64:
-        url: https://github.com/PCSX2/pcsx2/releases/download/v2.9.276/pcsx2-v2.9.276-linux-appimage-x64-Qt.AppImage
-        sha256: a8a2298113350660ccd8a94f2c5dce47fc55a0c4885af1fd017d54aa4137346c
-        size: 60578296
+        url: https://github.com/PCSX2/pcsx2/releases/download/v2.9.282/pcsx2-v2.9.282-linux-appimage-x64-Qt.AppImage
+        sha256: 937441013d39ec1b8e93dd8ad8c1d1deed887d3a59fa7a70ea9a612bc029127d
+        size: 60570104
