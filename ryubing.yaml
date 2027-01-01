@@ -24,25 +24,25 @@ stable:
         size: 33315336
 preview: []
 nightly:
-  - version: 1.4.18
+  - version: 1.4.19
     assets:
       win-x64:
-        url: https://git.ryujinx.app/Ryubing/Canary/releases/download/1.4.18/ryujinx-canary-1.4.18-win_x64.zip
-        sha256: 8d2059971a5f0085141275a984a248ec9c2b65837bcb75964e425a67a1e3f435
-        size: 38186740
+        url: https://git.ryujinx.app/Ryubing/Canary/releases/download/1.4.19/ryujinx-canary-1.4.19-win_x64.zip
+        sha256: dc51a6448e08e36ce589a5a24aa3cee6ca00ffbb205bc1c7ece92709f83715d7
+        size: 38184438
       win-arm64:
-        url: https://git.ryujinx.app/Ryubing/Canary/releases/download/1.4.18/ryujinx-canary-1.4.18-win_arm64.zip
-        sha256: 99013321f91e3eeb44de3cbf88e8c6edc18563d273ad5862e0f2bcf16016a969
-        size: 37059993
+        url: https://git.ryujinx.app/Ryubing/Canary/releases/download/1.4.19/ryujinx-canary-1.4.19-win_arm64.zip
+        sha256: 57c55b58136b4ff73c148dd9f0d20fe1203ca0daa0ae8b4ecb9fdab15fafdaf9
+        size: 37058377
       macos-arm64:
-        url: https://git.ryujinx.app/Ryubing/Canary/releases/download/1.4.18/ryujinx-canary-1.4.18-macos_arm64.app.tar.gz
-        sha256: c2b010d6f681ec24f58bdca9434c8401751ca2f81b01e3f3165ebfd157de282f
-        size: 45049526
+        url: https://git.ryujinx.app/Ryubing/Canary/releases/download/1.4.19/ryujinx-canary-1.4.19-macos_arm64.app.tar.gz
+        sha256: 7807f04f90c9fe3bdddb6f3ea5f88ebd42cf42baf58a1756c28ddfc853394598
+        size: 45054755
       linux-x64:
-        url: https://git.ryujinx.app/Ryubing/Canary/releases/download/1.4.18/ryujinx-canary-1.4.18-x64.AppImage
-        sha256: 7074cd98c7d83ed0d654baa1eb503170b4b2a0302c2da3bca66445cadd0ea80b
-        size: 34355704
+        url: https://git.ryujinx.app/Ryubing/Canary/releases/download/1.4.19/ryujinx-canary-1.4.19-x64.AppImage
+        sha256: 2b9f422fa4cf6c4ab49bf72ede21df82fb80fa45d98165d824295638c7ae6793
+        size: 34351608
       linux-arm64:
-        url: https://git.ryujinx.app/Ryubing/Canary/releases/download/1.4.18/ryujinx-canary-1.4.18-arm64.AppImage
-        sha256: 646fa68a1d835bef49b6a90f49dc58adb5f29af58c5a2869e87322c32e18cffe
-        size: 33630728
+        url: https://git.ryujinx.app/Ryubing/Canary/releases/download/1.4.19/ryujinx-canary-1.4.19-arm64.AppImage
+        sha256: e26826000dcc05275fa29e16432bb5942428cf0810046c376fe62d63e5aa409d
+        size: 33634824
