@@ -30,17 +30,17 @@ stable:
         size: 29377664
 preview: []
 nightly:
-  - version: 0.84.0-alpha-bc506
+  - version: 0.84.0-alpha-f8e19
     assets:
       win-x64:
-        url: https://github.com/dosbox-staging/dosbox-staging/releases/download/dev-latest/dosbox-staging-windows-x64-0.84.0-alpha-bc506.zip
-        sha256: 7d2df59c4f73d376cfc70c749433c54bb78811336508f86ee4b1ff730836057d
-        size: 39996167
+        url: https://github.com/dosbox-staging/dosbox-staging/releases/download/dev-latest/dosbox-staging-windows-x64-0.84.0-alpha-f8e19.zip
+        sha256: 9c7f0f888ba215f992dd388398d9e4773e3ba374533616fa4871a324f9de6938
+        size: 40000602
       macos-arm64:
-        url: https://github.com/dosbox-staging/dosbox-staging/releases/download/dev-latest/dosbox-staging-macOS-universal-0.84.0-alpha-bc506.dmg
-        sha256: 360b49e5625b273dc264f3eeb6f65eef671c20504b190f848c27b75f6ff8f2bb
-        size: 45440484
+        url: https://github.com/dosbox-staging/dosbox-staging/releases/download/dev-latest/dosbox-staging-macOS-universal-0.84.0-alpha-f8e19.dmg
+        sha256: 33a8e608ae04be9515dfcbd36574e1fcc5cb1c80fa794a782b69e465b98ed999
+        size: 45444666
       linux-x64:
-        url: https://github.com/dosbox-staging/dosbox-staging/releases/download/dev-latest/dosbox-staging-linux-x86_64-0.84.0-alpha-bc506.tar.xz
-        sha256: cbfeda1e6d09ed30cef01139619c28f4aff2575658314798fde7283048dc26cc
-        size: 29586752
+        url: https://github.com/dosbox-staging/dosbox-staging/releases/download/dev-latest/dosbox-staging-linux-x86_64-0.84.0-alpha-f8e19.tar.xz
+        sha256: 4b8818b013f0354033a95a7cc8b7754638c1581812cc34e2e5d32bcf1a3d9705
+        size: 29589928
