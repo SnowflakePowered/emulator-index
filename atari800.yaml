@@ -1,5 +1,19 @@
 name: atari800
 stable:
+  - version: 7.3.4
+    assets:
+      win-x64:
+        url: https://github.com/atari800/atari800/releases/download/ATARI800_7_3_4/atari800-7.3.4-win64.zip
+        sha256: 292dacb4172ecbaa639549e72d35d2264436c58e839d07088b75dc51ddbca50e
+        size: 5952598
+      macos-arm64:
+        url: https://github.com/atari800/atari800/releases/download/ATARI800_7_3_4/Atari800-7.3.4-macos-universal.dmg
+        sha256: 733cffeb6b262b3211b19265a3eb725e24d6cf6550e609985f39ba32210f1273
+        size: 3991309
+      linux-x64:
+        url: https://github.com/atari800/atari800/releases/download/ATARI800_7_3_4/Atari800-7.3.4-x86_64.AppImage
+        sha256: 406c6b02697410576f49c66bcdcda87545b151a80ea5c1fb57ff1b9627c1728c
+        size: 19401208
   - version: 7.3.3
     assets:
       win-x64:
