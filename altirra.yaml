@@ -1,5 +1,11 @@
 name: altirra
 stable:
+  - version: "4.50"
+    assets:
+      win-x64:
+        url: https://www.virtualdub.org/downloads/Altirra-4.50.zip
+        sha256: b23a426923fa9d82595afcf76c8888e107fa433353da774fabedc1c671f977e9
+        size: 8128448
   - version: "4.40"
     assets:
       win-x64:
