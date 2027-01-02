@@ -70,6 +70,10 @@ preview: []
 nightly:
   - version: 2612-114
     assets:
+      win-arm64:
+        url: https://dl.dolphin-emu.org/builds/c5/09/dolphin-master-2612-114-arm64.7z
+        sha256: 0395a661104b1feec6fa905873b294dae0d9ad8d65955263cbecc924694a0d8d
+        size: 16650581
       macos-arm64:
         url: https://dl.dolphin-emu.org/builds/50/48/dolphin-master-2612-114-universal.dmg
         sha256: 2244b8af86f0cdbd365cf784239754d95fc9a0e7557e21503b3eef3fc370a87e
