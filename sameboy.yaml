@@ -11,13 +11,13 @@ stable:
         sha256: a80890e3b9ef59c31cb4da458f30b13430ec2b887d9f884cea4cb55376e2a3ef
         size: 4834189
       linux-x64:
-        url: https://github.com/pkgforge-dev/SameBoy-AppImage/releases/download/1.0.5-1%402026-12-22_1797965840/SameBoy-1.0.5-1-anylinux-x86_64.AppImage
-        sha256: 3caea33b878e4af965e18b0dbc8ff2a134e2200d3b049cb747012f64a58b87f8
-        size: 18047386
+        url: https://github.com/pkgforge-dev/SameBoy-AppImage/releases/download/1.0.5%402027-01-01_1798842260/SameBoy-1.0.5-anylinux-x86_64.AppImage
+        sha256: da6171699cb7b5203e732f143318ad8be8d86924034454465777e76fcec026f1
+        size: 18046965
       linux-arm64:
-        url: https://github.com/pkgforge-dev/SameBoy-AppImage/releases/download/1.0.5-1%402026-12-22_1797965840/SameBoy-1.0.5-1-anylinux-aarch64.AppImage
-        sha256: b274befba6cf764420a7b0014a363d41468a023c501e2fedc2f662f43fc6d8c1
-        size: 17330828
+        url: https://github.com/pkgforge-dev/SameBoy-AppImage/releases/download/1.0.5%402027-01-01_1798842260/SameBoy-1.0.5-anylinux-aarch64.AppImage
+        sha256: a662fab235d255d27ae1ca419aad7b64394ffc8860e14d455e3744e636bf2c59
+        size: 17322396
   - version: 1.0.4
     assets:
       win-x64:
