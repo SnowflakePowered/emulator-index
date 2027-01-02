@@ -2,21 +2,21 @@ name: pcsx-redux
 stable: []
 preview: []
 nightly:
-  - version: 6b85cec0
+  - version: af93f589
     assets:
       win-x64:
-        url: https://distrib.app/storage/assets/609/a57/d16/41f3d23cc45e97b2217e8da1cba20db9821c7a16d3c9ea25c510a89/pcsx-redux-nightly-36449.20261231.40-x64.zip
-        sha256: cb730eba8244f23c78c025cbe4b1924d00834681cb143e447648546c1f2f1995
-        size: 53367677
+        url: https://distrib.app/storage/assets/9f8/52a/813/b115b3d3d74e7f6d6f4e85919a2130f12e5177f9da2f6af1fcfc7d7/pcsx-redux-nightly-36618.20270101.44-x64.zip
+        sha256: ded7817ab0de2efe3eca7cabbbb66fd203b1ecad98d6bf81d75aaf7ab3e8d92e
+        size: 53384646
       macos-arm64:
-        url: https://distrib.app/storage/assets/426/210/40a/f6d6735934b22b7084ce84b53dbfb9f23e4dfdccec939eda5ae67a4/PCSX-Redux-6b85cec0-Arm.dmg
-        sha256: 303ff45a168bce40fe5b0117f98baa0e2c5db1c820e8f42b42f2dd36d2873498
-        size: 53193178
+        url: https://distrib.app/storage/assets/36d/e63/a1f/bc61194d39eb2ba439aa6fc0a74f0f217e9e91b00583993c68c7078/PCSX-Redux-af93f589-Arm.dmg
+        sha256: 4a99726c8a4e398d9f31787cb52b064dc2f87d517450f2413690da678fefa95b
+        size: 53242705
       linux-x64:
-        url: https://distrib.app/storage/assets/443/334/6ff/543bea6ff5b0fec8d504f54e567c9d063fa74a6e4c17c532e5b91b8/PCSX-Redux-6b85cec0-linux-x86_64.zip
-        sha256: bf7ef65ce9b1612aff452a10ef66f5c08be2306dd8017a9bb4bf753ddd18515a
-        size: 93823958
+        url: https://distrib.app/storage/assets/e21/eda/8f6/4139bb17008dd22146da44cc6bc24e85783a46ef3f728aa3916f75f/PCSX-Redux-af93f589-linux-x86_64.zip
+        sha256: 30292210bfb031f577f7740ac88fdd8507eed7857ba5405dbfdb04427bd2e22a
+        size: 93825957
       linux-arm64:
-        url: https://distrib.app/storage/assets/eaa/8ae/00f/c7f9ec5237d9cbefab787bb712cfdf88ede778bce4dae4cad13f535/PCSX-Redux-6b85cec0-linux-aarch64.zip
-        sha256: 76ab109f128d045a9f6a47e90467416d3236bf342d24410a22f2dc0a877511bf
-        size: 89262992
+        url: https://distrib.app/storage/assets/928/d88/373/d3a36d6becba45a63ffb77dcc251c7e518af95a04ccd113249d8108/PCSX-Redux-af93f589-linux-aarch64.zip
+        sha256: e87da3425f814184b90e89333b60e2693f68e9c55049a768529be380f97c31ee
+        size: 89266893
